@@ -7,7 +7,7 @@ put the detail in `docs/` (see `AGENTS.md`).
 
 ## Where we are
 
-Planning phase. No product code exists yet; the first measurement spike is done. The repository is at
+Planning phase. No product code exists yet; two measurement spikes are done. The repository is at
 `github.com/postmatter/postmatter` (`origin`). Three documents are drafted:
 
 - `docs/REQUIREMENTS.md` — Draft 1, including MVP scope (§1.3) and security (§7)
@@ -15,7 +15,7 @@ Planning phase. No product code exists yet; the first measurement spike is done.
 - `reports/Rust team chat prior art.md` — prior-art research report
 
 Every performance and bandwidth budget in the requirements is a proposed
-starting number. Only the WebSocket idle-memory spike has been measured, and
+starting number. Only the two spikes under "Done" have been measured, and
 only provisionally (not on the reference machine).
 
 ## Next steps (milestone M0 — foundations and spikes)
@@ -38,7 +38,6 @@ only provisionally (not on the reference machine).
    drill wired in before any feature breadth.
 5. **Run the measurement spikes** (PROCESS §9; report's spike table) and
    replace the proposed budgets with measured ones:
-   - Send-path latency, `synchronous=NORMAL` vs `FULL`
    - Encrypted SQLite build: effort, overhead, backup behaviour
    - Dependency audit baseline (unsafe and non-Rust footprint)
    - Web framework bake-off (Svelte 5, Solid, Preact) under the strict CSP
@@ -64,6 +63,11 @@ only provisionally (not on the reference machine).
 - Spike, WebSocket idle memory (provisional): axum defaults cost 138 KiB per
   connection and nearly exhaust P-SRV-7; a 4 KiB read buffer brings it to
   16 KiB — [`docs/spikes/ws-memory.md`](docs/spikes/ws-memory.md)
+
+- Spike, send-path latency (provisional): `FULL` adds one disk sync per
+  commit (about 3 ms here); WAL checkpoints, not the mode, set the tail and
+  break P-SRV-1 in both modes; mode still to be decided in the storage ADR —
+  [`docs/spikes/send-path.md`](docs/spikes/send-path.md)
 
 ## Decided so far
 
