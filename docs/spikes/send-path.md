@@ -156,7 +156,8 @@ Send to delivered, checkpoint on its own thread (`ckpt`), milliseconds:
 | 1,000 | NORMAL | up to 64 | 0.93 | 19.7 | 27.5 | 501 MiB |
 | 1,000 | FULL | up to 64 | 2.51 | 8.14 | 27.5 | 531 MiB |
 
-With the automatic checkpoint the WAL stayed at 4.0 MiB in every run.
+With the automatic checkpoint the WAL stayed between 4 and 10 MiB in every
+run.
 
 Flood, 64 sends in flight, messages per second:
 

@@ -63,7 +63,6 @@ only provisionally (not on the reference machine).
 - Spike, WebSocket idle memory (provisional): axum defaults cost 138 KiB per
   connection and nearly exhaust P-SRV-7; a 4 KiB read buffer brings it to
   16 KiB — [`docs/spikes/ws-memory.md`](docs/spikes/ws-memory.md)
-
 - Spike, send-path latency (provisional): `FULL` adds one disk sync per
   commit (about 3 ms here); WAL checkpoints, not the mode, set the tail and
   break P-SRV-1 in both modes; mode still to be decided in the storage ADR —
