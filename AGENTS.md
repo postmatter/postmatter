@@ -4,7 +4,7 @@ Orientation for AI coding agents working in this repository.
 
 ## What this is
 
-Matterpost (working name) is a small, fast, self-hosted team chat: one Rust
+Postmatter is a small, fast, self-hosted team chat: one Rust
 server binary, one data directory, and web, iOS and Android clients. Target:
 100–200 users. Priorities, in order: **secure, fast, light, simple to operate,
 well tested**.

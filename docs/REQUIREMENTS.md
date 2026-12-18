@@ -1,8 +1,8 @@
-# Matterpost — Requirements (v1)
+# Postmatter — Requirements (v1)
 
-Status: **Draft 1** · 2026-12-18 · Working name "Matterpost"
+Status: **Draft 1** · 2026-12-18 · Name: Postmatter
 
-Matterpost is a small, fast, self-hosted team chat: one Rust server binary, one
+Postmatter is a small, fast, self-hosted team chat: one Rust server binary, one
 data directory, and first-party web, iOS and Android clients. It targets a single
 organisation of 100–200 people.
 
@@ -349,7 +349,7 @@ dataset: 200 users, 500 channels, 5 M messages, 400 connections.
   run automatically, are tested from every released version, and take a backup
   point first. Downgrade path documented (restore pre-upgrade backup).
 - **O-6** MUST: **Export** — full export of all data in a documented open format
-  (so leaving Matterpost is always possible).
+  (so leaving Postmatter is always possible).
 - **O-7** MUST: Runs on Linux x86-64 and arm64; SHOULD run on macOS for
   development. Shipped as a binary and a minimal container image.
 - **O-8** MUST: Health endpoint, structured logs, and a metrics endpoint.
@@ -514,7 +514,7 @@ members, stolen devices, stolen backups/disks, and network observers
 | Q14 | Client UI technology (native, Slint, other)? **Kept open 2026-12-18**; must feel very native and performant (C-11). | Decide by spike. |
 | Q15 | End-to-end encryption (Q7) would be the strongest answer to storage and operator trust, but conflicts with server-side search and simple multi-device sync. Still a non-goal? | Still a non-goal for v1; revisit after MVP. |
 | Q4 | Must clients be distributed through the public App Store / Play Store? | Yes (TestFlight / internal testing during development). |
-| Q5 | Is importing existing Mattermost/Slack history needed (the working name suggests a Mattermost replacement)? | Not in v1; export format designed so import can be added. |
+| Q5 | Is importing existing Mattermost/Slack history needed? | Not in v1; export format designed so import can be added. |
 | Q6 | Are bots/webhooks/integrations needed soon after v1? | No, but API designed not to preclude them. |
 | Q7 | Is end-to-end encryption ever a goal? It constrains server-side search and push. | No. |
 | Q8 | Languages: is non-English (e.g. Swedish, CJK) search quality important? | Swedish/Western European must work well; CJK is SHOULD. |

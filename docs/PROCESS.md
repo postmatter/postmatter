@@ -1,8 +1,8 @@
-# Matterpost — Development Process
+# Postmatter — Development Process
 
 Status: **Draft 1** · 2026-12-18
 
-How Matterpost gets built: what order, what "done" means, and how performance
+How Postmatter gets built: what order, what "done" means, and how performance
 and correctness are checked on every change. Tool choices here come from the
 prior-art research (`reports/Rust team chat prior art.md`); where the research
 could not verify something, it is listed under "To confirm by spike" (§9) and

@@ -7,9 +7,8 @@ put the detail in `docs/` (see `AGENTS.md`).
 
 ## Where we are
 
-Planning phase. No code exists yet. The repository is on the Forgejo
-host at `git.griffin-universe.ts.net/thieta/matterpost`. Three documents are
-drafted:
+Planning phase. No code exists yet. The repository is at
+`github.com/postmatter/postmatter` (`origin`). Three documents are drafted:
 
 - `docs/REQUIREMENTS.md` — Draft 1, including MVP scope (§1.3) and security (§7)
 - `docs/PROCESS.md` — Draft 1: milestones, merge gate, test and performance process
@@ -54,7 +53,7 @@ starting number. Nothing has been measured.
 |---|---|
 | Web client: shared Rust library as WebAssembly vs TypeScript sync layer (Q16) | Open — decide from the WASM-core spike |
 | TLS: reverse proxy in front vs in-process C/assembly crypto provider (Q17) | Deferred — decide before first deployment |
-| Forge (Q18) | Repository is on Forgejo; CI (Forgejo Actions, runners) not set up yet; kept portable |
+| Forge (Q18) | `origin` is GitHub; CI not set up yet; workflows kept portable to Forgejo Actions |
 | Client UI technology on mobile (Q14) | Open — must feel native and performant; spike before M6 |
 | LLM review tooling for the merge gate | Not yet researched |
 | Mattermost API compatibility | Not evaluated; presumed rejected |
