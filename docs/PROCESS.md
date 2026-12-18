@@ -315,7 +315,9 @@ brackets; none is final until its ADR is accepted.
 
 1. Storage engine and access pattern [SQLite, WAL, one writer + read pool]
 2. Durability setting — `synchronous=FULL` vs `NORMAL`, with the latency cost
-   measured (WAL needs FULL to survive power loss)
+   measured (WAL needs FULL to survive power loss) — measured provisionally
+   in [`spikes/send-path.md`](spikes/send-path.md); the ADR must also cover
+   WAL checkpointing, which sets the latency tail in both modes
 3. Message identity and ordering [server-assigned monotonic sequence;
    client-generated ID for idempotent send]
 4. Sync protocol [REST for commands/history; one WebSocket: snapshot, then
