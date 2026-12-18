@@ -1,0 +1,70 @@
+# Status
+
+Last updated: 2026-12-18
+
+Keep this file short and current: one line per item, trim finished work, and
+put the detail in `docs/` (see `AGENTS.md`).
+
+## Where we are
+
+Planning phase. No code exists yet, and the directory is not yet a git
+repository. Three documents are drafted:
+
+- `docs/REQUIREMENTS.md` — Draft 1, including MVP scope (§1.3) and security (§7)
+- `docs/PROCESS.md` — Draft 1: milestones, merge gate, test and performance process
+- `reports/Rust team chat prior art.md` — prior-art research report
+
+Every performance and bandwidth budget in the requirements is a proposed
+starting number. Nothing has been measured.
+
+## Next steps (milestone M0 — foundations and spikes)
+
+1. **Initialise the repository**: `git init`, choose the forge (GitHub or
+   Forgejo), set up branch protection and the merge gate (PROCESS §3).
+2. **Write the first decision records** in `docs/adr/`, before the code that
+   depends on them (PROCESS §8). Most expensive to reverse first:
+   1. Message identity, ordering and sync cursor
+   2. Sync protocol and resume mechanism
+   3. Thread and read-state model (designed now, shipped in M3)
+   4. Storage engine, durability mode and encryption at rest
+   5. `unsafe` / non-Rust exception policy
+   6. Session, cookie and passkey design
+3. **Write `docs/THREAT-MODEL.md`** (REQUIREMENTS §7).
+4. **Build the walking skeleton**: Cargo workspace (`protocol`, `server`,
+   `client-core`, `loadgen`, `conformance`), a `justfile`, and one end-to-end
+   path — passkey sign-in, open socket, post a text message, a second client
+   receives it — with CI, the load generator, performance gates and a backup
+   drill wired in before any feature breadth.
+5. **Run the measurement spikes** (PROCESS §9; report's spike table) and
+   replace the proposed budgets with measured ones:
+   - WebSocket memory per idle connection, default vs tuned buffers
+   - Send-path latency, `synchronous=NORMAL` vs `FULL`
+   - Encrypted SQLite build: effort, overhead, backup behaviour
+   - Dependency audit baseline (unsafe and non-Rust footprint)
+   - Web framework bake-off (Svelte 5, Solid, Preact) under the strict CSP
+   - Rust client core as WebAssembly: size, startup, boundary cost
+   - Safari scroll behaviour for the message list
+   - Static-build allocator cost
+6. **Then M1 (MVP)**: server + web client, public channels, text messages.
+
+## Open decisions
+
+| Decision | State |
+|---|---|
+| Web client: shared Rust library as WebAssembly vs TypeScript sync layer (Q16) | Open — decide from the WASM-core spike |
+| TLS: reverse proxy in front vs in-process C/assembly crypto provider (Q17) | Deferred — decide before first deployment |
+| Forge: GitHub or Forgejo (Q18) | Open — CI kept portable |
+| Client UI technology on mobile (Q14) | Open — must feel native and performant; spike before M6 |
+| LLM review tooling for the merge gate | Not yet researched |
+| Mattermost API compatibility | Not evaluated; presumed rejected |
+| Remaining open questions | `docs/REQUIREMENTS.md` §9 |
+
+## Decided so far
+
+- MVP: server + web client, public channels, text messages only
+- Auth: passkeys only; email is an enrol-only backup
+- Security is the first-ranked goal; post-quantum preferred; storage
+  encrypted at rest; `unsafe` banned in first-party code; minimal exposed surface
+- Clients share a Rust client library
+- Self-hostable, but the only planned installation is the owner's friend group
+- Every change goes through a PR: automated tests, LLM review, human acknowledgement
