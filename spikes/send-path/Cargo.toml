@@ -1,0 +1,21 @@
+# Throwaway measurement spike (docs/spikes/send-path.md). Not part of the
+# product workspace; nothing here ships.
+[workspace]
+
+[package]
+name = "send-path-spike"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "sendpath"
+path = "src/main.rs"
+
+[dependencies]
+# bundled: compiles the SQLite C amalgamation (with FTS5) into the binary.
+rusqlite = { version = "0.44", features = ["bundled"] }
+tokio = { version = "1.54", features = ["rt", "rt-multi-thread", "macros", "time", "sync"] }
+
+[profile.release]
+strip = true
