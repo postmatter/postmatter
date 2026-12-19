@@ -7,7 +7,7 @@ put the detail in `docs/` (see `AGENTS.md`).
 
 ## Where we are
 
-Planning phase. No code exists yet. The repository is at
+Planning phase. No product code exists yet; the first measurement spike is done. The repository is at
 `github.com/postmatter/postmatter` (`origin`). Three documents are drafted:
 
 - `docs/REQUIREMENTS.md` — Draft 1, including MVP scope (§1.3) and security (§7)
@@ -15,7 +15,8 @@ Planning phase. No code exists yet. The repository is at
 - `reports/Rust team chat prior art.md` — prior-art research report
 
 Every performance and bandwidth budget in the requirements is a proposed
-starting number. Nothing has been measured.
+starting number. Only the WebSocket idle-memory spike has been measured, and
+only provisionally (not on the reference machine).
 
 ## Next steps (milestone M0 — foundations and spikes)
 
@@ -37,7 +38,6 @@ starting number. Nothing has been measured.
    drill wired in before any feature breadth.
 5. **Run the measurement spikes** (PROCESS §9; report's spike table) and
    replace the proposed budgets with measured ones:
-   - WebSocket memory per idle connection, default vs tuned buffers
    - Send-path latency, `synchronous=NORMAL` vs `FULL`
    - Encrypted SQLite build: effort, overhead, backup behaviour
    - Dependency audit baseline (unsafe and non-Rust footprint)
@@ -58,6 +58,12 @@ starting number. Nothing has been measured.
 | LLM review tooling for the merge gate | Not yet researched |
 | Mattermost API compatibility | Not evaluated; presumed rejected |
 | Remaining open questions | `docs/REQUIREMENTS.md` §9 |
+
+## Done
+
+- Spike, WebSocket idle memory (provisional): axum defaults cost 138 KiB per
+  connection and nearly exhaust P-SRV-7; a 4 KiB read buffer brings it to
+  16 KiB — [`docs/spikes/ws-memory.md`](docs/spikes/ws-memory.md)
 
 ## Decided so far
 

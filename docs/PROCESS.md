@@ -350,13 +350,15 @@ brackets; none is final until its ADR is accepted.
 
 ## 9. To confirm by spike (research could not verify)
 
-- Memory per idle WebSocket connection in the chosen framework — no public
-  figure found; measure in M0. Decides whether P-SRV-7 (64 MB) is realistic.
+- Memory per idle WebSocket connection in the chosen framework — measured
+  provisionally in [`spikes/ws-memory.md`](spikes/ws-memory.md): P-SRV-7 is
+  realistic only with a tuned read buffer. Rerun on the reference machine.
 - SQLite FTS5 latency and index size at 1–10 M messages — no public figure
   found; measure before M4.
 - Gungraun vs iai-callgrind: which crate is receiving fixes; macOS support.
 - OpenAPI generation crate (utoipa vs aide) — short comparison spike.
-- Whether WebSocket compression is available and worth its memory cost.
+- Whether WebSocket compression is available and worth its memory cost —
+  not available: tungstenite has none ([`spikes/ws-memory.md`](spikes/ws-memory.md)).
 - Cost of at-rest encryption on the write and search paths, and how it
   interacts with full-text search and continuous replication.
 - Whether a pure-Rust TLS crypto provider with post-quantum key exchange is
@@ -369,8 +371,9 @@ brackets; none is final until its ADR is accepted.
 - Local cache warm start: in-memory store hydrated from IndexedDB vs
   alternatives — no published benchmark exists.
 - History prepend without scroll jump in stable Safari.
-- WebSocket read-buffer tuning: the framework default allocates 128 KiB per
-  socket, which alone would consume most of the idle-memory budget.
+- WebSocket read-buffer tuning — confirmed: the default costs 138 KiB per
+  socket (57 MB at 400); a 4 KiB buffer costs 16 KiB
+  ([`spikes/ws-memory.md`](spikes/ws-memory.md)).
 - Static-build allocator cost at one to two threads (decides whether an
   extra C allocator is needed at all).
 - Encryption-at-rest candidates: build effort, overhead, and whether

@@ -33,6 +33,8 @@ Current:
 ```
 STATUS.md  AGENTS.md
 docs/            REQUIREMENTS.md, PROCESS.md
+docs/spikes/     spike and measurement results
+spikes/          throwaway spike code, one standalone project per spike
 reports/         prior-art report
 research_notes/  raw research notes (read-only)
 ```
