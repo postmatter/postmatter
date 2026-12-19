@@ -1,0 +1,21 @@
+[package]
+name = "web"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# The thin binding crate (S-16): wasm-bindgen exports over client_core, no logic.
+[lib]
+name = "web_core"
+crate-type = ["cdylib"]
+
+[features]
+# Also export view functions that return JS objects through serde-wasm-bindgen.
+swb = ["dep:serde-wasm-bindgen"]
+
+[dependencies]
+core = { path = "../core" }
+wasm-bindgen.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+serde-wasm-bindgen = { workspace = true, optional = true }

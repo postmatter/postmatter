@@ -1,0 +1,209 @@
+listening on http://127.0.0.1:8744
+{
+  date: '2026-12-19T20:55:54.305Z',
+  node: 'v26.13.1',
+  playwright: '1.66.1',
+  os: 'macOS 27.2.1 (Darwin 27.2.0)',
+  cpu: 'Apple M4',
+  cores: 10,
+  memory_gib: 16,
+  power: "Now drawing from 'AC Power'",
+  browsers: { chromium: '161.0.8219.4', firefox: '162.0.1', webkit: '27.2' }
+}
+csp-b chromium ts ok []
+csp-b chromium json-z FAILED: CompileError: WebAssembly.instantiateStreaming(): Compiling or instantiating WebAssembly module violates the following Content Security policy directive because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'self'". [ 'script-src' ]
+csp-b firefox ts ok []
+csp-b firefox json-z FAILED: __wbg_load@http://127.0.0.1:8744/b/pkg/json-z/web_core.js:360:42 [ 'script-src' ]
+csp-b webkit ts ok []
+csp-b webkit json-z FAILED: instantiateStreaming@[native code] []
+memory ts {
+  js_heap_before: 5418227,
+  js_heap_after: 7407735,
+  wasm_before: null,
+  wasm_after: null,
+  messages_in_view_channel: 2050
+}
+memory json-z {
+  js_heap_before: 5527318,
+  js_heap_after: 5596170,
+  wasm_before: 1114112,
+  wasm_after: 4325376,
+  messages_in_view_channel: 2050
+}
+memory swb-z {
+  js_heap_before: 5472032,
+  js_heap_after: 5548789,
+  wasm_before: 1114112,
+  wasm_after: 4325376,
+  messages_in_view_channel: 2050
+}
+memory ts {
+  js_heap_before: 5418227,
+  js_heap_after: 7407735,
+  wasm_before: null,
+  wasm_after: null,
+  messages_in_view_channel: 2050
+}
+memory json-z {
+  js_heap_before: 5527318,
+  js_heap_after: 5596262,
+  wasm_before: 1114112,
+  wasm_after: 4325376,
+  messages_in_view_channel: 2050
+}
+memory swb-z {
+  js_heap_before: 5472032,
+  js_heap_after: 5548789,
+  wasm_before: 1114112,
+  wasm_after: 4325376,
+  messages_in_view_channel: 2050
+}
+memory ts {
+  js_heap_before: 5418227,
+  js_heap_after: 7407735,
+  wasm_before: null,
+  wasm_after: null,
+  messages_in_view_channel: 2050
+}
+memory json-z {
+  js_heap_before: 5527318,
+  js_heap_after: 5596262,
+  wasm_before: 1114112,
+  wasm_after: 4325376,
+  messages_in_view_channel: 2050
+}
+memory swb-z {
+  js_heap_before: 5472032,
+  js_heap_after: 5548857,
+  wasm_before: 1114112,
+  wasm_after: 4325376,
+  messages_in_view_channel: 2050
+}
+0 chromium json-z ready 5.4 ms, live 0.098 ms
+0 chromium json-3 ready 6.4 ms, live 0.062 ms
+0 chromium ts ready 4.2 ms, live 0.012 ms
+0 chromium swb-z ready 10.4 ms, live 0.095 ms
+0 chromium-4x json-3 ready 16.3 ms, live 0.258 ms
+0 chromium-4x json-z ready 21.0 ms, live 0.411 ms
+0 chromium-4x ts ready 7.6 ms, live 0.047 ms
+0 chromium-4x swb-z ready 20.8 ms, live 0.397 ms
+0 firefox swb-z ready 13.2 ms, live 0.127 ms
+0 firefox ts ready 4.0 ms, live 0.013 ms
+0 firefox json-3 ready 12.1 ms, live 0.103 ms
+0 firefox json-z ready 12.5 ms, live 0.129 ms
+0 webkit json-z ready 9.4 ms, live 0.091 ms
+0 webkit swb-z ready 7.3 ms, live 0.130 ms
+0 webkit json-3 ready 7.4 ms, live 0.060 ms
+0 webkit ts ready 1.5 ms, live 0.007 ms
+1 chromium ts ready 1.6 ms, live 0.013 ms
+1 chromium json-z ready 5.1 ms, live 0.108 ms
+1 chromium swb-z ready 5.0 ms, live 0.095 ms
+1 chromium json-3 ready 7.4 ms, live 0.063 ms
+1 chromium-4x ts ready 5.2 ms, live 0.047 ms
+1 chromium-4x swb-z ready 18.5 ms, live 0.382 ms
+1 chromium-4x json-z ready 21.0 ms, live 0.396 ms
+1 chromium-4x json-3 ready 16.5 ms, live 0.243 ms
+1 firefox ts ready 4.4 ms, live 0.015 ms
+1 firefox json-z ready 12.6 ms, live 0.130 ms
+1 firefox swb-z ready 21.5 ms, live 0.132 ms
+1 firefox json-3 ready 11.0 ms, live 0.098 ms
+1 webkit swb-z ready 8.4 ms, live 0.123 ms
+1 webkit ts ready 1.6 ms, live 0.008 ms
+1 webkit json-z ready 8.0 ms, live 0.090 ms
+1 webkit json-3 ready 9.3 ms, live 0.061 ms
+2 chromium ts ready 1.6 ms, live 0.013 ms
+2 chromium json-z ready 5.5 ms, live 0.104 ms
+2 chromium json-3 ready 4.5 ms, live 0.063 ms
+2 chromium swb-z ready 5.2 ms, live 0.097 ms
+2 chromium-4x swb-z ready 18.3 ms, live 0.388 ms
+2 chromium-4x json-z ready 19.3 ms, live 0.377 ms
+2 chromium-4x json-3 ready 18.8 ms, live 0.246 ms
+2 chromium-4x ts ready 7.3 ms, live 0.051 ms
+2 firefox swb-z ready 11.5 ms, live 0.127 ms
+2 firefox ts ready 4.2 ms, live 0.014 ms
+2 firefox json-3 ready 12.3 ms, live 0.099 ms
+2 firefox json-z ready 20.6 ms, live 0.127 ms
+2 webkit swb-z ready 7.3 ms, live 0.128 ms
+2 webkit ts ready 1.4 ms, live 0.008 ms
+2 webkit json-3 ready 7.9 ms, live 0.061 ms
+2 webkit json-z ready 8.9 ms, live 0.094 ms
+3 chromium json-z ready 5.4 ms, live 0.106 ms
+3 chromium swb-z ready 6.2 ms, live 0.098 ms
+3 chromium ts ready 4.5 ms, live 0.012 ms
+3 chromium json-3 ready 7.4 ms, live 0.062 ms
+3 chromium-4x json-z ready 20.5 ms, live 0.384 ms
+3 chromium-4x json-3 ready 18.4 ms, live 0.263 ms
+3 chromium-4x swb-z ready 22.8 ms, live 0.387 ms
+3 chromium-4x ts ready 6.4 ms, live 0.049 ms
+3 firefox swb-z ready 12.2 ms, live 0.128 ms
+3 firefox ts ready 3.0 ms, live 0.015 ms
+3 firefox json-3 ready 12.1 ms, live 0.099 ms
+3 firefox json-z ready 12.5 ms, live 0.130 ms
+3 webkit swb-z ready 9.4 ms, live 0.121 ms
+3 webkit json-z ready 7.2 ms, live 0.095 ms
+3 webkit ts ready 1.5 ms, live 0.008 ms
+3 webkit json-3 ready 7.5 ms, live 0.061 ms
+4 chromium swb-z ready 5.2 ms, live 0.096 ms
+4 chromium json-z ready 8.2 ms, live 0.098 ms
+4 chromium ts ready 1.6 ms, live 0.012 ms
+4 chromium json-3 ready 4.5 ms, live 0.062 ms
+4 chromium-4x json-z ready 18.3 ms, live 0.392 ms
+4 chromium-4x json-3 ready 16.4 ms, live 0.260 ms
+4 chromium-4x ts ready 6.7 ms, live 0.047 ms
+4 chromium-4x swb-z ready 21.7 ms, live 0.393 ms
+4 firefox json-3 ready 11.7 ms, live 0.098 ms
+4 firefox swb-z ready 21.0 ms, live 0.130 ms
+4 firefox ts ready 3.0 ms, live 0.015 ms
+4 firefox json-z ready 19.0 ms, live 0.126 ms
+4 webkit swb-z ready 8.8 ms, live 0.130 ms
+4 webkit ts ready 1.5 ms, live 0.008 ms
+4 webkit json-z ready 8.3 ms, live 0.096 ms
+4 webkit json-3 ready 6.7 ms, live 0.066 ms
+5 chromium json-3 ready 4.5 ms, live 0.064 ms
+5 chromium ts ready 1.6 ms, live 0.012 ms
+5 chromium swb-z ready 6.5 ms, live 0.094 ms
+5 chromium json-z ready 10.8 ms, live 0.096 ms
+5 chromium-4x json-3 ready 16.6 ms, live 0.255 ms
+5 chromium-4x json-z ready 19.3 ms, live 0.378 ms
+5 chromium-4x swb-z ready 19.9 ms, live 0.395 ms
+5 chromium-4x ts ready 5.9 ms, live 0.044 ms
+5 firefox json-z ready 19.2 ms, live 0.129 ms
+5 firefox ts ready 3.1 ms, live 0.015 ms
+5 firefox swb-z ready 11.5 ms, live 0.125 ms
+5 firefox json-3 ready 10.5 ms, live 0.097 ms
+5 webkit ts ready 1.5 ms, live 0.008 ms
+5 webkit swb-z ready 8.4 ms, live 0.129 ms
+5 webkit json-z ready 7.2 ms, live 0.095 ms
+5 webkit json-3 ready 7.6 ms, live 0.066 ms
+6 chromium ts ready 1.6 ms, live 0.013 ms
+6 chromium json-z ready 5.5 ms, live 0.098 ms
+6 chromium json-3 ready 7.7 ms, live 0.063 ms
+6 chromium swb-z ready 10.8 ms, live 0.093 ms
+6 chromium-4x json-3 ready 16.6 ms, live 0.246 ms
+6 chromium-4x ts ready 5.3 ms, live 0.045 ms
+6 chromium-4x json-z ready 18.5 ms, live 0.383 ms
+6 chromium-4x swb-z ready 18.8 ms, live 0.366 ms
+6 firefox ts ready 10.1 ms, live 0.015 ms
+6 firefox json-z ready 11.5 ms, live 0.125 ms
+6 firefox json-3 ready 11.4 ms, live 0.099 ms
+6 firefox swb-z ready 11.3 ms, live 0.128 ms
+6 webkit json-3 ready 7.2 ms, live 0.066 ms
+6 webkit ts ready 1.6 ms, live 0.008 ms
+6 webkit swb-z ready 7.9 ms, live 0.125 ms
+6 webkit json-z ready 9.9 ms, live 0.091 ms
+7 chromium json-3 ready 4.9 ms, live 0.064 ms
+7 chromium swb-z ready 5.6 ms, live 0.096 ms
+7 chromium ts ready 1.6 ms, live 0.018 ms
+7 chromium json-z ready 8.4 ms, live 0.096 ms
+7 chromium-4x ts ready 6.3 ms, live 0.047 ms
+7 chromium-4x json-3 ready 17.5 ms, live 0.250 ms
+7 chromium-4x json-z ready 18.6 ms, live 0.411 ms
+7 chromium-4x swb-z ready 21.1 ms, live 0.390 ms
+7 firefox swb-z ready 12.5 ms, live 0.134 ms
+7 firefox json-3 ready 11.0 ms, live 0.101 ms
+7 firefox ts ready 3.6 ms, live 0.017 ms
+7 firefox json-z ready 15.0 ms, live 0.133 ms
+7 webkit ts ready 1.6 ms, live 0.008 ms
+7 webkit json-z ready 8.6 ms, live 0.096 ms
+7 webkit json-3 ready 6.5 ms, live 0.065 ms
+7 webkit swb-z ready 8.6 ms, live 0.127 ms
