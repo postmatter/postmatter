@@ -269,7 +269,7 @@ decision informed by the prior-art report (`reports/Rust team chat prior art.md`
   must **feel fully native and performant** — platform scrolling physics, text
   input/IME, gestures, accessibility, system look and behaviour, and the
   P-MOB/P-ALL budgets. The UI technology itself is open (platform-native
-  SwiftUI/Compose, Slint, or other) and is decided by ADR after a spike that
+  SwiftUI/Compose, Slint, Rune, or other) and is decided by ADR after a spike that
   is judged against this requirement.
   Whether the web client uses the shared library (as WebAssembly) or a
   TypeScript implementation of the same protocol is decided by ADR against the
@@ -521,7 +521,7 @@ members, stolen devices, stolen backups/disks, and network observers
 | Q11 | Is Secure ranked above Fast when they conflict (e.g. at-rest encryption costs some latency)? | Yes; the cost is measured and budgets adjusted by ADR. |
 | Q12 | ~~Email backup scope~~ **Answered 2026-12-18:** enrol-only. | — |
 | Q13 | ~~Storage~~ **Answered 2026-12-18:** no plain-text storage; encrypted at rest. | — |
-| Q14 | Client UI technology (native, Slint, other)? **Kept open 2026-12-18**; must feel very native and performant (C-11). | Decide by spike. |
+| Q14 | Client UI technology (native, Slint, Rune, other)? **Kept open 2026-12-18**; must feel very native and performant (C-11). Rune (`github.com/anomalyco/rune`) added as a candidate 2026-12-19. | Decide by spike. |
 | Q15 | End-to-end encryption (Q7) would be the strongest answer to storage and operator trust, but conflicts with server-side search and simple multi-device sync. Still a non-goal? | Still a non-goal for v1; revisit after MVP. |
 | Q4 | Must clients be distributed through the public App Store / Play Store? | Yes (TestFlight / internal testing during development). |
 | Q5 | Is importing existing Mattermost/Slack history needed? | Not in v1; export format designed so import can be added. |

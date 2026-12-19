@@ -52,7 +52,7 @@ only provisionally (not on the reference machine).
 | Web client: shared Rust library as WebAssembly vs TypeScript sync layer (Q16) | Open — decide from the WASM-core spike |
 | TLS: reverse proxy in front vs in-process C/assembly crypto provider (Q17) | Deferred — decide before first deployment |
 | Forge (Q18) | `origin` is GitHub; CI not set up yet; workflows kept portable to Forgejo Actions |
-| Client UI technology on mobile (Q14) | Open — must feel native and performant; spike before M6 |
+| Client UI technology on mobile (Q14) | Open — must feel native and performant; candidates include native, Slint and Rune; spike before M6 |
 | LLM review tooling for the merge gate | Not yet researched |
 | Mattermost API compatibility | Not evaluated; presumed rejected |
 | Remaining open questions | `docs/REQUIREMENTS.md` §9 |
