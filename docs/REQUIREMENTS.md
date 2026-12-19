@@ -335,9 +335,18 @@ dataset: 200 users, 500 channels, 5 M messages, 400 connections.
 
 ## 6. Operability requirements
 
-- **O-1** MUST: The server is a single statically linked executable with no
+- **O-1** MUST: The server is a single, **fully static** executable with no
   required external services (no separate database server, cache, search
-  engine or queue) for the default deployment.
+  engine or queue) for the default deployment. The Linux release binary has
+  no dynamic linking (no shared libraries, no dynamic loader, no system libc)
+  and needs nothing from the host except the kernel: no CA certificate
+  bundle, time zone database, shell, helper program or other OS-provided
+  file. Anything of that kind it needs is compiled in. Host network
+  configuration (such as the resolver address) is configuration, not a
+  dependency. Verified on every release build: the binary has no dynamic
+  section, and it starts and passes the conformance suite in an otherwise
+  empty root filesystem. macOS development builds are exempt, because macOS
+  does not support static executables.
 - **O-2** MUST: All persistent state lives in **one data directory** with a
   documented layout.
 - **O-3** MUST: **Backup** — a built-in command produces a consistent backup
@@ -351,7 +360,8 @@ dataset: 200 users, 500 channels, 5 M messages, 400 connections.
 - **O-6** MUST: **Export** — full export of all data in a documented open format
   (so leaving Postmatter is always possible).
 - **O-7** MUST: Runs on Linux x86-64 and arm64; SHOULD run on macOS for
-  development. Shipped as a binary and a minimal container image.
+  development. Shipped as a binary and a container image that holds only
+  that binary (O-1).
 - **O-8** MUST: Health endpoint, structured logs, and a metrics endpoint.
 - **O-9** MUST: Works behind a reverse proxy; SHOULD optionally terminate TLS
   itself with automatic certificates.

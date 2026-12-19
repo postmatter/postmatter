@@ -79,5 +79,6 @@ only provisionally (not on the reference machine).
 - Security is the first-ranked goal; post-quantum preferred; storage
   encrypted at rest; `unsafe` banned in first-party code; minimal exposed surface
 - Clients share a Rust client library
+- Server binary is fully static and needs only the Linux kernel (O-1)
 - Self-hostable, but the only planned installation is the owner's friend group
 - Every change goes through a PR: automated tests, LLM review, human acknowledgement
