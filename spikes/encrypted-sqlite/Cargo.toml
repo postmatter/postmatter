@@ -1,0 +1,25 @@
+# Throwaway measurement spike (docs/spikes/encrypted-sqlite.md). Not part of
+# the product workspace; nothing here ships.
+[workspace]
+
+[package]
+name = "encrypted-sqlite-spike"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "encsqlite"
+path = "src/main.rs"
+
+[features]
+# Default: link the libsqlite3.a that build-sqlite3mc.sh made, found through
+# SQLITE3_LIB_DIR, SQLITE3_INCLUDE_DIR and SQLITE3_STATIC (see run.sh).
+# stock: compile rusqlite's own bundled SQLite instead, as the baseline.
+stock = ["rusqlite/bundled"]
+
+[dependencies]
+rusqlite = { version = "0.44", features = ["backup"] }
+
+[profile.release]
+strip = true
