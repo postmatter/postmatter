@@ -1,13 +1,13 @@
 # Status
 
-Last updated: 2026-12-18
+Last updated: 2026-12-19
 
 Keep this file short and current: one line per item, trim finished work, and
 put the detail in `docs/` (see `AGENTS.md`).
 
 ## Where we are
 
-Planning phase. No product code exists yet; two measurement spikes are done. The repository is at
+Planning phase. No product code exists yet; three measurement spikes are done. The repository is at
 `github.com/postmatter/postmatter` (`origin`). Three documents are drafted:
 
 - `docs/REQUIREMENTS.md` — Draft 1, including MVP scope (§1.3) and security (§7)
@@ -15,7 +15,7 @@ Planning phase. No product code exists yet; two measurement spikes are done. The
 - `reports/Rust team chat prior art.md` — prior-art research report
 
 Every performance and bandwidth budget in the requirements is a proposed
-starting number. Only the two spikes under "Done" have been measured, and
+starting number. Only the three spikes under "Done" have been measured, and
 only provisionally (not on the reference machine).
 
 ## Next steps (milestone M0 — foundations and spikes)
@@ -38,7 +38,6 @@ only provisionally (not on the reference machine).
    drill wired in before any feature breadth.
 5. **Run the measurement spikes** (PROCESS §9; report's spike table) and
    replace the proposed budgets with measured ones:
-   - Encrypted SQLite build: effort, overhead, backup behaviour
    - Dependency audit baseline (unsafe and non-Rust footprint)
    - Web framework bake-off (Svelte 5, Solid, Preact) under the strict CSP
    - Rust client core as WebAssembly: size, startup, boundary cost
@@ -67,6 +66,11 @@ only provisionally (not on the reference machine).
   commit (about 3 ms here); WAL checkpoints, not the mode, set the tail and
   break P-SRV-1 in both modes; mode still to be decided in the storage ADR —
   [`docs/spikes/send-path.md`](docs/spikes/send-path.md)
+- Spike, encrypted SQLite build (provisional): SQLite3 Multiple Ciphers
+  links through stock rusqlite with no `unsafe`; medians barely move but the
+  checkpoint stall grows two to three times; backups stay encrypted;
+  Litestream does not work; cipher still to be chosen in the storage ADR —
+  [`docs/spikes/encrypted-sqlite.md`](docs/spikes/encrypted-sqlite.md)
 
 ## Decided so far
 

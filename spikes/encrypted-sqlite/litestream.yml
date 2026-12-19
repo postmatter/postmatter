@@ -1,0 +1,7 @@
+# Litestream configuration for run.sh litestream: replicate /data/app.db to a
+# directory on the same volume.
+dbs:
+  - path: /data/app.db
+    replica:
+      type: file
+      path: /data/replica

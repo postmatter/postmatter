@@ -338,7 +338,8 @@ brackets; none is final until its ADR is accepted.
 14. Cryptography policy: TLS configuration with hybrid post-quantum key
     exchange, crypto provider, algorithm agility, artifact signing
 15. Encryption at rest: mechanism for database, attachments and backups; key
-    management; measured latency cost
+    management; measured latency cost — database part measured provisionally in
+    [`spikes/encrypted-sqlite.md`](spikes/encrypted-sqlite.md)
 16. Non-Rust and `unsafe` exceptions: which C/asm components are accepted
     (storage engine, TLS crypto provider) and why no pure-Rust option suffices
 17. Exposed surface: the allow-list of unauthenticated routes, local-only
@@ -362,7 +363,10 @@ brackets; none is final until its ADR is accepted.
 - Whether WebSocket compression is available and worth its memory cost —
   not available: tungstenite has none ([`spikes/ws-memory.md`](spikes/ws-memory.md)).
 - Cost of at-rest encryption on the write and search paths, and how it
-  interacts with full-text search and continuous replication.
+  interacts with full-text search and continuous replication — measured
+  provisionally in [`spikes/encrypted-sqlite.md`](spikes/encrypted-sqlite.md):
+  small on reads, longer checkpoint stalls on writes, transparent to
+  full-text search; Litestream does not work.
 - Whether a pure-Rust TLS crypto provider with post-quantum key exchange is
   mature enough, or the C/asm provider must be an accepted exception.
 - Whether the shared Rust core as WebAssembly fits the web size budget.
@@ -379,6 +383,8 @@ brackets; none is final until its ADR is accepted.
 - Static-build allocator cost at one to two threads (decides whether an
   extra C allocator is needed at all).
 - Encryption-at-rest candidates: build effort, overhead, and whether
-  continuous replication still works; otherwise encrypted in-process snapshots.
+  continuous replication still works; otherwise encrypted in-process snapshots
+  — SQLite3 Multiple Ciphers measured; replication does not work, in-process
+  snapshots do ([`spikes/encrypted-sqlite.md`](spikes/encrypted-sqlite.md)).
 - Rust crates for Apple/Google/Web push look stale; may need thin in-house
   clients (M6).
