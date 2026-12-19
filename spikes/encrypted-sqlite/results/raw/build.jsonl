@@ -1,0 +1,6 @@
+{"cmd":"cbuild","variant":"chacha20 only","result":"does not compile"}
+{"cmd":"cbuild","variant":"all","cc":"cc (Debian 14.2.0-19) 14.2.0","seconds":29,"lib_bytes":3774160}
+{"cmd":"cbuild","variant":"two","cc":"cc (Debian 14.2.0-19) 14.2.0","seconds":28,"lib_bytes":3654384}
+{"cmd":"binary","variant":"stock","bytes":2445872}
+{"cmd":"binary","variant":"all","bytes":2855488}
+{"cmd":"binary","variant":"two","bytes":2788704}

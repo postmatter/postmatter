@@ -1,0 +1,91 @@
+{"cmd":"prop","cipher":"none","prop":"library","value":"SQLite3 Multiple Ciphers 2.8.0 (SQLite 3.54.1)"}
+{"cmd":"prop","cipher":"none","prop":"compile option TEMP_STORE","value":"TEMP_STORE=2"}
+{"cmd":"prop","cipher":"none","prop":"message text in database file","value":"not found"}
+{"cmd":"prop","cipher":"none","prop":"message text in WAL file","value":"found"}
+{"cmd":"prop","cipher":"none","prop":"schema text in database or WAL","value":"found"}
+{"cmd":"prop","cipher":"none","prop":"message text in database file after checkpoint","value":"found"}
+{"cmd":"prop","cipher":"none","prop":"file starts with 'SQLite format 3'","value":"true"}
+{"cmd":"prop","cipher":"none","prop":"header bytes 16-23 (page size, reserved bytes) in clear","value":"true, reserved bytes per page 0"}
+{"cmd":"prop","cipher":"none","prop":"message text in rollback journal","value":"found"}
+{"cmd":"prop","cipher":"none","prop":"open with the right key","value":"ok: quick_check ok, 2000 messages, newest id 2000, 2000 hits"}
+{"cmd":"prop","cipher":"none","prop":"backup API, destination given no key","value":"ok: copied"}
+{"cmd":"prop","cipher":"none","prop":"  result opens with source key (no key)","value":"ok: quick_check ok, 2000 messages, newest id 2000, 2000 hits"}
+{"cmd":"prop","cipher":"none","prop":"  message text in result (no key)","value":"found"}
+{"cmd":"prop","cipher":"none","prop":"VACUUM INTO","value":"ok: written"}
+{"cmd":"prop","cipher":"none","prop":"  result opens with source key","value":"ok: quick_check ok, 2000 messages, newest id 2000, 2000 hits"}
+{"cmd":"prop","cipher":"none","prop":"  message text in result","value":"found"}
+{"cmd":"prop","cipher":"none","prop":"one bit flipped inside a page, then everything read","value":"ok: 2000 rows, 82890 bytes, 2000 hits, quick_check ok"}
+{"cmd":"prop","cipher":"chacha20","prop":"library","value":"SQLite3 Multiple Ciphers 2.8.0 (SQLite 3.54.1)"}
+{"cmd":"prop","cipher":"chacha20","prop":"compile option TEMP_STORE","value":"TEMP_STORE=2"}
+{"cmd":"prop","cipher":"chacha20","prop":"message text in database file","value":"not found"}
+{"cmd":"prop","cipher":"chacha20","prop":"message text in WAL file","value":"not found"}
+{"cmd":"prop","cipher":"chacha20","prop":"schema text in database or WAL","value":"not found"}
+{"cmd":"prop","cipher":"chacha20","prop":"message text in database file after checkpoint","value":"not found"}
+{"cmd":"prop","cipher":"chacha20","prop":"file starts with 'SQLite format 3'","value":"false"}
+{"cmd":"prop","cipher":"chacha20","prop":"header bytes 16-23 (page size, reserved bytes) in clear","value":"true, reserved bytes per page 32"}
+{"cmd":"prop","cipher":"chacha20","prop":"message text in rollback journal","value":"not found"}
+{"cmd":"prop","cipher":"chacha20","prop":"open with the right key","value":"ok: quick_check ok, 2000 messages, newest id 2000, 2000 hits"}
+{"cmd":"prop","cipher":"chacha20","prop":"open with a wrong key","value":"error: file is not a database"}
+{"cmd":"prop","cipher":"chacha20","prop":"open without a key","value":"error: file is not a database"}
+{"cmd":"prop","cipher":"chacha20","prop":"backup API, destination given same key","value":"ok: copied"}
+{"cmd":"prop","cipher":"chacha20","prop":"  result opens with source key (same key)","value":"ok: quick_check ok, 2000 messages, newest id 2000, 2000 hits"}
+{"cmd":"prop","cipher":"chacha20","prop":"  result opens with other key (same key)","value":"error: file is not a database"}
+{"cmd":"prop","cipher":"chacha20","prop":"  result opens without key (same key)","value":"error: file is not a database"}
+{"cmd":"prop","cipher":"chacha20","prop":"  message text in result (same key)","value":"not found"}
+{"cmd":"prop","cipher":"chacha20","prop":"backup API, destination given other key","value":"ok: copied"}
+{"cmd":"prop","cipher":"chacha20","prop":"  result opens with source key (other key)","value":"error: file is not a database"}
+{"cmd":"prop","cipher":"chacha20","prop":"  result opens with other key (other key)","value":"ok: quick_check ok, 2000 messages, newest id 2000, 2000 hits"}
+{"cmd":"prop","cipher":"chacha20","prop":"  result opens without key (other key)","value":"error: file is not a database"}
+{"cmd":"prop","cipher":"chacha20","prop":"  message text in result (other key)","value":"not found"}
+{"cmd":"prop","cipher":"chacha20","prop":"backup API, destination given no key","value":"error: backup is not supported with incompatible source and target databases"}
+{"cmd":"prop","cipher":"chacha20","prop":"  result opens with source key (no key)","value":"error: no such table: messages"}
+{"cmd":"prop","cipher":"chacha20","prop":"  result opens with other key (no key)","value":"error: no such table: messages"}
+{"cmd":"prop","cipher":"chacha20","prop":"  result opens without key (no key)","value":"error: no such table: messages"}
+{"cmd":"prop","cipher":"chacha20","prop":"  message text in result (no key)","value":"not found"}
+{"cmd":"prop","cipher":"chacha20","prop":"VACUUM INTO","value":"ok: written"}
+{"cmd":"prop","cipher":"chacha20","prop":"  result opens with source key","value":"ok: quick_check ok, 2000 messages, newest id 2000, 2000 hits"}
+{"cmd":"prop","cipher":"chacha20","prop":"  result opens without key","value":"error: file is not a database"}
+{"cmd":"prop","cipher":"chacha20","prop":"  message text in result","value":"not found"}
+{"cmd":"prop","cipher":"chacha20","prop":"rekey to another key in WAL mode","value":"ok: done"}
+{"cmd":"prop","cipher":"chacha20","prop":"  opens with old key","value":"error: file is not a database"}
+{"cmd":"prop","cipher":"chacha20","prop":"  opens with new key","value":"ok: quick_check ok, 2000 messages, newest id 2000, 2000 hits"}
+{"cmd":"prop","cipher":"chacha20","prop":"one bit flipped inside a page, then everything read","value":"error: database disk image is malformed"}
+{"cmd":"prop","cipher":"aegis","prop":"library","value":"SQLite3 Multiple Ciphers 2.8.0 (SQLite 3.54.1)"}
+{"cmd":"prop","cipher":"aegis","prop":"compile option TEMP_STORE","value":"TEMP_STORE=2"}
+{"cmd":"prop","cipher":"aegis","prop":"message text in database file","value":"not found"}
+{"cmd":"prop","cipher":"aegis","prop":"message text in WAL file","value":"not found"}
+{"cmd":"prop","cipher":"aegis","prop":"schema text in database or WAL","value":"not found"}
+{"cmd":"prop","cipher":"aegis","prop":"message text in database file after checkpoint","value":"not found"}
+{"cmd":"prop","cipher":"aegis","prop":"file starts with 'SQLite format 3'","value":"false"}
+{"cmd":"prop","cipher":"aegis","prop":"header bytes 16-23 (page size, reserved bytes) in clear","value":"true, reserved bytes per page 64"}
+{"cmd":"prop","cipher":"aegis","prop":"message text in rollback journal","value":"not found"}
+{"cmd":"prop","cipher":"aegis","prop":"open with the right key","value":"ok: quick_check ok, 2000 messages, newest id 2000, 2000 hits"}
+{"cmd":"prop","cipher":"aegis","prop":"open with a wrong key","value":"error: file is not a database"}
+{"cmd":"prop","cipher":"aegis","prop":"open without a key","value":"error: file is not a database"}
+{"cmd":"prop","cipher":"aegis","prop":"backup API, destination given same key","value":"ok: copied"}
+{"cmd":"prop","cipher":"aegis","prop":"  result opens with source key (same key)","value":"ok: quick_check ok, 2000 messages, newest id 2000, 2000 hits"}
+{"cmd":"prop","cipher":"aegis","prop":"  result opens with other key (same key)","value":"error: file is not a database"}
+{"cmd":"prop","cipher":"aegis","prop":"  result opens without key (same key)","value":"error: file is not a database"}
+{"cmd":"prop","cipher":"aegis","prop":"  message text in result (same key)","value":"not found"}
+{"cmd":"prop","cipher":"aegis","prop":"backup API, destination given other key","value":"ok: copied"}
+{"cmd":"prop","cipher":"aegis","prop":"  result opens with source key (other key)","value":"error: file is not a database"}
+{"cmd":"prop","cipher":"aegis","prop":"  result opens with other key (other key)","value":"ok: quick_check ok, 2000 messages, newest id 2000, 2000 hits"}
+{"cmd":"prop","cipher":"aegis","prop":"  result opens without key (other key)","value":"error: file is not a database"}
+{"cmd":"prop","cipher":"aegis","prop":"  message text in result (other key)","value":"not found"}
+{"cmd":"prop","cipher":"aegis","prop":"backup API, destination given no key","value":"error: backup is not supported with incompatible source and target databases"}
+{"cmd":"prop","cipher":"aegis","prop":"  result opens with source key (no key)","value":"error: no such table: messages"}
+{"cmd":"prop","cipher":"aegis","prop":"  result opens with other key (no key)","value":"error: no such table: messages"}
+{"cmd":"prop","cipher":"aegis","prop":"  result opens without key (no key)","value":"error: no such table: messages"}
+{"cmd":"prop","cipher":"aegis","prop":"  message text in result (no key)","value":"not found"}
+{"cmd":"prop","cipher":"aegis","prop":"VACUUM INTO","value":"ok: written"}
+{"cmd":"prop","cipher":"aegis","prop":"  result opens with source key","value":"ok: quick_check ok, 2000 messages, newest id 2000, 2000 hits"}
+{"cmd":"prop","cipher":"aegis","prop":"  result opens without key","value":"error: file is not a database"}
+{"cmd":"prop","cipher":"aegis","prop":"  message text in result","value":"not found"}
+{"cmd":"prop","cipher":"aegis","prop":"rekey to another key in WAL mode","value":"ok: done"}
+{"cmd":"prop","cipher":"aegis","prop":"  opens with old key","value":"error: file is not a database"}
+{"cmd":"prop","cipher":"aegis","prop":"  opens with new key","value":"ok: quick_check ok, 2000 messages, newest id 2000, 2000 hits"}
+{"cmd":"prop","cipher":"aegis","prop":"one bit flipped inside a page, then everything read","value":"error: database disk image is malformed"}
+{"cmd":"kdf","lib":"SQLite3 Multiple Ciphers 2.8.0 (SQLite 3.54.1)","cipher":"chacha20","keymode":"raw key","peak_rss_kib_before":4220,"peak_rss_kib":4220,"n":20,"mean_us":38,"p50_us":34,"p90_us":48,"p95_us":49,"p99_us":59,"p999_us":59,"max_us":59}
+{"cmd":"kdf","lib":"SQLite3 Multiple Ciphers 2.8.0 (SQLite 3.54.1)","cipher":"chacha20","keymode":"passphrase","peak_rss_kib_before":4220,"peak_rss_kib":4220,"n":20,"mean_us":14355,"p50_us":14391,"p90_us":14425,"p95_us":14437,"p99_us":14449,"p999_us":14449,"max_us":14449}
+{"cmd":"kdf","lib":"SQLite3 Multiple Ciphers 2.8.0 (SQLite 3.54.1)","cipher":"aegis","keymode":"raw key","peak_rss_kib_before":4216,"peak_rss_kib":4216,"n":20,"mean_us":23,"p50_us":21,"p90_us":26,"p95_us":32,"p99_us":44,"p999_us":44,"max_us":44}
+{"cmd":"kdf","lib":"SQLite3 Multiple Ciphers 2.8.0 (SQLite 3.54.1)","cipher":"aegis","keymode":"passphrase","peak_rss_kib_before":23612,"peak_rss_kib":23612,"n":20,"mean_us":12128,"p50_us":12113,"p90_us":12488,"p95_us":12788,"p99_us":13386,"p999_us":13386,"max_us":13386}

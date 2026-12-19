@@ -1,0 +1,53 @@
+v0.5.21
+image: litestream/litestream@sha256:1d27972093a7f6c0f2ca2f0af051b22520f8dcc7322cc84014776a3d0cdb9575
+=== none: create the database, start Litestream, write for 20 s ===
+{"cmd":"seed","lib":"SQLite3 Multiple Ciphers 2.8.0 (SQLite 3.54.1)","cipher":"none","label":"","messages":20000,"mean_body_bytes":85,"wall_s":0.0,"cpu_s":0.0,"db_bytes":3629056,"pages":886,"page_size":4096}
+{"cmd":"write","lib":"SQLite3 Multiple Ciphers 2.8.0 (SQLite 3.54.1)","cipher":"none","label":"litestream","sync":"normal","load":"100","per_s":100,"cpu_us":277,"wal_bytes":12409472,"n":2000,"mean_us":351,"p50_us":202,"p90_us":367,"p95_us":430,"p99_us":1031,"p999_us":24224,"max_us":45529}
+--- litestream replicate log ---
+time=2026-12-19T09:32:11.406Z level=INFO msg=litestream version=v0.5.21 log_level=""
+time=2026-12-19T09:32:11.420Z level=INFO msg="initialized db" path=/data/app.db
+time=2026-12-19T09:32:11.420Z level=INFO msg="replicating to" type=file sync-interval=1s path=/data/replica
+time=2026-12-19T09:32:11.420Z level=INFO msg="starting compaction monitor" system=store ltx_level=1 interval=30s
+time=2026-12-19T09:32:11.420Z level=INFO msg="starting compaction monitor" system=store ltx_level=2 interval=5m0s
+time=2026-12-19T09:32:11.420Z level=INFO msg="starting compaction monitor" system=store ltx_level=3 interval=1h0m0s
+time=2026-12-19T09:32:11.420Z level=INFO msg="starting compaction monitor" system=store ltx_level=9 interval=24h0m0s
+time=2026-12-19T09:32:11.420Z level=INFO msg="starting L0 retention monitor" system=store interval=15s retention=5m0s
+time=2026-12-19T09:32:30.059Z level=INFO msg="compaction complete" system=store db=app.db ltx_level=1 txid.min=0000000000000002 txid.max=0000000000000023 size=2006490
+time=2026-12-19T09:32:39.883Z level=INFO msg="signal received, litestream shutting down" signal=terminated
+time=2026-12-19T09:32:39.886Z level=INFO msg="litestream shut down"
+--- litestream restore ---
+--- original, then restored copy ---
+{"cmd":"verify","cipher":"none","label":"original","with_key":"ok: quick_check ok, 22200 messages, newest id 22200, 2543 hits","with_key_b":"error: not applicable","without_key":"ok: quick_check ok, 22200 messages, newest id 22200, 2543 hits","wall_s":0.0}
+{"cmd":"verify","cipher":"none","label":"restored","with_key":"ok: quick_check ok, 22200 messages, newest id 22200, 2543 hits","with_key_b":"error: not applicable","without_key":"ok: quick_check ok, 22200 messages, newest id 22200, 2543 hits","wall_s":0.0}
+/data:
+total 8896
+drwxr-xr-x 1 root root      84 Dec 19 09:32 .
+drwxr-xr-x 1 root root      28 Dec 19 09:32 ..
+drwxr-xr-x 1 root root       6 Dec 19 09:32 .app.db-litestream
+-rw-r--r-- 1 root root 4554752 Dec 19 09:32 app.db
+drwxr-xr-x 1 root root       6 Dec 19 09:32 replica
+-rw-r--r-- 1 root root 4554752 Dec 19 09:32 restored.db
+
+/data/replica:
+total 0
+drwxr-xr-x 1 root root  6 Dec 19 09:32 .
+drwxr-xr-x 1 root root 84 Dec 19 09:32 ..
+drwxr-xr-x 1 root root  6 Dec 19 09:32 ltx
+=== chacha20: create the database, start Litestream, write for 20 s ===
+{"cmd":"seed","lib":"SQLite3 Multiple Ciphers 2.8.0 (SQLite 3.54.1)","cipher":"chacha20","label":"","messages":20000,"mean_body_bytes":85,"wall_s":0.0,"cpu_s":0.0,"db_bytes":3760128,"pages":918,"page_size":4096}
+{"cmd":"write","lib":"SQLite3 Multiple Ciphers 2.8.0 (SQLite 3.54.1)","cipher":"chacha20","label":"litestream","sync":"normal","load":"100","per_s":100,"cpu_us":406,"wal_bytes":5079992,"n":2000,"mean_us":469,"p50_us":266,"p90_us":456,"p95_us":560,"p99_us":2765,"p999_us":25422,"max_us":30665}
+--- litestream replicate log ---
+time=2026-12-19T09:32:41.023Z level=INFO msg=litestream version=v0.5.21 log_level=""
+Error: cannot open store: initialize local database: file is not a database (26)
+--- litestream restore ---
+Error: no matching backup files available: cannot calc restore plan: transaction not available
+restore exited with an error
+--- original, then restored copy ---
+{"cmd":"verify","cipher":"chacha20","label":"original","with_key":"ok: quick_check ok, 22200 messages, newest id 22200, 2539 hits","with_key_b":"error: file is not a database","without_key":"error: file is not a database","wall_s":0.0}
+{"cmd":"verify","cipher":"chacha20","label":"restored","with_key":"error: unable to open database file: /data/restored.db","with_key_b":"error: unable to open database file: /data/restored.db","without_key":"error: unable to open database file: /data/restored.db","wall_s":0.0}
+ls: cannot access '/data/replica': No such file or directory
+/data:
+total 4672
+drwxr-xr-x 1 root root      12 Dec 19 09:33 .
+drwxr-xr-x 1 root root      28 Dec 19 09:33 ..
+-rw-r--r-- 1 root root 4784128 Dec 19 09:33 app.db
