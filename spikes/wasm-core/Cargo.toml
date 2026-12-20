@@ -1,0 +1,24 @@
+# Throwaway measurement spike (docs/spikes/wasm-core.md). Not part of the
+# product workspace; nothing here ships.
+[workspace]
+resolver = "3"
+members = ["crates/protocol", "crates/core", "crates/web", "crates/hello", "crates/tools"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1.0.230", default-features = false, features = ["std", "derive"] }
+serde_json = { version = "1.0.157", default-features = false, features = ["std"] }
+wasm-bindgen = { version = "=0.2.130", default-features = false, features = ["std"] }
+serde-wasm-bindgen = "0.6.5"
+
+# The size-oriented profile; build.sh overrides opt-level per variant.
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,6 @@
+/target/
+/data/
+/ts/dist/
+/bench/pkg/
+/bench/dist/
+/node_modules/

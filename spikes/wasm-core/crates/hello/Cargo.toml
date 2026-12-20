@@ -1,0 +1,13 @@
+[package]
+name = "hello"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Size floor: one wasm-bindgen export taking and returning a string.
+[lib]
+name = "hello"
+crate-type = ["cdylib"]
+
+[dependencies]
+wasm-bindgen.workspace = true

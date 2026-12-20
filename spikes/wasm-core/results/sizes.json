@@ -1,0 +1,12 @@
+[
+  {"variant":"hello-z","wasm":{"raw":13019,"gzip":5909,"brotli":5057},"js":{"raw":6857,"gzip":1998,"brotli":1774}},
+  {"variant":"json-z-nowopt","wasm":{"raw":204895,"gzip":71707,"brotli":59822},"js":{"raw":14597,"gzip":2989,"brotli":2639}},
+  {"variant":"json-z","wasm":{"raw":190739,"gzip":72237,"brotli":60203},"js":{"raw":14597,"gzip":2989,"brotli":2639}},
+  {"variant":"json-s-nowopt","wasm":{"raw":236007,"gzip":75163,"brotli":61445},"js":{"raw":14597,"gzip":2989,"brotli":2639}},
+  {"variant":"json-s","wasm":{"raw":224488,"gzip":75260,"brotli":61149},"js":{"raw":14597,"gzip":2989,"brotli":2639}},
+  {"variant":"json-3-nowopt","wasm":{"raw":310577,"gzip":97036,"brotli":77547},"js":{"raw":14597,"gzip":2989,"brotli":2639}},
+  {"variant":"json-3","wasm":{"raw":286419,"gzip":98364,"brotli":78022},"js":{"raw":14597,"gzip":2989,"brotli":2639}},
+  {"variant":"swb-z","wasm":{"raw":197712,"gzip":74971,"brotli":62816},"js":{"raw":17357,"gzip":3391,"brotli":3007}},
+  {"variant":"swb-3","wasm":{"raw":296581,"gzip":102178,"brotli":80939},"js":{"raw":17357,"gzip":3391,"brotli":3007}},
+  {"variant":"ts","js":{"raw":7413,"gzip":2361,"brotli":2146}}
+]

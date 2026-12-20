@@ -332,7 +332,8 @@ brackets; none is final until its ADR is accepted.
 11. Push notification architecture (decide shape in M0, build in M6)
 12. Client architecture: shared Rust `client-core` (decided); ADR covers
     whether the web client uses it as WebAssembly or implements the protocol
-    in TypeScript, measured against the web budgets
+    in TypeScript, measured against the web budgets — measured provisionally
+    in [`spikes/wasm-core.md`](spikes/wasm-core.md)
 13. Client UI technology over `client-core` — open (platform-native, Slint,
     other); spike judged on native feel and performance (C-11)
 14. Cryptography policy: TLS configuration with hybrid post-quantum key
@@ -369,7 +370,9 @@ brackets; none is final until its ADR is accepted.
   full-text search; Litestream does not work.
 - Whether a pure-Rust TLS crypto provider with post-quantum key exchange is
   mature enough, or the C/asm provider must be an accepted exception.
-- Whether the shared Rust core as WebAssembly fits the web size budget.
+- Whether the shared Rust core as WebAssembly fits the web size budget —
+  measured provisionally in [`spikes/wasm-core.md`](spikes/wasm-core.md):
+  it fits (about 60 KB brotli) but needs `'wasm-unsafe-eval'`.
 - Web framework bake-off (Svelte 5, Solid, Preact + signals): the same
   channel/message screen in each, measured for bundle size, warm start,
   switch and input latency, and checked under the strict Content-Security-
