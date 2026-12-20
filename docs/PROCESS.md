@@ -379,7 +379,9 @@ brackets; none is final until its ADR is accepted.
   Policy and Trusted Types.
 - Local cache warm start: in-memory store hydrated from IndexedDB vs
   alternatives — no published benchmark exists.
-- History prepend without scroll jump in stable Safari.
+- History prepend without scroll jump in stable Safari — measured
+  provisionally in [`spikes/safari-scroll.md`](spikes/safari-scroll.md):
+  Safari anchors natively; the top-of-list case needs a fix in every engine.
 - WebSocket read-buffer tuning — confirmed: the default costs 138 KiB per
   socket (57 MB at 400); a 4 KiB buffer costs 16 KiB
   ([`spikes/ws-memory.md`](spikes/ws-memory.md)).

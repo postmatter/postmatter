@@ -1,13 +1,13 @@
 # Status
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Keep this file short and current: one line per item, trim finished work, and
 put the detail in `docs/` (see `AGENTS.md`).
 
 ## Where we are
 
-Planning phase. No product code exists yet; four measurement spikes are done. The repository is at
+Planning phase. No product code exists yet; five measurement spikes are done. The repository is at
 `github.com/postmatter/postmatter` (`origin`). Three documents are drafted:
 
 - `docs/REQUIREMENTS.md` — Draft 1, including MVP scope (§1.3) and security (§7)
@@ -15,7 +15,7 @@ Planning phase. No product code exists yet; four measurement spikes are done. Th
 - `reports/Rust team chat prior art.md` — prior-art research report
 
 Every performance and bandwidth budget in the requirements is a proposed
-starting number. Only the four spikes under "Done" have been measured, and
+starting number. Only the five spikes under "Done" have been measured, and
 only provisionally (not on the reference machine).
 
 ## Next steps (milestone M0 — foundations and spikes)
@@ -40,7 +40,6 @@ only provisionally (not on the reference machine).
    replace the proposed budgets with measured ones:
    - Dependency audit baseline (unsafe and non-Rust footprint)
    - Web framework bake-off (Svelte 5, Solid, Preact) under the strict CSP
-   - Safari scroll behaviour for the message list
    - Static-build allocator cost
 6. **Then M1 (MVP)**: server + web client, public channels, text messages.
 
@@ -74,6 +73,11 @@ only provisionally (not on the reference machine).
   TypeScript, first view 10 ms slower, needs `'wasm-unsafe-eval'` in every
   engine; `forbid(unsafe_code)` misses macro-made `unsafe`; TS port drifted
   on first run — [`docs/spikes/wasm-core.md`](docs/spikes/wasm-core.md)
+- Spike, Safari scroll (provisional): Safari 27.2 has scroll anchoring
+  (the report is out of date); no engine anchors at the top, so a small
+  `scrollTop` fix is needed everywhere; avoid `content-visibility`; desktop
+  Safari and touch still to test —
+  [`docs/spikes/safari-scroll.md`](docs/spikes/safari-scroll.md)
 
 ## Decided so far
 

@@ -1,0 +1,11 @@
+/* docs/spikes/safari-scroll.md. The list is a fixed-size scroll container. */
+html, body { margin: 0; font: 15px/1.4 system-ui, sans-serif; }
+#status { margin: 4px 8px; font-size: 12px; }
+.list { height: 480px; width: 340px; overflow-y: auto; margin: 0 8px; padding: 0; list-style: none;
+  border: 1px solid #ccc; }
+.list.no-anchor, .list.no-anchor > * { overflow-anchor: none; }
+.list.reverse { display: flex; flex-direction: column-reverse; }
+.row { padding: 4px 10px; border-bottom: 1px solid #eee; }
+.row .who { font-weight: 600; margin-right: 6px; }
+.list.cv .row { content-visibility: auto; contain-intrinsic-size: auto 44px; }
+.grow { background: #ddd; }
