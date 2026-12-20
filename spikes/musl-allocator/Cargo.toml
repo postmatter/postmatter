@@ -1,0 +1,43 @@
+# Throwaway measurement spike (docs/spikes/musl-allocator.md). Not part of the
+# product workspace; nothing here ships.
+[workspace]
+
+[package]
+name = "musl-allocator-spike"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[features]
+# At most one: the global allocator. None means the C library's malloc
+# (musl's mallocng on the musl target, ptmalloc on glibc).
+alloc-mimalloc = ["dep:mimalloc"]
+alloc-jemalloc = ["dep:tikv-jemallocator"]
+alloc-dlmalloc = ["dep:dlmalloc"]
+
+[[bin]]
+name = "server"
+path = "src/bin/server.rs"
+
+[[bin]]
+name = "loadgen"
+path = "src/bin/loadgen.rs"
+
+[[bin]]
+name = "allocbench"
+path = "src/bin/allocbench.rs"
+
+[dependencies]
+axum = { version = "0.8.9", default-features = false, features = ["ws", "tokio", "http1", "json", "query"] }
+tokio = { version = "1.54.2", features = ["rt", "rt-multi-thread", "macros", "net", "time", "sync"] }
+tokio-tungstenite = "0.30"
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+rusqlite = { version = "0.44.0", default-features = false, features = ["bundled", "cache"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+mimalloc = { version = "0.1.52", optional = true, default-features = false }
+tikv-jemallocator = { version = "0.8.0", optional = true }
+dlmalloc = { version = "0.2.14", optional = true, features = ["global"] }
+
+[profile.release]
+strip = true
