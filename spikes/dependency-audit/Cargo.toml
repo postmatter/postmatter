@@ -1,0 +1,53 @@
+# Throwaway measurement spike (docs/spikes/dependency-audit.md). Not part of
+# the product workspace; nothing here ships.
+#
+# A stand-in for the server's dependency set, taken from the prior-art
+# report's registry-verified defaults, so the dependency tree can be audited
+# before the walking skeleton exists. Default features are switched off
+# everywhere and only what the server would use is turned on.
+[workspace]
+
+[package]
+name = "dependency-audit-spike"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "candidate"
+path = "src/main.rs"
+
+[features]
+# Exactly one TLS provider for the outbound client (email recovery, S-13).
+# With none, rustls is built with no provider, which is the floor the server
+# would have if all TLS lived in a reverse proxy and email went elsewhere.
+tls-aws-lc = ["rustls/aws_lc_rs", "rustls/prefer-post-quantum"]
+tls-graviola = ["dep:rustls-graviola"]
+tls-ring = ["rustls/ring"]
+
+[dependencies]
+# HTTP, WebSocket, runtime
+axum = { version = "0.8.9", default-features = false, features = ["ws", "tokio", "http1", "json", "query"] }
+tokio = { version = "1.54.2", default-features = false, features = ["rt-multi-thread", "net", "sync", "time", "signal", "macros"] }
+# Storage. The real build links SQLite3 Multiple Ciphers through the same
+# crates (docs/spikes/encrypted-sqlite.md); bundled SQLite stands in for it.
+rusqlite = { version = "0.44.0", default-features = false, features = ["bundled", "backup"] }
+# Passkeys (F-AUTH-2)
+webauthn-rs = { version = "0.6.3", default-features = false }
+# Wire format, API spec
+serde = { version = "1.0.230", default-features = false, features = ["std", "derive"] }
+serde_json = { version = "1.0.157", default-features = false, features = ["std"] }
+utoipa = { version = "6.0.0", default-features = false, features = ["macros"] }
+# Logs (O-8)
+tracing = { version = "0.1.45", default-features = false, features = ["std"] }
+tracing-subscriber = { version = "0.3.24", default-features = false, features = ["std", "fmt", "json"] }
+# Session tokens: random, stored as a hash (S-10)
+getrandom = { version = "0.4.4", default-features = false }
+sha2 = { version = "0.11.3", default-features = false }
+# Outbound email over TLS with compiled-in roots (O-1: no host CA bundle)
+lettre = { version = "0.11.26", default-features = false, features = ["smtp-transport", "builder", "tokio1-rustls", "rustls-no-provider", "webpki-roots"] }
+rustls = { version = "0.23.49", default-features = false, features = ["std", "tls12", "logging"] }
+rustls-graviola = { version = "0.4.6", optional = true }
+
+[profile.release]
+strip = true

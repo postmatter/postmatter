@@ -343,6 +343,8 @@ brackets; none is final until its ADR is accepted.
     [`spikes/encrypted-sqlite.md`](spikes/encrypted-sqlite.md)
 16. Non-Rust and `unsafe` exceptions: which C/asm components are accepted
     (storage engine, TLS crypto provider) and why no pure-Rust option suffices
+    — baseline measured provisionally in
+    [`spikes/dependency-audit.md`](spikes/dependency-audit.md)
 17. Exposed surface: the allow-list of unauthenticated routes, local-only
     admin/metrics socket, process sandboxing
 18. TLS termination: in-process vs a reverse proxy in front (affects the

@@ -1,13 +1,13 @@
 # Status
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Keep this file short and current: one line per item, trim finished work, and
 put the detail in `docs/` (see `AGENTS.md`).
 
 ## Where we are
 
-Planning phase. No product code exists yet; four measurement spikes are done. The repository is at
+Planning phase. No product code exists yet; five measurement spikes are done. The repository is at
 `github.com/postmatter/postmatter` (`origin`). Three documents are drafted:
 
 - `docs/REQUIREMENTS.md` — Draft 1, including MVP scope (§1.3) and security (§7)
@@ -15,7 +15,7 @@ Planning phase. No product code exists yet; four measurement spikes are done. Th
 - `reports/Rust team chat prior art.md` — prior-art research report
 
 Every performance and bandwidth budget in the requirements is a proposed
-starting number. Only the four spikes under "Done" have been measured, and
+starting number. Only the five spikes under "Done" have been measured, and
 only provisionally (not on the reference machine).
 
 ## Next steps (milestone M0 — foundations and spikes)
@@ -38,7 +38,6 @@ only provisionally (not on the reference machine).
    drill wired in before any feature breadth.
 5. **Run the measurement spikes** (PROCESS §9; report's spike table) and
    replace the proposed budgets with measured ones:
-   - Dependency audit baseline (unsafe and non-Rust footprint)
    - Web framework bake-off (Svelte 5, Solid, Preact) under the strict CSP
    - Safari scroll behaviour for the message list
    - Static-build allocator cost
@@ -52,6 +51,7 @@ only provisionally (not on the reference machine).
 | TLS: reverse proxy in front vs in-process C/assembly crypto provider (Q17) | Deferred — decide before first deployment |
 | Forge (Q18) | `origin` is GitHub; CI not set up yet; workflows kept portable to Forgejo Actions |
 | Client UI technology on mobile (Q14) | Open — must feel native and performant; candidates include native, Slint and Rune; spike before M6 |
+| Supply-chain gate: cargo-deny only, or cargo-vet with trusted publishers | Open — numbers in the [dependency audit spike](docs/spikes/dependency-audit.md) |
 | LLM review tooling for the merge gate | Not yet researched |
 | Mattermost API compatibility | Not evaluated; presumed rejected |
 | Remaining open questions | `docs/REQUIREMENTS.md` §9 |
@@ -74,6 +74,11 @@ only provisionally (not on the reference machine).
   TypeScript, first view 10 ms slower, needs `'wasm-unsafe-eval'` in every
   engine; `forbid(unsafe_code)` misses macro-made `unsafe`; TS port drifted
   on first run — [`docs/spikes/wasm-core.md`](docs/spikes/wasm-core.md)
+- Spike, dependency audit baseline (provisional, stand-in tree): 199 runtime
+  crates, SQLite the only C; webauthn-rs brings 73 of them and has no ML-DSA;
+  aws-lc-rs adds 1.4 M lines of C, ring is deprecated in rustls; full
+  cargo-vet audit infeasible (5.5 M lines) —
+  [`docs/spikes/dependency-audit.md`](docs/spikes/dependency-audit.md)
 
 ## Decided so far
 

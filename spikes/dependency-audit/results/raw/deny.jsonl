@@ -1,0 +1,4 @@
+{"cmd": "deny", "variant": "none", "diagnostics": {"warning:duplicate": 15, "warning:license-not-encountered": 2, "None:None": 1}}
+{"cmd": "deny", "variant": "tls-aws-lc", "diagnostics": {"warning:license-not-encountered": 1, "warning:duplicate": 15, "None:None": 1}}
+{"cmd": "deny", "variant": "tls-graviola", "diagnostics": {"warning:license-not-encountered": 1, "warning:duplicate": 15, "None:None": 1}}
+{"cmd": "deny", "variant": "tls-ring", "diagnostics": {"warning:duplicate": 15, "warning:license-not-encountered": 2, "None:None": 1}}

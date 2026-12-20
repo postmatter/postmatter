@@ -1,0 +1,384 @@
+recommended audits for safe-to-deploy:
+    Command                                               Publisher                           Used By                                       Audit Size
+    cargo vet diff equivalent 1.0.2 1.0.3                 cuviper                             indexmap                                      3 files changed, 9 insertions(+), 3 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust Josh Stone (cuviper) - consider cargo vet trust equivalent or cargo vet trust --all cuviper
+    cargo vet diff form_urlencoded 1.2.2 1.2.3            Manishearth                         url, axum, and serde_urlencoded               3 files changed, 6 insertions(+), 11 deletions(-)
+      NOTE: mozilla and bytecode-alliance trust Manish Goregaokar (Manishearth) - consider cargo vet trust form_urlencoded Manishearth
+    cargo vet diff sync_wrapper 1.0.2 1.0.3               rkuhn                               axum, tower, and axum-core                    3 files changed, 17 insertions(+), 5 deletions(-)
+    cargo vet diff cfg-if 1.0.4 1.0.5                     rust-lang-owner                     half, ring, sha1, sha2, js-sys, and 7 others  7 files changed, 20 insertions(+), 5 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust rust-lang-owner - consider cargo vet trust cfg-if rust-lang-owner
+    cargo vet diff rustversion 1.0.22 1.0.23              dtolnay                             wasm-bindgen                                  5 files changed, 19 insertions(+), 13 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust rustversion or cargo vet trust --all dtolnay
+    cargo vet diff crypto-common 0.1.6 0.1.7              newpavlov                           digest                                        3 files changed, 25 insertions(+), 8 deletions(-)
+    cargo vet diff httpdate 1.0.3 1.0.4                   pyfisch                             hyper and lettre                              5 files changed, 30 insertions(+), 6 deletions(-)
+    cargo vet diff idna_adapter 1.2.1 1.2.2               hsivonen                            idna                                          4 files changed, 20 insertions(+), 17 deletions(-)
+    cargo vet diff rand 0.9.4 0.9.5                       github:rust-random/rand             tungstenite                                   6 files changed, 53 insertions(+), 2 deletions(-)
+    cargo vet diff proc-macro2 1.0.106 1.0.107            dtolnay                             syn, quote, der_derive, and 23 others         8 files changed, 27 insertions(+), 30 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust proc-macro2 or cargo vet trust --all dtolnay
+    cargo vet diff version_check 0.9.4 0.9.5              SergioBenitez                       generic-array                                 4 files changed, 55 insertions(+), 4 deletions(-)
+    cargo vet diff stable_deref_trait 1.2.0 1.2.1         Storyyeller                         yoke                                          3 files changed, 45 insertions(+), 18 deletions(-)
+    cargo vet diff synstructure 0.13.2 0.14.0             mystor                              yoke-derive and zerofrom-derive               4 files changed, 40 insertions(+), 41 deletions(-)
+    cargo vet diff lazy_static 1.5.0 1.5.1                rust-lang-owner                     sharded-slab                                  5 files changed, 59 insertions(+), 25 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust rust-lang-owner - consider cargo vet trust lazy_static rust-lang-owner
+    cargo vet diff sha1 0.10.6 0.10.7                     github:RustCrypto/hashes            axum and tungstenite                          6 files changed, 49 insertions(+), 45 deletions(-)
+    cargo vet diff zerofrom 0.1.6 0.1.8                   sffc                                yoke, zerovec, zerotrie, and 2 others         3 files changed, 79 insertions(+), 22 deletions(-)
+      NOTE: mozilla and bytecode-alliance trust Manish Goregaokar (Manishearth), who published another version of this crate - consider cargo vet trust zerofrom Manishearth
+    cargo vet diff potential_utf 0.1.4 0.1.6              sffc                                icu_collections                               6 files changed, 101 insertions(+), 22 deletions(-)
+      NOTE: mozilla and bytecode-alliance trust Manish Goregaokar (Manishearth), who published another version of this crate - consider cargo vet trust potential_utf Manishearth
+    cargo vet diff autocfg 1.5.0 1.5.2                    cuviper                             indexmap and num-traits                       6 files changed, 89 insertions(+), 35 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust Josh Stone (cuviper) - consider cargo vet trust autocfg or cargo vet trust --all cuviper
+    cargo vet inspect darling_macro 0.24.1                TedDriggs                           darling                                       125 lines
+    cargo vet diff zerofrom-derive 0.1.6 0.1.8            sffc                                zerofrom                                      5 files changed, 100 insertions(+), 47 deletions(-)
+      NOTE: mozilla and bytecode-alliance trust Manish Goregaokar (Manishearth), who published another version of this crate - consider cargo vet trust zerofrom-derive Manishearth
+    cargo vet diff serde_core 1.0.228 1.0.230             dtolnay                             axum, jiff, time, uuid, serde, and 5 others   9 files changed, 47 insertions(+), 114 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust serde_core or cargo vet trust --all dtolnay
+    cargo vet inspect jiff-tzdb-platform 0.1.3            BurntSushi                          jiff                                          168 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust Andrew Gallant (BurntSushi) - consider cargo vet trust jiff-tzdb-platform BurntSushi
+    cargo vet inspect jiff-tzdb-platform 1.0.0            github:BurntSushi/jiff              jiff                                          169 lines
+      NOTE: bytecode-alliance trusts github:BurntSushi/jiff - consider cargo vet trust jiff-tzdb-platform github:BurntSushi/jiff
+    cargo vet diff pem-rfc7468 0.7.0 1.0.0                tarcieri                            der and elliptic-curve                        13 files changed, 127 insertions(+), 42 deletions(-)
+    cargo vet diff http-body 1.0.1 1.1.0                  seanmonstar                         axum, hyper, axum-core, and 2 others          7 files changed, 159 insertions(+), 11 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust Sean McArthur (seanmonstar) - consider cargo vet trust http-body seanmonstar
+    cargo vet diff serde 1.0.228 1.0.230                  dtolnay                             url, chrono, utoipa, serdect, and 16 others   15 files changed, 61 insertions(+), 111 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust serde or cargo vet trust --all dtolnay
+    cargo vet diff iana-time-zone 0.1.64 0.1.65           github:strawlab/iana-time-zone      chrono                                        10 files changed, 147 insertions(+), 32 deletions(-)
+    cargo vet inspect asn1-rs-impl 0.2.0                  chifflier                           asn1-rs                                       190 lines
+    cargo vet inspect tower-layer 0.1.0                   carllerche                          axum, tower, and axum-core                    193 lines
+      NOTE: mozilla trusts Carl Lerche (carllerche) - consider cargo vet trust tower-layer carllerche
+    cargo vet diff icu_normalizer_data 2.1.1 2.4.0        robertbastian                       icu_normalizer                                12 files changed, 128 insertions(+), 72 deletions(-)
+      NOTE: mozilla trusts Robert Bastian (robertbastian) - consider cargo vet trust icu_normalizer_data robertbastian
+    cargo vet diff zeroize_derive 1.4.2 1.5.0             github:RustCrypto/utils             zeroize                                       6 files changed, 132 insertions(+), 70 deletions(-)
+    cargo vet diff universal-hash 0.5.1 0.6.1             github:RustCrypto/traits            polyval                                       6 files changed, 110 insertions(+), 99 deletions(-)
+    cargo vet diff flagset 0.4.3 0.4.7                    rjzak                               der                                           12 files changed, 162 insertions(+), 59 deletions(-)
+    cargo vet diff ghash 0.5.0 0.6.0                      github:RustCrypto/universal-hashes  aes-gcm                                       8 files changed, 142 insertions(+), 95 deletions(-)
+    cargo vet diff litemap 0.8.1 0.8.3                    sffc                                icu_locale_core                               10 files changed, 191 insertions(+), 46 deletions(-)
+      NOTE: mozilla and bytecode-alliance trust Manish Goregaokar (Manishearth), who published another version of this crate - consider cargo vet trust litemap Manishearth
+    cargo vet diff android_system_properties 0.1.5 0.1.7  nical                               iana-time-zone                                5 files changed, 209 insertions(+), 41 deletions(-)
+    cargo vet diff powerfmt 0.2.0 0.2.1                   jhpratt                             time                                          7 files changed, 202 insertions(+), 67 deletions(-)
+    cargo vet diff rand 0.10.3 0.10.5                     github:rust-random/rand             crypto-glue and webauthn-rs-core              12 files changed, 236 insertions(+), 35 deletions(-)
+    cargo vet inspect windows_aarch64_gnullvm 0.52.6      kennykerr                           windows-targets                               278 lines
+      NOTE: isrg, zcash, mozilla, and 1 other trust Kenny Kerr (kennykerr) - consider cargo vet trust windows_aarch64_gnullvm or cargo vet trust --all kennykerr
+    cargo vet inspect windows_aarch64_msvc 0.52.6         kennykerr                           windows-targets                               278 lines
+      NOTE: isrg, zcash, mozilla, and 1 other trust Kenny Kerr (kennykerr) - consider cargo vet trust windows_aarch64_msvc kennykerr
+    cargo vet inspect windows_i686_gnu 0.52.6             kennykerr                           windows-targets                               278 lines
+      NOTE: isrg, zcash, mozilla, and 1 other trust Kenny Kerr (kennykerr) - consider cargo vet trust windows_i686_gnu kennykerr
+    cargo vet inspect windows_i686_gnullvm 0.52.6         kennykerr                           windows-targets                               278 lines
+      NOTE: isrg, zcash, mozilla, and 1 other trust Kenny Kerr (kennykerr) - consider cargo vet trust windows_i686_gnullvm or cargo vet trust --all kennykerr
+    cargo vet inspect windows_i686_msvc 0.52.6            kennykerr                           windows-targets                               278 lines
+      NOTE: isrg, zcash, mozilla, and 1 other trust Kenny Kerr (kennykerr) - consider cargo vet trust windows_i686_msvc kennykerr
+    cargo vet inspect windows_x86_64_gnu 0.52.6           kennykerr                           windows-targets                               278 lines
+      NOTE: isrg, zcash, mozilla, and 1 other trust Kenny Kerr (kennykerr) - consider cargo vet trust windows_x86_64_gnu kennykerr
+    cargo vet inspect windows_x86_64_gnullvm 0.52.6       kennykerr                           windows-targets                               278 lines
+      NOTE: isrg, zcash, mozilla, and 1 other trust Kenny Kerr (kennykerr) - consider cargo vet trust windows_x86_64_gnullvm or cargo vet trust --all kennykerr
+    cargo vet inspect windows_x86_64_msvc 0.52.6          kennykerr                           windows-targets                               278 lines
+      NOTE: isrg, zcash, mozilla, and 1 other trust Kenny Kerr (kennykerr) - consider cargo vet trust windows_x86_64_msvc kennykerr
+    cargo vet diff tracing-core 0.1.36 0.1.37             hds                                 tracing, tracing-serde, and 1 other           10 files changed, 149 insertions(+), 151 deletions(-)
+    cargo vet diff rand_chacha 0.9.0 0.10.1               github:rust-random/rngs             webauthn-rs-core                              7 files changed, 158 insertions(+), 145 deletions(-)
+    cargo vet diff tracing-attributes 0.1.30 0.1.32       hds                                 tracing                                       12 files changed, 245 insertions(+), 73 deletions(-)
+    cargo vet diff slab 0.4.8 0.4.12                      Darksonn                            futures-util                                  7 files changed, 256 insertions(+), 90 deletions(-)
+      NOTE: cargo vet import ariel-os would reduce this to a 55-line diff
+      NOTE: mozilla and bytecode-alliance trust Alice Ryhl (Darksonn) - consider cargo vet trust slab Darksonn
+    cargo vet diff zeroize 1.9.1 1.9.2                    github:RustCrypto/utils             der, rsa, sec1, ecdsa, digest, and 10 others  9 files changed, 248 insertions(+), 98 deletions(-)
+    cargo vet diff deranged 0.5.8 0.5.9                   github:jhpratt/deranged             time                                          4 files changed, 250 insertions(+), 112 deletions(-)
+    cargo vet diff inout 0.2.2 0.2.6                      github:RustCrypto/utils             aead and cipher                               9 files changed, 289 insertions(+), 85 deletions(-)
+    cargo vet inspect windows-targets 0.52.6              kennykerr                           windows-sys                                   409 lines
+      NOTE: isrg, zcash, mozilla, and 1 other trust Kenny Kerr (kennykerr) - consider cargo vet trust windows-targets or cargo vet trust --all kennykerr
+    cargo vet diff fastrand 2.3.0 2.5.0                   taiki-e                             lettre                                        8 files changed, 389 insertions(+), 59 deletions(-)
+    cargo vet inspect wasm-bindgen-macro 0.2.130          github:wasm-bindgen/wasm-bindgen    wasm-bindgen                                  450 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust Alex Crichton (alexcrichton), who published another version of this crate - consider cargo vet trust wasm-bindgen-macro alexcrichton
+    cargo vet diff thread_local 1.1.9 1.1.10              Amanieu                             tracing-subscriber                            9 files changed, 260 insertions(+), 199 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust Amanieu d'Antras (Amanieu) - consider cargo vet trust thread_local or cargo vet trust --all Amanieu
+    cargo vet inspect webauthn-attestation-ca 0.6.3       Firstyear                           webauthn-rs-core                              459 lines
+    cargo vet diff serde_path_to_error 0.1.11 0.1.20      dtolnay                             axum                                          11 files changed, 294 insertions(+), 184 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust serde_path_to_error or cargo vet trust --all dtolnay
+    cargo vet diff schemars 1.1.0 1.2.3                   GREsau                              serde_with                                    28 files changed, 388 insertions(+), 102 deletions(-)
+    cargo vet diff zerovec-derive 0.11.2 0.11.7           robertbastian                       zerovec                                       14 files changed, 390 insertions(+), 108 deletions(-)
+      NOTE: mozilla trusts Robert Bastian (robertbastian) - consider cargo vet trust zerovec-derive robertbastian
+    cargo vet inspect tower-service 0.3.1                 davidpdrsn                          axum, tower, axum-core, and hyper-util        501 lines
+    cargo vet diff cpufeatures 0.3.1 0.2.17               tarcieri                            sha1                                          12 files changed, 226 insertions(+), 276 deletions(-)
+    cargo vet diff log 0.4.29 0.4.35                      github:rust-lang/log                jiff, rustls, jiff-core, and 3 others         13 files changed, 427 insertions(+), 79 deletions(-)
+      NOTE: cargo vet import ariel-os would reduce this to a 190-line diff
+      NOTE: bytecode-alliance trusts github:rust-lang/log - consider cargo vet trust log github:rust-lang/log
+    cargo vet diff signal-hook-registry 1.4.1 1.4.9       vorner                              tokio                                         6 files changed, 403 insertions(+), 128 deletions(-)
+    cargo vet diff tinystr 0.8.1 0.8.5                    robertbastian                       icu_locale_core                               10 files changed, 385 insertions(+), 169 deletions(-)
+      NOTE: mozilla trusts Robert Bastian (robertbastian) - consider cargo vet trust tinystr robertbastian
+    cargo vet diff serde_derive 1.0.228 1.0.230           dtolnay                             url, serde, and serde_core                    14 files changed, 287 insertions(+), 272 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust serde_derive or cargo vet trust --all dtolnay
+    cargo vet diff half 2.5.0 2.7.1                       VoidStarKat                         serde_cbor_2                                  15 files changed, 453 insertions(+), 137 deletions(-)
+    cargo vet diff wasm-bindgen-shared 0.2.92 0.2.130     github:wasm-bindgen/wasm-bindgen    wasm-bindgen and wasm-bindgen-macro-support   7 files changed, 557 insertions(+), 36 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust Alex Crichton (alexcrichton), who published another version of this crate - consider cargo vet trust wasm-bindgen-shared alexcrichton
+    cargo vet diff cmake 0.1.49 0.1.58                    rust-lang-owner                     aws-lc-sys                                    8 files changed, 477 insertions(+), 147 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust rust-lang-owner - consider cargo vet trust cmake rust-lang-owner
+    cargo vet inspect jiff-static 0.2.46                  github:BurntSushi/jiff              jiff                                          680 lines
+      NOTE: bytecode-alliance trusts github:BurntSushi/jiff - consider cargo vet trust jiff-static github:BurntSushi/jiff
+    cargo vet inspect jiff-static 1.1.1                   github:BurntSushi/jiff              jiff                                          681 lines
+      NOTE: bytecode-alliance trusts github:BurntSushi/jiff - consider cargo vet trust jiff-static github:BurntSushi/jiff
+    cargo vet diff icu_provider 2.1.1 2.4.0               robertbastian                       icu_normalizer and icu_properties             21 files changed, 457 insertions(+), 232 deletions(-)
+      NOTE: mozilla trusts Robert Bastian (robertbastian) - consider cargo vet trust icu_provider robertbastian
+    cargo vet inspect md5 0.8.1                           IvanUkhov                           crypto-glue                                   706 lines
+    cargo vet diff bitflags 2.11.1 2.13.2                 KodrAus                             rusqlite                                      12 files changed, 641 insertions(+), 92 deletions(-)
+    cargo vet diff itoa 1.0.15 1.0.19                     dtolnay                             axum, http, hyper, serde_json, and 2 others   9 files changed, 441 insertions(+), 292 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust itoa or cargo vet trust --all dtolnay
+    cargo vet inspect kbkdf 0.1.0-rc.1                    tarcieri                            crypto-glue                                   792 lines
+    cargo vet inspect cpubits 0.1.1                       github:RustCrypto/utils             aes, polyval, and crypto-bigint               828 lines
+    cargo vet inspect block-padding 0.4.2                 newpavlov                           inout                                         837 lines
+    cargo vet inspect ref-cast-impl 1.0.27                dtolnay                             ref-cast                                      842 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust ref-cast-impl or cargo vet trust --all dtolnay
+    cargo vet diff sha1 0.10.6 0.11.0                     github:RustCrypto/hashes            x509-cert and crypto-glue                     18 files changed, 532 insertions(+), 312 deletions(-)
+    cargo vet diff crypto-common 0.1.6 0.2.2              github:RustCrypto/traits            rsa, aead, cipher, digest, and 4 others       8 files changed, 791 insertions(+), 137 deletions(-)
+    cargo vet inspect jiff-tzdb 1.0.0                     github:BurntSushi/jiff              jiff-tzdb-platform                            942 lines
+      NOTE: bytecode-alliance trusts github:BurntSushi/jiff - consider cargo vet trust jiff-tzdb github:BurntSushi/jiff
+    cargo vet diff pin-project-lite 0.2.16 0.2.19         github:taiki-e/pin-project-lite     axum, hyper, tokio, tower, and 5 others       53 files changed, 705 insertions(+), 237 deletions(-)
+    cargo vet inspect jiff-tzdb 0.1.10                    github:BurntSushi/jiff              jiff-tzdb-platform                            945 lines
+      NOTE: bytecode-alliance trusts github:BurntSushi/jiff - consider cargo vet trust jiff-tzdb github:BurntSushi/jiff
+    cargo vet diff http-body-util 0.1.2 0.1.5             seanmonstar                         axum and axum-core                            18 files changed, 939 insertions(+), 18 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust Sean McArthur (seanmonstar) - consider cargo vet trust http-body-util or cargo vet trust --all seanmonstar
+    cargo vet diff indexmap 2.14.0 2.15.0                 cuviper                             utoipa and serde_with                         22 files changed, 762 insertions(+), 231 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust Josh Stone (cuviper) - consider cargo vet trust indexmap cuviper
+    cargo vet diff thiserror 1.0.69 2.0.21                dtolnay                             asn1-rs and tungstenite                       51 files changed, 845 insertions(+), 159 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust thiserror or cargo vet trust --all dtolnay
+    cargo vet inspect base16ct 1.0.0                      tarcieri                            p521, sec1, serdect, and elliptic-curve       1032 lines
+    cargo vet inspect quoted_printable 0.5.2              staktrace                           lettre                                        1039 lines
+    cargo vet inspect tracing-serde 0.2.1                 hds                                 tracing-subscriber                            1046 lines
+    cargo vet diff yoke 0.8.0 0.8.4                       robertbastian                       zerovec, zerotrie, and 2 others               9 files changed, 895 insertions(+), 163 deletions(-)
+      NOTE: mozilla trusts Robert Bastian (robertbastian) - consider cargo vet trust yoke robertbastian
+    cargo vet inspect dyn-clone 1.0.19                    dtolnay                             schemars                                      1063 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust dyn-clone or cargo vet trust --all dtolnay
+    cargo vet diff writeable 0.6.2 0.6.4                  sffc                                icu_provider and icu_locale_core              14 files changed, 984 insertions(+), 83 deletions(-)
+      NOTE: mozilla and bytecode-alliance trust Manish Goregaokar (Manishearth), who published another version of this crate - consider cargo vet trust writeable Manishearth
+    cargo vet inspect cbc 0.2.1                           github:RustCrypto/block-modes       pkcs5 and crypto-glue                         1077 lines
+    cargo vet inspect windows-interface 0.59.3            kennykerr                           windows-core                                  1080 lines
+      NOTE: isrg, zcash, mozilla, and 1 other trust Kenny Kerr (kennykerr) - consider cargo vet trust windows-interface or cargo vet trust --all kennykerr
+    cargo vet inspect rfc6979 0.6.0                       github:RustCrypto/signatures        ecdsa                                         1082 lines
+    cargo vet diff signature 2.2.0 3.0.0                  github:RustCrypto/traits            rsa, ecdsa, x509-cert, and crypto-glue        12 files changed, 649 insertions(+), 451 deletions(-)
+    cargo vet inspect password-hash 0.6.1                 github:RustCrypto/traits            argon2                                        1113 lines
+    cargo vet diff thiserror-impl 1.0.69 2.0.21           dtolnay                             thiserror                                     13 files changed, 774 insertions(+), 343 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust thiserror-impl or cargo vet trust --all dtolnay
+    cargo vet inspect futures-task 0.3.31                 taiki-e                             futures-util                                  1155 lines
+    cargo vet diff tracing 0.1.41 0.1.45                  hds                                 crypto-glue, webauthn-rs, and 3 others        16 files changed, 862 insertions(+), 305 deletions(-)
+    cargo vet inspect wnaf 0.14.1                         github:RustCrypto/elliptic-curves   primeorder                                    1193 lines
+    cargo vet diff windows-implement 0.52.0 0.60.2        kennykerr                           windows-core                                  6 files changed, 1000 insertions(+), 196 deletions(-)
+      NOTE: isrg, zcash, mozilla, and 1 other trust Kenny Kerr (kennykerr) - consider cargo vet trust windows-implement kennykerr
+    cargo vet inspect rusticata-macros 4.1.0              chifflier                           asn1-rs and der-parser                        1201 lines
+    cargo vet inspect asn1-rs-derive 0.6.0                chifflier                           asn1-rs                                       1211 lines
+    cargo vet diff tracing-subscriber 0.3.20 0.3.24       hds                                 dependency-audit-spike                        36 files changed, 965 insertions(+), 250 deletions(-)
+      NOTE: mozilla trusts Carl Lerche (carllerche), who published another version of this crate - consider cargo vet trust tracing-subscriber carllerche
+    cargo vet inspect hkdf 0.13.0                         github:RustCrypto/KDFs              crypto-glue and elliptic-curve                1219 lines
+    cargo vet diff url 2.5.7 2.5.9                        Manishearth                         lettre, webauthn-rs, and 2 others             12 files changed, 1117 insertions(+), 110 deletions(-)
+      NOTE: mozilla and bytecode-alliance trust Manish Goregaokar (Manishearth) - consider cargo vet trust url Manishearth
+    cargo vet inspect windows-result 0.4.1                kennykerr                           windows-core                                  1241 lines
+      NOTE: isrg, zcash, mozilla, and 1 other trust Kenny Kerr (kennykerr) - consider cargo vet trust windows-result or cargo vet trust --all kennykerr
+    cargo vet inspect salsa20 0.11.0                      github:RustCrypto/stream-ciphers    scrypt                                        1246 lines
+    cargo vet diff hmac 0.12.1 0.13.0                     github:RustCrypto/MACs              rsa, hkdf, pbkdf2, rfc6979, and crypto-glue   22 files changed, 685 insertions(+), 569 deletions(-)
+    cargo vet diff displaydoc 0.2.5 0.2.7                 Manishearth                         asn1-rs, tinystr, zerotrie, and 5 others      41 files changed, 413 insertions(+), 846 deletions(-)
+      NOTE: mozilla and bytecode-alliance trust Manish Goregaokar (Manishearth) - consider cargo vet trust displaydoc Manishearth
+    cargo vet diff block-buffer 0.10.4 0.12.3             github:RustCrypto/utils             cipher and digest                             9 files changed, 1019 insertions(+), 283 deletions(-)
+    cargo vet inspect digest 0.9.0                        tarcieri                            sha1                                          1338 lines
+    cargo vet inspect ref-cast 1.0.27                     dtolnay                             schemars                                      1407 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust ref-cast or cargo vet trust --all dtolnay
+    cargo vet inspect aead 0.6.1                          github:RustCrypto/traits            aes-gcm                                       1488 lines
+    cargo vet diff yoke-derive 0.8.1 0.8.4                robertbastian                       yoke                                          6 files changed, 1253 insertions(+), 260 deletions(-)
+      NOTE: mozilla trusts Robert Bastian (robertbastian) - consider cargo vet trust yoke-derive robertbastian
+    cargo vet inspect blake2 0.11.0                       github:RustCrypto/hashes            argon2                                        1561 lines
+    cargo vet inspect aes-kw 0.3.1                        github:RustCrypto/key-wraps         crypto-glue                                   1562 lines
+    cargo vet inspect serdect 0.4.3                       github:RustCrypto/formats           primeorder and crypto-bigint                  1598 lines
+    cargo vet inspect ff 0.14.0                           ebfull                              wnaf, group, primefield, and 1 other          1654 lines
+      NOTE: zcash trusts Sean Bowe (ebfull) - consider cargo vet trust ff ebfull
+    cargo vet inspect cts 0.7.0                           github:RustCrypto/block-modes       crypto-glue                                   1683 lines
+    cargo vet diff zerovec 0.11.4 0.11.9                  robertbastian                       tinystr, icu_provider, and 5 others           48 files changed, 1273 insertions(+), 469 deletions(-)
+      NOTE: mozilla trusts Robert Bastian (robertbastian) - consider cargo vet trust zerovec robertbastian
+    cargo vet inspect windows-strings 0.5.1               kennykerr                           windows-core                                  1759 lines
+      NOTE: isrg, zcash, mozilla, and 1 other trust Kenny Kerr (kennykerr) - consider cargo vet trust windows-strings or cargo vet trust --all kennykerr
+    cargo vet inspect ctr 0.10.1                          github:RustCrypto/block-modes       aes-gcm                                       1786 lines
+    cargo vet diff cpufeatures 0.3.1 0.3.2                github:RustCrypto/utils             aes, sha1, sha2, argon2, and 2 others         13 files changed, 1668 insertions(+), 166 deletions(-)
+    cargo vet inspect group 0.14.0                        ebfull                              wnaf and elliptic-curve                       1846 lines
+      NOTE: zcash trusts Sean Bowe (ebfull) - consider cargo vet trust group ebfull
+    cargo vet diff unicode-ident 1.0.18 1.0.27            dtolnay                             syn, proc-macro2, and wasm-bindgen-shared     14 files changed, 969 insertions(+), 902 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust unicode-ident or cargo vet trust --all dtolnay
+    cargo vet inspect spki 0.8.1                          github:RustCrypto/formats           rsa, ecdsa, pkcs1, pkcs5, and 3 others        1875 lines
+    cargo vet diff zmij 1.0.21 1.0.23                     dtolnay                             serde_json                                    11 files changed, 1235 insertions(+), 673 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust zmij or cargo vet trust --all dtolnay
+    cargo vet inspect mime 0.3.18                         seanmonstar                         axum, lettre, and axum-core                   1939 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust Sean McArthur (seanmonstar) - consider cargo vet trust mime or cargo vet trust --all seanmonstar
+    cargo vet inspect tokio-macros 2.7.2                  Darksonn                            tokio                                         1943 lines
+      NOTE: mozilla and bytecode-alliance trust Alice Ryhl (Darksonn) - consider cargo vet trust tokio-macros Darksonn
+    cargo vet inspect pbkdf2 0.13.0                       github:RustCrypto/password-hashes   pkcs5, scrypt, and crypto-glue                1951 lines
+    cargo vet diff icu_locale_core 2.1.1 2.4.0            robertbastian                       icu_provider and icu_properties               54 files changed, 1409 insertions(+), 560 deletions(-)
+      NOTE: mozilla trusts Robert Bastian (robertbastian) - consider cargo vet trust icu_locale_core robertbastian
+    cargo vet inspect sec1 0.8.1                          github:RustCrypto/formats           crypto-glue and elliptic-curve                2005 lines
+    cargo vet inspect scrypt 0.12.0                       github:RustCrypto/password-hashes   pkcs5                                         2045 lines
+    cargo vet diff smallvec 1.15.2 1.16.7                 github:smallvec/smallvec            idna, hyper, rusqlite, and icu_normalizer     9 files changed, 1262 insertions(+), 800 deletions(-)
+      NOTE: mozilla trusts Matt Brubeck (mbrubeck), who published another version of this crate - consider cargo vet trust smallvec mbrubeck
+    cargo vet inspect webauthn-rs-proto 0.6.3             Firstyear                           webauthn-rs-core                              2065 lines
+    cargo vet inspect serde_urlencoded 0.7.1              nox                                 axum                                          2120 lines
+    cargo vet inspect getrandom 0.2.2                     newpavlov                           ring and rand_core                            2241 lines
+    cargo vet diff webpki-roots 0.26.8 1.0.12             ctz                                 lettre                                        7 files changed, 450 insertions(+), 1808 deletions(-)
+      NOTE: mozilla and bytecode-alliance trust Joe Birr-Pixton (ctz) - consider cargo vet trust webpki-roots ctz
+    cargo vet inspect generic-array 0.14.6                novacrazy                           block-buffer and crypto-common                2341 lines
+    cargo vet inspect polyval 0.7.3                       github:RustCrypto/universal-hashes  ghash                                         2376 lines
+    cargo vet inspect tokio-tungstenite 0.29.0            daniel-abramov                      axum                                          2413 lines
+    cargo vet inspect bs58 0.5.0                          Nemo157                             serde_with                                    2608 lines
+    cargo vet inspect webauthn-rs 0.6.3                   Firstyear                           dependency-audit-spike                        2628 lines
+    cargo vet inspect pkcs8 0.11.0                        github:RustCrypto/formats           rsa, crypto-glue, and elliptic-curve          2643 lines
+    cargo vet diff time-macros 0.2.27 0.2.32              github:time-rs/time                 time                                          22 files changed, 2009 insertions(+), 656 deletions(-)
+    cargo vet inspect email-encoding 0.4.4                paolobarbolini                      lettre                                        2708 lines
+    cargo vet diff tokio-rustls 0.24.0 0.26.6             djc                                 lettre                                        19 files changed, 1402 insertions(+), 1341 deletions(-)
+      NOTE: mozilla and bytecode-alliance trust Dirkjan Ochtman (djc) - consider cargo vet trust tokio-rustls djc
+    cargo vet inspect phc 0.6.1                           github:RustCrypto/formats           password-hash                                 2798 lines
+    cargo vet inspect cmov 0.5.4                          github:RustCrypto/utils             ctutils                                       2904 lines
+    cargo vet inspect pkcs1 0.8.0                         github:RustCrypto/formats           rsa                                           2937 lines
+    cargo vet inspect primefield 0.14.0                   github:RustCrypto/elliptic-curves   p256, p384, p521, wnaf, and primeorder        2949 lines
+    cargo vet inspect data-encoding 2.11.1                ia0                                 tungstenite                                   2968 lines
+    cargo vet diff icu_collections 2.1.1 2.4.0            robertbastian                       icu_normalizer and icu_properties             24 files changed, 2487 insertions(+), 532 deletions(-)
+      NOTE: mozilla trusts Robert Bastian (robertbastian) - consider cargo vet trust icu_collections robertbastian
+    cargo vet diff icu_properties_data 2.1.2 2.4.0        robertbastian                       icu_properties                                146 files changed, 2111 insertions(+), 1032 deletions(-)
+      NOTE: mozilla trusts Robert Bastian (robertbastian) - consider cargo vet trust icu_properties_data robertbastian
+    cargo vet diff zerotrie 0.2.2 0.2.5                   sffc                                icu_provider and icu_properties               30 files changed, 2650 insertions(+), 538 deletions(-)
+      NOTE: mozilla and bytecode-alliance trust Manish Goregaokar (Manishearth), who published another version of this crate - consider cargo vet trust zerotrie Manishearth
+    cargo vet inspect pkcs5 0.8.1                         github:RustCrypto/formats           pkcs8                                         3251 lines
+    cargo vet inspect jobserver 0.1.36                    github:rust-lang/jobserver-rs       cc                                            3275 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust rust-lang-owner, who published another version of this crate - consider cargo vet trust jobserver rust-lang-owner
+    cargo vet inspect wasi 0.11.0+wasi-snapshot-preview1  alexcrichton                        mio and getrandom                             3302 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust Alex Crichton (alexcrichton) - consider cargo vet trust wasi alexcrichton
+    cargo vet inspect p384 0.14.0                         github:RustCrypto/elliptic-curves   crypto-glue                                   3372 lines
+    cargo vet inspect find-msvc-tools 0.1.18              github:rust-lang/cc-rs              cc                                            3391 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust Josh Stone (cuviper), who published another version of this crate - consider cargo vet trust find-msvc-tools cuviper
+    cargo vet inspect tls_codec_derive 0.4.2              franziskuskiefer                    tls_codec                                     3491 lines
+    cargo vet diff cipher 0.4.4 0.5.2                     github:RustCrypto/traits            aes, cbc, ctr, cts, aes-gcm, and 2 others     25 files changed, 2186 insertions(+), 1378 deletions(-)
+    cargo vet inspect primeorder 0.14.0                   github:RustCrypto/elliptic-curves   p256, p384, and p521                          3566 lines
+    cargo vet inspect base64ct 1.8.3                      tarcieri                            phc, spki, argon2, and pem-rfc7468            3651 lines
+    cargo vet inspect tls_codec 0.4.2                     franziskuskiefer                    x509-cert                                     3720 lines
+    cargo vet inspect email_address 0.2.10                johnstonskj                         lettre                                        3745 lines
+    cargo vet inspect digest 0.11.3                       github:RustCrypto/traits            rsa, hmac, sha1, sha2, spki, and 7 others     3747 lines
+    cargo vet inspect axum-core 0.5.6                     jplatte                             axum                                          3765 lines
+    cargo vet diff sha2 0.10.9 0.11.3                     github:RustCrypto/hashes            rsa, p256, p384, p521, spki, and 4 others     53 files changed, 2489 insertions(+), 1327 deletions(-)
+    cargo vet inspect rustls-graviola 0.4.6               ctz                                 dependency-audit-spike                        3918 lines
+      NOTE: mozilla and bytecode-alliance trust Joe Birr-Pixton (ctz) - consider cargo vet trust rustls-graviola or cargo vet trust --all ctz
+    cargo vet inspect serde_with_macros 3.25.0            github:jonasbb/serde_with           serde_with                                    3944 lines
+    cargo vet inspect once_cell 1.12.0                    matklad                             rustls and primeorder                         3974 lines
+    cargo vet inspect der_derive 0.8.0                    tarcieri                            der                                           3985 lines
+    cargo vet inspect matchit 0.8.4                       ibraheemdev                         axum                                          4002 lines
+    cargo vet inspect argon2 0.6.0                        github:RustCrypto/password-hashes   crypto-glue                                   4022 lines
+    cargo vet inspect ppv-lite86 0.2.21                   kazcw                               rand_chacha                                   4155 lines
+    cargo vet inspect crypto-glue 0.2.3                   Firstyear                           webauthn-rs-core and webauthn-attestation-ca  4164 lines
+    cargo vet inspect async-trait 0.1.92                  dtolnay                             lettre                                        4276 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust async-trait or cargo vet trust --all dtolnay
+    cargo vet diff http 1.0.0 1.6.0                       seanmonstar                         axum, hyper, axum-core, and 4 others          29 files changed, 3099 insertions(+), 1210 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust Sean McArthur (seanmonstar) - consider cargo vet trust http or cargo vet trust --all seanmonstar
+    cargo vet inspect ryu 1.0.23                          dtolnay                             serde_urlencoded                              4576 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust ryu or cargo vet trust --all dtolnay
+    cargo vet inspect rustls-pki-types 1.16.0             ctz                                 rustls, webpki-roots, and rustls-webpki       4641 lines
+      NOTE: mozilla and bytecode-alliance trust Joe Birr-Pixton (ctz) - consider cargo vet trust rustls-pki-types ctz
+    cargo vet inspect ecdsa 0.17.1                        github:RustCrypto/signatures        p256, p384, p521, and crypto-glue             4687 lines
+    cargo vet inspect getrandom 0.4.4                     github:rust-random/getrandom        phc, rand, uuid, graviola, and 5 others       4689 lines
+    cargo vet inspect hybrid-array 0.4.16                 github:RustCrypto/hybrid-array      sec1, wnaf, inout, and 6 others               4846 lines
+    cargo vet inspect ctutils 0.4.9                       github:RustCrypto/utils             phc, sec1, digest, aes-gcm, and 2 others      5064 lines
+    cargo vet inspect aes 0.9.4                           github:RustCrypto/block-ciphers     pkcs5, aes-kw, aes-gcm, and crypto-glue       5253 lines
+    cargo vet inspect p256 0.14.0                         github:RustCrypto/elliptic-curves   crypto-glue                                   5324 lines
+    cargo vet inspect darling 0.24.1                      TedDriggs                           serde_with_macros                             6421 lines
+    cargo vet inspect tungstenite 0.29.0                  daniel-abramov                      tokio-tungstenite                             6838 lines
+    cargo vet diff windows-core 0.52.0 0.62.2             kennykerr                           iana-time-zone                                52 files changed, 2872 insertions(+), 4050 deletions(-)
+      NOTE: isrg, zcash, mozilla, and 1 other trust Kenny Kerr (kennykerr) - consider cargo vet trust windows-core or cargo vet trust --all kennykerr
+    cargo vet inspect elliptic-curve 0.14.3               github:RustCrypto/traits            p256, p384, p521, ecdsa, and 2 others         6947 lines
+    cargo vet inspect p521 0.14.1                         github:RustCrypto/elliptic-curves   crypto-glue                                   7116 lines
+    cargo vet inspect crypto-primes 0.7.2                 fjarri                              rsa                                           7853 lines
+    cargo vet inspect typenum 1.15.0                      paholg                              hybrid-array, crypto-common, and 1 other      7940 lines
+    cargo vet inspect const-oid 0.10.3                    github:RustCrypto/formats           der, rsa, aes-kw, digest, and 2 others        8034 lines
+    cargo vet inspect aes-gcm 0.11.1                      github:RustCrypto/AEADs             pkcs5 and crypto-glue                         8530 lines
+    cargo vet inspect minimal-lexical 0.2.1               Alexhuszagh                         nom                                           8787 lines
+    cargo vet inspect httparse 1.10.1                     seanmonstar                         hyper and tungstenite                         8999 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust Sean McArthur (seanmonstar) - consider cargo vet trust httparse or cargo vet trust --all seanmonstar
+    cargo vet inspect socket2 0.6.7                       github:rust-lang/socket2            tokio and lettre                              9008 lines
+      NOTE: mozilla and bytecode-alliance trust Thomas de Zeeuw (Thomasdezeeuw), who published another version of this crate - consider cargo vet trust socket2 Thomasdezeeuw
+    cargo vet inspect webauthn-rs-core 0.6.3              Firstyear                           webauthn-rs                                   9181 lines
+    cargo vet inspect der-parser 10.0.0                   chifflier                           webauthn-rs-core                              9278 lines
+    cargo vet inspect indexmap 1.8.1                      cuviper                             serde_with                                    9445 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust Josh Stone (cuviper) - consider cargo vet trust indexmap cuviper
+    cargo vet inspect r-efi 5.3.0                         dvdhrm                              getrandom                                     9927 lines
+    cargo vet inspect wasm-bindgen 0.2.130                github:wasm-bindgen/wasm-bindgen    uuid, js-sys, crypto-glue, and 1 other        10438 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust Alex Crichton (alexcrichton), who published another version of this crate - consider cargo vet trust wasm-bindgen alexcrichton
+    cargo vet inspect r-efi 7.2.0                         dvdhrm                              getrandom                                     10697 lines
+    cargo vet diff der 0.7.10 0.8.3                       github:RustCrypto/formats           sec1, spki, ecdsa, pkcs1, and 4 others        75 files changed, 7995 insertions(+), 2989 deletions(-)
+    cargo vet inspect uuid 1.29.3                         KodrAus                             crypto-glue, webauthn-rs, and 2 others        11117 lines
+    cargo vet inspect x509-cert 0.3.2                     github:RustCrypto/formats           crypto-glue                                   11161 lines
+    cargo vet inspect darling_core 0.24.1                 TedDriggs                           darling and darling_macro                     11733 lines
+    cargo vet diff wasm-bindgen-macro-support 0.2.92 0.2.130
+                                                          github:wasm-bindgen/wasm-bindgen    wasm-bindgen-macro                            10 files changed, 12304 insertions(+), 513 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust Alex Crichton (alexcrichton), who published another version of this crate - consider cargo vet trust wasm-bindgen-macro-support alexcrichton
+    cargo vet diff nom 7.1.3 8.0.0                        Geal                                lettre                                        48 files changed, 8838 insertions(+), 4078 deletions(-)
+    cargo vet inspect utoipa 6.0.0                        juhaku                              dependency-audit-spike                        12968 lines
+    cargo vet diff icu_properties 2.1.2 2.4.0             robertbastian                       idna_adapter and icu_normalizer               21 files changed, 12040 insertions(+), 1148 deletions(-)
+      NOTE: mozilla trusts Robert Bastian (robertbastian) - consider cargo vet trust icu_properties robertbastian
+    cargo vet inspect bytes 1.12.2                        Darksonn                            axum, http, hyper, tokio, and 5 others        14438 lines
+      NOTE: mozilla and bytecode-alliance trust Alice Ryhl (Darksonn) - consider cargo vet trust bytes Darksonn
+    cargo vet inspect asn1-rs 0.7.2                       chifflier                           der-parser                                    14441 lines
+    cargo vet inspect rsa 0.10.0                          github:RustCrypto/RSA               crypto-glue                                   14765 lines
+    cargo vet inspect mio 1.2.6                           Thomasdezeeuw                       tokio                                         15467 lines
+      NOTE: mozilla and bytecode-alliance trust Thomas de Zeeuw (Thomasdezeeuw) - consider cargo vet trust mio Thomasdezeeuw
+    cargo vet inspect tower 0.5.3                         seanmonstar                         axum                                          15487 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust Sean McArthur (seanmonstar) - consider cargo vet trust tower seanmonstar
+    cargo vet inspect jiff-core 0.1.8                     github:BurntSushi/jiff              jiff and jiff-static                          15521 lines
+      NOTE: bytecode-alliance trusts github:BurntSushi/jiff - consider cargo vet trust jiff-core github:BurntSushi/jiff
+    cargo vet inspect jiff-core 1.1.1                     github:BurntSushi/jiff              jiff and jiff-static                          15785 lines
+      NOTE: bytecode-alliance trusts github:BurntSushi/jiff - consider cargo vet trust jiff-core github:BurntSushi/jiff
+    cargo vet inspect memchr 2.8.4                        BurntSushi                          nom, axum, serde_json, and 2 others           16345 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust Andrew Gallant (BurntSushi) - consider cargo vet trust memchr or cargo vet trust --all BurntSushi
+    cargo vet diff rustls-webpki 0.101.4 0.103.17         cpu                                 rustls                                        264 files changed, 7638 insertions(+), 9474 deletions(-)
+      NOTE: mozilla and bytecode-alliance trust Joe Birr-Pixton (ctz), who published another version of this crate - consider cargo vet trust rustls-webpki ctz
+    cargo vet diff cc 1.2.5 1.15.0                        github:rust-lang/cc-rs              ring, cmake, aws-lc-sys, and 2 others         42 files changed, 10189 insertions(+), 7907 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust rust-lang-owner, who published another version of this crate - consider cargo vet trust cc rust-lang-owner
+    cargo vet inspect hyper-util 0.1.22                   seanmonstar                         axum                                          18504 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust Sean McArthur (seanmonstar) - consider cargo vet trust hyper-util or cargo vet trust --all seanmonstar
+    cargo vet inspect utoipa-gen 6.0.1                    juhaku                              utoipa                                        21136 lines
+    cargo vet inspect lettre 0.11.26                      paolobarbolini                      dependency-audit-spike                        21597 lines
+    cargo vet diff icu_normalizer 2.1.1 2.4.0             robertbastian                       idna_adapter                                  37 files changed, 21655 insertions(+), 1322 deletions(-)
+      NOTE: mozilla trusts Robert Bastian (robertbastian) - consider cargo vet trust icu_normalizer robertbastian
+    cargo vet diff hashbrown 0.14.0 0.17.2                github:rust-lang/hashbrown          indexmap                                      54 files changed, 14724 insertions(+), 8705 deletions(-)
+      NOTE: isrg, mozilla, and bytecode-alliance trust rust-lang-owner, who published another version of this crate - consider cargo vet trust hashbrown rust-lang-owner
+    cargo vet inspect js-sys 0.3.107                      github:wasm-bindgen/wasm-bindgen    uuid and iana-time-zone                       23845 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust Alex Crichton (alexcrichton), who published another version of this crate - consider cargo vet trust js-sys alexcrichton
+    cargo vet inspect hyper 1.13.1                        seanmonstar                         axum and hyper-util                           24079 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust Sean McArthur (seanmonstar) - consider cargo vet trust hyper or cargo vet trust --all seanmonstar
+    cargo vet inspect serde_json 1.0.149                  dtolnay                             axum, utoipa, schemars, and 5 others          24212 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust serde_json or cargo vet trust --all dtolnay
+    cargo vet inspect futures-util 0.3.21                 taiki-e                             axum, tower, js-sys, lettre, and 1 other      25067 lines
+    cargo vet inspect rusqlite 0.44.0                     gwenn                               dependency-audit-spike                        25075 lines
+    cargo vet inspect axum 0.8.9                          Darksonn                            dependency-audit-spike                        26023 lines
+      NOTE: mozilla and bytecode-alliance trust Alice Ryhl (Darksonn) - consider cargo vet trust axum Darksonn
+    cargo vet inspect portable-atomic 1.15.0              github:taiki-e/portable-atomic      jiff and portable-atomic-util                 30165 lines
+    cargo vet inspect chrono 0.4.46                       djc                                 serde_with                                    35074 lines
+      NOTE: mozilla and bytecode-alliance trust Dirkjan Ochtman (djc) - consider cargo vet trust chrono djc
+    cargo vet inspect aws-lc-rs 1.20.0                    justsmth                            rustls and rustls-webpki                      37701 lines
+    cargo vet diff zerocopy 0.8.27 0.8.66                 github:google/zerocopy              half and ppv-lite86                           739 files changed, 28123 insertions(+), 11822 deletions(-)
+    cargo vet inspect serde_with 3.25.0                   github:jonasbb/serde_with           webauthn-rs-core and 2 others                 43896 lines
+    cargo vet inspect crypto-bigint 0.7.12                github:RustCrypto/crypto-bigint     rsa, rfc6979, primefield, and 2 others        54676 lines
+    cargo vet inspect time 0.3.55                         github:time-rs/time                 serde_with                                    56059 lines
+    cargo vet diff rustls 0.21.6 0.23.49                  ctz                                 lettre, tokio-rustls, and 2 others            180 files changed, 36744 insertions(+), 21127 deletions(-)
+      NOTE: mozilla and bytecode-alliance trust Joe Birr-Pixton (ctz) - consider cargo vet trust rustls ctz
+    cargo vet diff zerocopy-derive 0.8.27 0.8.66          github:google/zerocopy              zerocopy                                      214 files changed, 47616 insertions(+), 12003 deletions(-)
+    cargo vet inspect syn 2.0.119                         dtolnay                             der_derive, jiff-static, and 9 others         66976 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust syn or cargo vet trust --all dtolnay
+    cargo vet inspect syn 3.0.10                          dtolnay                             displaydoc, utoipa-gen, and 15 others         68626 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust David Tolnay (dtolnay) - consider cargo vet trust syn or cargo vet trust --all dtolnay
+    cargo vet inspect jiff 0.2.46                         github:BurntSushi/jiff              serde_with                                    100597 lines
+      NOTE: bytecode-alliance trusts github:BurntSushi/jiff - consider cargo vet trust jiff github:BurntSushi/jiff
+    cargo vet inspect jiff 1.1.1                          github:BurntSushi/jiff              serde_with                                    103103 lines
+      NOTE: bytecode-alliance trusts github:BurntSushi/jiff - consider cargo vet trust jiff github:BurntSushi/jiff
+    cargo vet inspect libc 0.2.192                        github:rust-lang/libc               cc, mio, ring, errno, tokio, and 6 others     137265 lines
+      NOTE: isrg, mozilla, and bytecode-alliance trust rust-lang-owner, who published another version of this crate - consider cargo vet trust libc rust-lang-owner
+    cargo vet inspect graviola 0.4.6                      ctz                                 rustls-graviola                               147805 lines
+      NOTE: mozilla and bytecode-alliance trust Joe Birr-Pixton (ctz) - consider cargo vet trust graviola or cargo vet trust --all ctz
+    cargo vet inspect tokio 1.54.2                        Darksonn                            axum, hyper, tower, lettre, and 4 others      155495 lines
+      NOTE: mozilla and bytecode-alliance trust Alice Ryhl (Darksonn) - consider cargo vet trust tokio Darksonn
+    cargo vet inspect ring 0.17.11                        ctz                                 rustls and rustls-webpki                      256539 lines
+      NOTE: mozilla and bytecode-alliance trust Joe Birr-Pixton (ctz) - consider cargo vet trust ring ctz
+    cargo vet inspect libsqlite3-sys 0.41.0               gwenn                               rusqlite                                      321984 lines
+    cargo vet inspect windows-sys 0.61.2                  kennykerr                           mio, errno, tokio, and socket2                335123 lines
+      NOTE: isrg, zcash, mozilla, and 1 other trust Kenny Kerr (kennykerr) - consider cargo vet trust windows-sys kennykerr
+    cargo vet inspect windows-sys 0.52.0                  kennykerr                           ring                                          385345 lines
+      NOTE: isrg, zcash, mozilla, and 1 other trust Kenny Kerr (kennykerr) - consider cargo vet trust windows-sys kennykerr
+    cargo vet inspect aws-lc-sys 0.48.0                   justsmth                            aws-lc-rs                                     2109665 lines
+
+estimated audit backlog: 5556968 lines
+
+Use |cargo vet certify| to record the audits.
