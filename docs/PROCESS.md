@@ -325,7 +325,8 @@ brackets; none is final until its ADR is accepted.
 5. Conversation model [one table/type for channel, private, DM, group]
 6. Thread and read-state model, designed together even though threads ship in M3
 7. API style, spec generation and client codegen
-8. Web client framework and local cache
+8. Web client framework and local cache — measured provisionally in
+   [`spikes/web-framework.md`](spikes/web-framework.md)
 9. Auth: passkeys only + email recovery (decided); ADR covers the WebAuthn
    library, recovery flow, session token and cookie design, WebSocket auth
 10. HTTP/WebSocket framework [axum]
@@ -376,7 +377,9 @@ brackets; none is final until its ADR is accepted.
 - Web framework bake-off (Svelte 5, Solid, Preact + signals): the same
   channel/message screen in each, measured for bundle size, warm start,
   switch and input latency, and checked under the strict Content-Security-
-  Policy and Trusted Types.
+  Policy and Trusted Types — measured provisionally in
+  [`spikes/web-framework.md`](spikes/web-framework.md): all fit; only
+  Preact runs under `trusted-types 'none'`.
 - Local cache warm start: in-memory store hydrated from IndexedDB vs
   alternatives — no published benchmark exists.
 - History prepend without scroll jump in stable Safari.

@@ -1,0 +1,12 @@
+{"config":"memory","app":"preact","launch":0,"js_heap_bytes":3561859,"dom_nodes":719}
+{"config":"memory","app":"svelte","launch":0,"js_heap_bytes":3775598,"dom_nodes":719}
+{"config":"memory","app":"vanilla","launch":0,"js_heap_bytes":2775229,"dom_nodes":719}
+{"config":"memory","app":"solid","launch":0,"js_heap_bytes":3533636,"dom_nodes":719}
+{"config":"memory","app":"solid","launch":1,"js_heap_bytes":3532760,"dom_nodes":719}
+{"config":"memory","app":"vanilla","launch":1,"js_heap_bytes":2777453,"dom_nodes":719}
+{"config":"memory","app":"svelte","launch":1,"js_heap_bytes":3758522,"dom_nodes":719}
+{"config":"memory","app":"preact","launch":1,"js_heap_bytes":3563179,"dom_nodes":719}
+{"config":"memory","app":"vanilla","launch":2,"js_heap_bytes":2777142,"dom_nodes":719}
+{"config":"memory","app":"preact","launch":2,"js_heap_bytes":3561891,"dom_nodes":719}
+{"config":"memory","app":"svelte","launch":2,"js_heap_bytes":3775478,"dom_nodes":719}
+{"config":"memory","app":"solid","launch":2,"js_heap_bytes":3533232,"dom_nodes":719}

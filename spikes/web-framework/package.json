@@ -1,0 +1,26 @@
+{
+  "name": "web-framework-spike",
+  "private": true,
+  "type": "module",
+  "description": "Throwaway measurement spike (docs/spikes/web-framework.md). Nothing here ships.",
+  "scripts": {
+    "build": "node build.mjs",
+    "bench": "node bench/run.mjs"
+  },
+  "dependencies": {
+    "@preact/signals": "2.12.0",
+    "@solidjs/web": "2.0.6",
+    "preact": "11.3.0",
+    "solid-js": "2.0.6",
+    "svelte": "5.62.0"
+  },
+  "devDependencies": {
+    "@babel/core": "7.29.21",
+    "@solidjs/babel-plugin": "2.0.5",
+    "@solidjs/vite-plugin": "3.0.1",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "playwright": "1.66.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.4"
+  }
+}

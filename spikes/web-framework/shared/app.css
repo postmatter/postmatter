@@ -1,0 +1,23 @@
+/* One stylesheet for every app (docs/spikes/web-framework.md). */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, sans-serif; color: #1d1d1f; }
+#app, .shell { height: 100%; }
+.shell { display: grid; grid-template-columns: 220px 1fr; }
+nav { background: #2b2d42; overflow-y: auto; }
+nav ul { list-style: none; margin: 0; padding: 8px 0; }
+.ch { display: flex; width: 100%; justify-content: space-between; border: 0; background: none;
+  color: #c9cbe0; padding: 4px 14px; font: inherit; text-align: left; cursor: pointer; }
+.ch.active { background: #4a4e69; color: #fff; }
+.badge { background: #e63946; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 12px; }
+main { display: grid; grid-template-rows: auto 1fr auto; min-height: 0; }
+header { border-bottom: 1px solid #ddd; padding: 8px 16px; }
+header h1 { margin: 0; font-size: 16px; }
+#messages { list-style: none; margin: 0; padding: 8px 16px; overflow-y: auto; }
+.msg { padding: 3px 0; }
+.meta { display: flex; gap: 8px; align-items: baseline; }
+.author { font-weight: 600; }
+time { color: #888; font-size: 12px; }
+.body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.compose { display: flex; gap: 8px; align-items: end; border-top: 1px solid #ddd; padding: 8px 16px; }
+#composer { flex: 1; resize: none; height: 3.2em; font: inherit; }
+#count { color: #888; font-size: 12px; min-width: 2em; }
