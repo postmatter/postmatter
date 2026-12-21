@@ -386,7 +386,9 @@ brackets; none is final until its ADR is accepted.
   socket (57 MB at 400); a 4 KiB buffer costs 16 KiB
   ([`spikes/ws-memory.md`](spikes/ws-memory.md)).
 - Static-build allocator cost at one to two threads (decides whether an
-  extra C allocator is needed at all).
+  extra C allocator is needed at all) — measured provisionally in
+  [`spikes/musl-allocator.md`](spikes/musl-allocator.md): no difference on
+  the server path at 1–2 CPUs; no allocator exception needed so far.
 - Encryption-at-rest candidates: build effort, overhead, and whether
   continuous replication still works; otherwise encrypted in-process snapshots
   — SQLite3 Multiple Ciphers measured; replication does not work, in-process
