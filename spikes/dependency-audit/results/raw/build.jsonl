@@ -1,0 +1,8 @@
+{"cmd":"build","variant":"none","seconds":49,"bytes":5198208,"readelf_d":"There is no dynamic section in this file.","interp":0,"archives":{"libsqlite3-sys": 3243490}}
+{"cmd":"empty-root","variant":"none","ran":false}
+{"cmd":"build","variant":"tls-aws-lc","seconds":52,"bytes":6902384,"readelf_d":"There is no dynamic section in this file.","interp":0,"archives":{"libsqlite3-sys": 3243490, "aws-lc-sys": 6236540}}
+{"cmd":"empty-root","variant":"tls-aws-lc","ran":true}
+{"cmd":"build","variant":"tls-graviola","seconds":47,"bytes":6967680,"readelf_d":"There is no dynamic section in this file.","interp":0,"archives":{"libsqlite3-sys": 3243490}}
+{"cmd":"empty-root","variant":"tls-graviola","ran":true}
+{"cmd":"build","variant":"tls-ring","seconds":51,"bytes":5722512,"readelf_d":"There is no dynamic section in this file.","interp":0,"archives":{"libsqlite3-sys": 3243490, "ring": 2960850}}
+{"cmd":"empty-root","variant":"tls-ring","ran":true}
