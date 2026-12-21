@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 Keep this file short and current: one line per item, trim finished work, and
 put the detail in `docs/` (see `AGENTS.md`).
@@ -20,8 +20,9 @@ only provisionally (not on the reference machine).
 
 ## Next steps (milestone M0 — foundations and spikes)
 
-1. **Set up the merge gate** on the forge: branch protection on `main`,
-   required checks, LLM review, human approval (PROCESS §3).
+1. **Finish the merge gate** (PROCESS §3): the light gate is in place (PR,
+   human approval, `just check` as the required check, docs lint only); LLM
+   review and test checks still to add.
 2. **Write the first decision records** in `docs/adr/`, before the code that
    depends on them (PROCESS §8). Most expensive to reverse first:
    1. Message identity, ordering and sync cursor
@@ -36,8 +37,8 @@ only provisionally (not on the reference machine).
    path — passkey sign-in, open socket, post a text message, a second client
    receives it — with CI, the load generator, performance gates and a backup
    drill wired in before any feature breadth.
-5. **Run the measurement spikes** (PROCESS §9; report's spike table) and
-   replace the proposed budgets with measured ones:
+5. **Confirm the budgets on the reference machine**: the M0 spikes are done
+   but provisional; replace the proposed budgets with measured ones.
 6. **Then M1 (MVP)**: server + web client, public channels, text messages.
 
 ## Open decisions
@@ -46,11 +47,11 @@ only provisionally (not on the reference machine).
 |---|---|
 | Web client: shared Rust library as WebAssembly vs TypeScript sync layer (Q16) | Open — spike done; both fit the budgets; needs the owner's call on allowing `'wasm-unsafe-eval'` in S-12 ([spike](docs/spikes/wasm-core.md)) |
 | TLS: reverse proxy in front vs in-process C/assembly crypto provider (Q17) | Deferred — decide before first deployment |
-| Forge (Q18) | `origin` is GitHub; CI not set up yet; workflows kept portable to Forgejo Actions |
+| Forge (Q18) | `origin` is GitHub; CI runs the docs lint only; workflows kept portable to Forgejo Actions |
 | Web client framework (ADR 8) | Open — leaning Preact 11 + signals ([spike](docs/spikes/web-framework.md)); needs the owner's call |
 | Client UI technology on mobile (Q14) | Open — must feel native and performant; candidates include native, Slint and Rune; spike before M6 |
 | Supply-chain gate: cargo-deny only, or cargo-vet with trusted publishers | Open — numbers in the [dependency audit spike](docs/spikes/dependency-audit.md) |
-| LLM review tooling for the merge gate | Not yet researched |
+| LLM review tooling for the merge gate | Researched, deferred; leaning claude-code-action with repo review rules ([options](docs/llm-review-options.md)) |
 | Mattermost API compatibility | Not evaluated; presumed rejected |
 | Remaining open questions | `docs/REQUIREMENTS.md` §9 |
 

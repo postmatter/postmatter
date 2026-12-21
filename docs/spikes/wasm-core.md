@@ -214,7 +214,7 @@ suite gating every change. No edit to REQUIREMENTS §5 is proposed.
 
 ## Results
 
-#### Size (bytes in thousands; brotli -q 11, gzip -9)
+### Size (bytes in thousands; brotli -q 11, gzip -9)
 
 | Build | WASM raw | WASM gzip | WASM brotli | JS glue brotli | Total brotli |
 |---|---|---|---|---|---|
@@ -229,7 +229,7 @@ suite gating every change. No edit to REQUIREMENTS §5 is proposed.
 | swb-3 | 296.6 | 102.2 | 80.9 | 3.0 | 83.9 |
 | ts (minified JS) | | | | 2.1 | 2.1 |
 
-#### Start-up: time to a usable core, ms (median of 8 launches; warm = median of 40 loads)
+### Start-up: time to a usable core, ms (median of 8 launches; warm = median of 40 loads)
 
 | Browser | Core | Cold: import | Cold: instantiate | Cold: first sync | Cold: first view | Cold: ready | Cold: ready max | Warm: instantiate | Warm: ready |
 |---|---|---|---|---|---|---|---|---|---|
@@ -250,7 +250,7 @@ suite gating every change. No edit to REQUIREMENTS §5 is proposed.
 | webkit | json-3 | 2.4 | 3.6 | 7.6 | 0.4 | 14.9 | 27.6 | 0.7 | 7.4 |
 | webkit | swb-z | 3.1 | 7.2 | 10.8 | 1.3 | 23.1 | 38.0 | 0.7 | 8.1 |
 
-#### Steady state, ms per operation (median of per-launch medians; range of those medians)
+### Steady state, ms per operation (median of per-launch medians; range of those medians)
 
 | Browser | Core | Sync frame, 2,500 messages | Frame of 100 messages | View of 100 messages | One live message + view |
 |---|---|---|---|---|---|
@@ -271,7 +271,7 @@ suite gating every change. No edit to REQUIREMENTS §5 is proposed.
 | webkit | json-3 | 2.08 (2.00–2.20) | 0.110 (0.100–0.120) | 0.026 (0.026–0.027) | 0.063 (0.060–0.066) |
 | webkit | swb-z | 2.60 (2.50–2.76) | 0.130 (0.120–0.140) | 0.057 (0.055–0.060) | 0.127 (0.121–0.130) |
 
-#### WASM time as a multiple of TypeScript (medians)
+### WASM time as a multiple of TypeScript (medians)
 
 | Browser | Operation | json-z | json-3 | swb-z |
 |---|---|---|---|---|
@@ -292,7 +292,7 @@ suite gating every change. No edit to REQUIREMENTS §5 is proposed.
 | webkit | view_100 | 12.7× | 8.7× | 19.0× |
 | webkit | live_1_plus_view | 11.8× | 7.9× | 15.9× |
 
-#### Memory after the sync frame and 2,000 live messages (Chromium, 4,500 messages held)
+### Memory after the sync frame and 2,000 live messages (Chromium, 4,500 messages held)
 
 | Core | JS heap growth, MiB | WASM linear memory growth, MiB | Total, MiB |
 |---|---|---|---|
@@ -300,7 +300,7 @@ suite gating every change. No edit to REQUIREMENTS §5 is proposed.
 | json-z | 0.07 | 3.06 | 3.13 |
 | swb-z | 0.07 | 3.06 | 3.14 |
 
-#### Strict policy without 'wasm-unsafe-eval'
+### Strict policy without 'wasm-unsafe-eval'
 
 | Browser | Core | Result | Violation event |
 |---|---|---|---|
@@ -311,7 +311,7 @@ suite gating every change. No edit to REQUIREMENTS §5 is proposed.
 | webkit | ts | runs | none |
 | webkit | json-z | blocked: instantiateStreaming@[native code] | none |
 
-#### Checks
+### Checks
 
 - Page loads: 896; errors: 0; CSP/Trusted Types violations: 0
 - Distinct final-state digests across all full runs: 1 ['8047f4c2250b4daf']

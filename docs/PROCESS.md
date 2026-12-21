@@ -116,7 +116,7 @@ human to acknowledge that specifically.
 
 One repository, one Cargo workspace:
 
-```
+```text
 crates/
   protocol/     API + event types; single source of truth, generates the spec
   client-core/  shared Rust client library: sync, local cache, send queue (C-10)

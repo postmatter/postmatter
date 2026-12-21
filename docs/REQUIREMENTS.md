@@ -261,7 +261,6 @@ decision informed by the prior-art report (`reports/Rust team chat prior art.md`
   full keyboard navigation on web, light and dark themes.
 - **C-9** SHOULD: Web client is served by the server binary itself (no separate
   web host).
-
 - **C-10** MUST: Protocol, sync, local cache and crypto logic live in one
   **shared Rust client library**, used by every client that can host it, so the
   security- and correctness-critical code exists once and is tested once.
