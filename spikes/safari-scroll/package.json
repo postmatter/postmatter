@@ -1,0 +1,9 @@
+{
+  "name": "safari-scroll-spike",
+  "private": true,
+  "type": "module",
+  "description": "Throwaway measurement spike (docs/spikes/safari-scroll.md). Nothing here ships.",
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

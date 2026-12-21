@@ -7,7 +7,7 @@ put the detail in `docs/` (see `AGENTS.md`).
 
 ## Where we are
 
-Planning phase. No product code exists yet; six measurement spikes are done. The repository is at
+Planning phase. No product code exists yet; seven measurement spikes are done. The repository is at
 `github.com/postmatter/postmatter` (`origin`). Three documents are drafted:
 
 - `docs/REQUIREMENTS.md` — Draft 1, including MVP scope (§1.3) and security (§7)
@@ -15,7 +15,7 @@ Planning phase. No product code exists yet; six measurement spikes are done. The
 - `reports/Rust team chat prior art.md` — prior-art research report
 
 Every performance and bandwidth budget in the requirements is a proposed
-starting number. Only the six spikes under "Done" have been measured, and
+starting number. Only the seven spikes under "Done" have been measured, and
 only provisionally (not on the reference machine).
 
 ## Next steps (milestone M0 — foundations and spikes)
@@ -39,7 +39,6 @@ only provisionally (not on the reference machine).
 5. **Run the measurement spikes** (PROCESS §9; report's spike table) and
    replace the proposed budgets with measured ones:
    - Web framework bake-off (Svelte 5, Solid, Preact) under the strict CSP
-   - Safari scroll behaviour for the message list
 6. **Then M1 (MVP)**: server + web client, public channels, text messages.
 
 ## Open decisions
@@ -83,6 +82,11 @@ only provisionally (not on the reference machine).
   the least memory; it collapses only in allocation-bound work; static glibc
   fails O-1 (DNS needs host libraries) —
   [`docs/spikes/musl-allocator.md`](docs/spikes/musl-allocator.md)
+- Spike, Safari scroll (provisional): Safari 27.2 has scroll anchoring
+  (the report is out of date); no engine anchors at the top, so a small
+  `scrollTop` fix is needed everywhere; avoid `content-visibility`; desktop
+  Safari and touch still to test —
+  [`docs/spikes/safari-scroll.md`](docs/spikes/safari-scroll.md)
 
 ## Decided so far
 
