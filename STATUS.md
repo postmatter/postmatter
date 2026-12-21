@@ -7,7 +7,7 @@ put the detail in `docs/` (see `AGENTS.md`).
 
 ## Where we are
 
-Planning phase. No product code exists yet; seven measurement spikes are done. The repository is at
+Planning phase. No product code exists yet; eight measurement spikes are done. The repository is at
 `github.com/postmatter/postmatter` (`origin`). Three documents are drafted:
 
 - `docs/REQUIREMENTS.md` — Draft 1, including MVP scope (§1.3) and security (§7)
@@ -15,7 +15,7 @@ Planning phase. No product code exists yet; seven measurement spikes are done. T
 - `reports/Rust team chat prior art.md` — prior-art research report
 
 Every performance and bandwidth budget in the requirements is a proposed
-starting number. Only the seven spikes under "Done" have been measured, and
+starting number. Only the eight spikes under "Done" have been measured, and
 only provisionally (not on the reference machine).
 
 ## Next steps (milestone M0 — foundations and spikes)
@@ -38,7 +38,6 @@ only provisionally (not on the reference machine).
    drill wired in before any feature breadth.
 5. **Run the measurement spikes** (PROCESS §9; report's spike table) and
    replace the proposed budgets with measured ones:
-   - Web framework bake-off (Svelte 5, Solid, Preact) under the strict CSP
 6. **Then M1 (MVP)**: server + web client, public channels, text messages.
 
 ## Open decisions
@@ -48,6 +47,7 @@ only provisionally (not on the reference machine).
 | Web client: shared Rust library as WebAssembly vs TypeScript sync layer (Q16) | Open — spike done; both fit the budgets; needs the owner's call on allowing `'wasm-unsafe-eval'` in S-12 ([spike](docs/spikes/wasm-core.md)) |
 | TLS: reverse proxy in front vs in-process C/assembly crypto provider (Q17) | Deferred — decide before first deployment |
 | Forge (Q18) | `origin` is GitHub; CI not set up yet; workflows kept portable to Forgejo Actions |
+| Web client framework (ADR 8) | Open — leaning Preact 11 + signals ([spike](docs/spikes/web-framework.md)); needs the owner's call |
 | Client UI technology on mobile (Q14) | Open — must feel native and performant; candidates include native, Slint and Rune; spike before M6 |
 | Supply-chain gate: cargo-deny only, or cargo-vet with trusted publishers | Open — numbers in the [dependency audit spike](docs/spikes/dependency-audit.md) |
 | LLM review tooling for the merge gate | Not yet researched |
@@ -87,6 +87,11 @@ only provisionally (not on the reference machine).
   `scrollTop` fix is needed everywhere; avoid `content-visibility`; desktop
   Safari and touch still to test —
   [`docs/spikes/safari-scroll.md`](docs/spikes/safari-scroll.md)
+- Spike, web framework bake-off (provisional): Preact, Solid and Svelte all
+  meet every client budget by far; only Preact runs under
+  `trusted-types 'none'` (Svelte and Solid need a named policy); all three
+  engines enforce Trusted Types —
+  [`docs/spikes/web-framework.md`](docs/spikes/web-framework.md)
 
 ## Decided so far
 
