@@ -344,6 +344,8 @@ brackets; none is final until its ADR is accepted.
     [`spikes/encrypted-sqlite.md`](spikes/encrypted-sqlite.md)
 16. Non-Rust and `unsafe` exceptions: which C/asm components are accepted
     (storage engine, TLS crypto provider) and why no pure-Rust option suffices
+    — baseline measured provisionally in
+    [`spikes/dependency-audit.md`](spikes/dependency-audit.md)
 17. Exposed surface: the allow-list of unauthenticated routes, local-only
     admin/metrics socket, process sandboxing
 18. TLS termination: in-process vs a reverse proxy in front (affects the
@@ -382,12 +384,16 @@ brackets; none is final until its ADR is accepted.
   Preact runs under `trusted-types 'none'`.
 - Local cache warm start: in-memory store hydrated from IndexedDB vs
   alternatives — no published benchmark exists.
-- History prepend without scroll jump in stable Safari.
+- History prepend without scroll jump in stable Safari — measured
+  provisionally in [`spikes/safari-scroll.md`](spikes/safari-scroll.md):
+  Safari anchors natively; the top-of-list case needs a fix in every engine.
 - WebSocket read-buffer tuning — confirmed: the default costs 138 KiB per
   socket (57 MB at 400); a 4 KiB buffer costs 16 KiB
   ([`spikes/ws-memory.md`](spikes/ws-memory.md)).
 - Static-build allocator cost at one to two threads (decides whether an
-  extra C allocator is needed at all).
+  extra C allocator is needed at all) — measured provisionally in
+  [`spikes/musl-allocator.md`](spikes/musl-allocator.md): no difference on
+  the server path at 1–2 CPUs; no allocator exception needed so far.
 - Encryption-at-rest candidates: build effort, overhead, and whether
   continuous replication still works; otherwise encrypted in-process snapshots
   — SQLite3 Multiple Ciphers measured; replication does not work, in-process

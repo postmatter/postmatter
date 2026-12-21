@@ -1,0 +1,10 @@
+{"cmd": "native", "variant": "none", "crate": "cc-1.15.0", "code": {"C": 12, "C++": 4}}
+{"cmd": "native", "variant": "none", "crate": "libsqlite3-sys-0.41.0", "code": {"C": 185485, "C Header": 2559}}
+{"cmd": "native", "variant": "tls-aws-lc", "crate": "aws-lc-sys-0.48.0", "code": {"Assembly": 79391, "C": 114153, "C Header": 111916, "C++": 121625, "GNU Style Assembly": 897128, "Perl": 82385}}
+{"cmd": "native", "variant": "tls-aws-lc", "crate": "cc-1.15.0", "code": {"C": 12, "C++": 4}}
+{"cmd": "native", "variant": "tls-aws-lc", "crate": "libsqlite3-sys-0.41.0", "code": {"C": 185485, "C Header": 2559}}
+{"cmd": "native", "variant": "tls-graviola", "crate": "cc-1.15.0", "code": {"C": 12, "C++": 4}}
+{"cmd": "native", "variant": "tls-graviola", "crate": "libsqlite3-sys-0.41.0", "code": {"C": 185485, "C Header": 2559}}
+{"cmd": "native", "variant": "tls-ring", "crate": "cc-1.15.0", "code": {"C": 12, "C++": 4}}
+{"cmd": "native", "variant": "tls-ring", "crate": "libsqlite3-sys-0.41.0", "code": {"C": 185485, "C Header": 2559}}
+{"cmd": "native", "variant": "tls-ring", "crate": "ring-0.17.14", "code": {"Assembly": 31829, "C": 3837, "C Header": 22680, "C++ Header": 326, "GNU Style Assembly": 106826, "Perl": 34394}}

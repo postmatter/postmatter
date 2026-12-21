@@ -7,7 +7,7 @@ put the detail in `docs/` (see `AGENTS.md`).
 
 ## Where we are
 
-Planning phase. No product code exists yet; five measurement spikes are done. The repository is at
+Planning phase. No product code exists yet; eight measurement spikes are done. The repository is at
 `github.com/postmatter/postmatter` (`origin`). Three documents are drafted:
 
 - `docs/REQUIREMENTS.md` — Draft 1, including MVP scope (§1.3) and security (§7)
@@ -15,7 +15,7 @@ Planning phase. No product code exists yet; five measurement spikes are done. Th
 - `reports/Rust team chat prior art.md` — prior-art research report
 
 Every performance and bandwidth budget in the requirements is a proposed
-starting number. Only the five spikes under "Done" have been measured, and
+starting number. Only the eight spikes under "Done" have been measured, and
 only provisionally (not on the reference machine).
 
 ## Next steps (milestone M0 — foundations and spikes)
@@ -38,9 +38,6 @@ only provisionally (not on the reference machine).
    drill wired in before any feature breadth.
 5. **Run the measurement spikes** (PROCESS §9; report's spike table) and
    replace the proposed budgets with measured ones:
-   - Dependency audit baseline (unsafe and non-Rust footprint)
-   - Safari scroll behaviour for the message list
-   - Static-build allocator cost
 6. **Then M1 (MVP)**: server + web client, public channels, text messages.
 
 ## Open decisions
@@ -52,6 +49,7 @@ only provisionally (not on the reference machine).
 | Forge (Q18) | `origin` is GitHub; CI not set up yet; workflows kept portable to Forgejo Actions |
 | Web client framework (ADR 8) | Open — leaning Preact 11 + signals ([spike](docs/spikes/web-framework.md)); needs the owner's call |
 | Client UI technology on mobile (Q14) | Open — must feel native and performant; candidates include native, Slint and Rune; spike before M6 |
+| Supply-chain gate: cargo-deny only, or cargo-vet with trusted publishers | Open — numbers in the [dependency audit spike](docs/spikes/dependency-audit.md) |
 | LLM review tooling for the merge gate | Not yet researched |
 | Mattermost API compatibility | Not evaluated; presumed rejected |
 | Remaining open questions | `docs/REQUIREMENTS.md` §9 |
@@ -74,6 +72,21 @@ only provisionally (not on the reference machine).
   TypeScript, first view 10 ms slower, needs `'wasm-unsafe-eval'` in every
   engine; `forbid(unsafe_code)` misses macro-made `unsafe`; TS port drifted
   on first run — [`docs/spikes/wasm-core.md`](docs/spikes/wasm-core.md)
+- Spike, dependency audit baseline (provisional, stand-in tree): 199 runtime
+  crates, SQLite the only C; webauthn-rs brings 73 of them and has no ML-DSA;
+  aws-lc-rs adds 1.4 M lines of C, ring is deprecated in rustls; full
+  cargo-vet audit infeasible (5.5 M lines) —
+  [`docs/spikes/dependency-audit.md`](docs/spikes/dependency-audit.md)
+- Spike, static-build allocator (provisional): at 1–2 CPUs musl's own
+  allocator matches mimalloc, jemalloc and glibc on the server path and uses
+  the least memory; it collapses only in allocation-bound work; static glibc
+  fails O-1 (DNS needs host libraries) —
+  [`docs/spikes/musl-allocator.md`](docs/spikes/musl-allocator.md)
+- Spike, Safari scroll (provisional): Safari 27.2 has scroll anchoring
+  (the report is out of date); no engine anchors at the top, so a small
+  `scrollTop` fix is needed everywhere; avoid `content-visibility`; desktop
+  Safari and touch still to test —
+  [`docs/spikes/safari-scroll.md`](docs/spikes/safari-scroll.md)
 - Spike, web framework bake-off (provisional): Preact, Solid and Svelte all
   meet every client budget by far; only Preact runs under
   `trusted-types 'none'` (Svelte and Solid need a named policy); all three
