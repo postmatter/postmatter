@@ -1,0 +1,6 @@
+{"cmd":"build","variant":"musl","target":"aarch64-unknown-linux-musl","features":"","seconds":4,"server_bytes":3624928,"needed_libs":0}
+{"cmd":"build","variant":"musl-mimalloc","target":"aarch64-unknown-linux-musl","features":"alloc-mimalloc","seconds":4,"server_bytes":3766352,"needed_libs":0}
+{"cmd":"build","variant":"musl-jemalloc","target":"aarch64-unknown-linux-musl","features":"alloc-jemalloc","seconds":3,"server_bytes":4019040,"needed_libs":0}
+{"cmd":"build","variant":"musl-dlmalloc","target":"aarch64-unknown-linux-musl","features":"alloc-dlmalloc","seconds":3,"server_bytes":3625952,"needed_libs":0}
+{"cmd":"build","variant":"glibc","target":"aarch64-unknown-linux-gnu","features":"","seconds":3,"server_bytes":3625448,"needed_libs":3}
+{"cmd":"build","variant":"glibc-static","target":"aarch64-unknown-linux-gnu","features":"","seconds":2,"server_bytes":4549152,"needed_libs":0}
