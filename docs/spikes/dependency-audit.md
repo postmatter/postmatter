@@ -25,6 +25,7 @@ none, aws-lc-rs, graviola and ring.
 - **The base set compiles 234 crates; 199 of them end up in the binary.**
   A TLS provider adds two to five. 35 crates are build-time only (build
   scripts and the 17 proc macros).
+
 - **webauthn-rs is 37 % of the runtime tree.** 73 of the 199 runtime crates
   are reached only through it, most of them RustCrypto: RSA, three ECDSA
   curves, AES in five modes, ChaCha20, Salsa20, Argon2, scrypt, PBKDF2, MD5,
@@ -32,15 +33,18 @@ none, aws-lc-rs, graviola and ring.
   same authors that depends unconditionally on 38 crypto crates with no
   feature to turn them off. webauthn-rs uses its ECDSA, RSA, SHA-2, HMAC and
   X.509 parts.
+
 - **webauthn-rs 0.6.3 has no ML-DSA.** Its COSE algorithm list stops at
   ES256/384/512, RS256/384/512, PS256/384/512 and EdDSA. The only
   post-quantum provision is a credential-ID limit raised to 4,096 bytes "to
   fit up to ML-DSA-65". This matches the known limit in S-13. Adding the
   algorithm later would be an upstream change.
+
 - **SQLite is the only C in the base set.** The bundled SQLite is 188,000
   lines of C and a 3.09 MiB static archive. The real build swaps in SQLite3
   Multiple Ciphers through the same crates
   ([encrypted-sqlite.md](encrypted-sqlite.md)), so the shape does not change.
+
 - **The TLS provider is the big variable:**
 
   | Provider | Non-Rust code | Compiled in | Binary | ML-KEM (TLS) | ML-DSA (signing) |
@@ -52,20 +56,24 @@ none, aws-lc-rs, graviola and ring.
 
   rustls 0.23.49 now marks its ring provider **deprecated** ("no support for
   post-quantum algorithms"), which settles ring as an option.
+
 - **About half the runtime crates use `unsafe`.** cargo-geiger counts 98 of
   199 with `unsafe` in code that is compiled, 17,194 unsafe items in all
   (15,857 of them expressions); 43 crates forbid it. tokio, memchr,
   hashbrown, bytes and rusqlite lead. A TLS provider adds 387 (ring), 487
   (graviola) or 1,817 (aws-lc-rs) Rust unsafe items, on top of any C.
+
 - **The static build works with every provider.** All four variants link
   with musl into a binary with no dynamic section. The three with a provider
   start in an empty root filesystem with compiled-in roots (webpki-roots),
   which is O-1's check. The base variant aborts there by design: building a
   mail transport without a provider panics.
+
 - **cargo-deny finds nothing to fix.** No advisories, unmaintained notices or
   yanked crates (RustSec database of 2026-12-20), no unknown sources, every
   licence in a permissive allow-list plus MPL-2.0 (five crates). 15 crate
   names appear in two or three versions.
+
 - **A full cargo-vet audit is out of reach for this team.** Importing six
   public audit sets (Mozilla, Google, Bytecode Alliance, ISRG, Zcash,
   Embark) fully covers 40 of the 284 crates cargo-vet sees. The estimated
