@@ -36,6 +36,7 @@ justfile         all tasks; CI calls the same recipes (`just check`)
 .github/workflows/  thin CI workflows that call ci/ and just
 ci/              CI helper scripts (pinned, hash-checked tool install)
 docs/            REQUIREMENTS.md, PROCESS.md
+docs/adr/        decision records; start from 0000-template.md
 docs/spikes/     spike and measurement results
 spikes/          throwaway spike code, one standalone project per spike
 reports/         prior-art report
@@ -52,7 +53,6 @@ crates/loadgen/      load generator and latency probe
 crates/conformance/  black-box protocol test suite
 web/                 web client
 spec/                generated, committed API and event schemas
-docs/adr/            decision records
 bench/               perf baselines, reference-dataset generator
 ```
 

@@ -23,8 +23,9 @@ only provisionally (not on the reference machine).
 1. **Finish the merge gate** (PROCESS §3): the light gate is in place (PR,
    human approval, `just check` as the required check, docs lint only); LLM
    review and test checks still to add.
-2. **Write the first decision records** in `docs/adr/`, before the code that
-   depends on them (PROCESS §8). Most expensive to reverse first:
+2. **Write the first decision records** in `docs/adr/` from the
+   [template](docs/adr/0000-template.md), before the code that depends on
+   them (PROCESS §8). Most expensive to reverse first:
    1. Message identity, ordering and sync cursor
    2. Sync protocol and resume mechanism
    3. Thread and read-state model (designed now, shipped in M3)
