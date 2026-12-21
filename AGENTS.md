@@ -30,8 +30,11 @@ well tested**.
 
 Current:
 
-```
+```text
 STATUS.md  AGENTS.md
+justfile         all tasks; CI calls the same recipes (`just check`)
+.github/workflows/  thin CI workflows that call ci/ and just
+ci/              CI helper scripts (pinned, hash-checked tool install)
 docs/            REQUIREMENTS.md, PROCESS.md
 docs/spikes/     spike and measurement results
 spikes/          throwaway spike code, one standalone project per spike
@@ -41,7 +44,7 @@ research_notes/  raw research notes (read-only)
 
 Planned (PROCESS §4; does not exist until M0 creates it):
 
-```
+```text
 crates/protocol/     API + event types, source of truth for the spec
 crates/client-core/  shared Rust client library
 crates/server/       the server binary
@@ -51,7 +54,6 @@ web/                 web client
 spec/                generated, committed API and event schemas
 docs/adr/            decision records
 bench/               perf baselines, reference-dataset generator
-justfile             all tasks; CI calls the same recipes
 ```
 
 ## Hard rules
