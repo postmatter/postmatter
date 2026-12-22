@@ -61,7 +61,7 @@ Option A, behind one internal module: review and real-world use matter more here
 ### Sessions
 
 - A token is 32 random bytes, base64url, stored as SHA-256 on a device record. Role and account state are read on every request. Expiry:
-  30 days idle, 180 days absolute (proposed); an open socket counts as use, fetching a push notification does not (ADR 0010).
+  30 days idle, 180 days absolute (proposed); an open socket counts as use, receiving a push notification does not (ADR 0010).
 - **Rotation:** a response header tells clients to call `rotate` once the token is 24 hours old. The old one works until the new one is first used, plus 60 s for
   other tabs. No second replacement is issued while an unused one is under 60 s old. An old token used after that ends the session and
   notifies the user: it was copied, or a client restored it.
@@ -126,9 +126,11 @@ Option A, behind one internal module: review and real-world use matter more here
 
 ## Open questions
 
-- Accept the 24-hour hold, which F-AUTH-8 does not mention? Proposed: yes; the CLI link skips it. (owner)
-- Accept the S-14 gap for the curve crates? Proposed: yes, recorded in ADR 0006. (owner)
-- Accept CLI-only recovery links and self-only email changes (F-ADM-3)? Proposed: yes. (owner)
+None. Decided by the owner on 2026-12-22:
+
+- The 24-hour hold on email recovery; F-AUTH-8 is edited to match.
+- The S-14 gap for the passkey library's crates (recorded in ADR 0006).
+- CLI-only recovery links and self-only email changes; ADR 0007 edits F-ADM-3.
 
 ## References
 
