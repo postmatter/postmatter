@@ -384,7 +384,8 @@ members, stolen devices, stolen backups/disks, and network observers
 ### 7.1 Baseline
 
 - **S-1** MUST: All client traffic over TLS 1.3 only. HSTS. No plaintext
-  listener except an optional redirect.
+  listener except an optional redirect, and the hop from a reverse proxy on the
+  same host or on a private container network with nothing else on it.
 - **S-2** MUST: Every API endpoint and realtime event enforces conversation
   membership; authorisation is covered by tests for each endpoint. Deny by
   default: a new endpoint with no authorisation rule fails to compile or fails CI.
@@ -436,10 +437,12 @@ members, stolen devices, stolen backups/disks, and network observers
     whatever authenticators support (today ES256/EdDSA — not post-quantum).
     The design must allow PQ credential algorithms to be enabled when
     authenticators ship them.
+  - Exception: algorithms fixed by an outside protocol (push services, app
+    stores). They are never the only protection of message content or secrets.
   - Algorithm choices live in one place, are recorded in an ADR, and are
     agile: changing one must not need a data migration by hand.
 - **S-14** MUST: No home-made cryptography; only audited, widely used
-  implementations.
+  implementations. Accepted gaps are listed in ADR 0006.
 
 ### 7.4 Storage
 
