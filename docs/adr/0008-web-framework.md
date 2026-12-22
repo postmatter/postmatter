@@ -5,8 +5,7 @@
 - **Requirements:** S-3, S-6, S-12, S-17, P-WEB-1 … 3, P-ALL-1 … 3, P-SRV-10,
   UI-1 … UI-4, C-1, C-6, C-8, C-9, F-MSG-1, F-NOTIF-2, O-1
 - **PROCESS §8 item:** 8, framework half (the local cache gets its own ADR)
-- **Supersedes / related:** ADR 0010 (service worker); `script-src` depends on
-  ADR 0009
+- **Supersedes / related:** ADR 0009, which decides `script-src`
 
 ## Context
 
@@ -16,8 +15,8 @@
 - Preact 11 is stable since 2026-09-30 (11.3.0 on 2026-12-05), so it is young.
 - Not shown: real Safari or mid-range devices, a full client, maintainability.
 - Tension: `trusted-types 'none'` also blocks service workers. v1 needs one, to
-  open the client offline (C-6), for notifications in Chrome on Android even
-  with a tab open (F-NOTIF-2) and for Web Push (ADR 0010). The MVP does not.
+  open the client offline (C-6) and for notifications in Chrome on Android, even
+  with a tab open (F-NOTIF-2). The MVP does not.
 
 ## Options considered
 
@@ -39,15 +38,13 @@ must not import Preact, so the UI stays replaceable.
 For the MVP:
 
 ```text
-default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self';
+default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self';
 img-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none';
 frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'
 ```
 
-- **If ADR 0009 picks TypeScript:** exactly this. **If WebAssembly:**
-  `script-src 'self' 'wasm-unsafe-eval'` and no other change, with the module on
-  the main thread. If the owner allows it only in a worker, the page also needs
-  the worker policy below from the start.
+- ADR 0009 uses WebAssembly, so `script-src` includes `'wasm-unsafe-eval'`. The
+  module runs on the main thread.
 - `blob:` is for image previews before upload. No CSP report endpoint (S-17).
 - Also: `nosniff`, `Referrer-Policy: no-referrer`, COOP and CORP `same-origin`,
   COEP `require-corp`, Permissions-Policy denying all but ADR 0005's needs.
@@ -124,11 +121,12 @@ frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'
 
 ## Open questions
 
-- Accept Preact 11 this soon after release? Proposed: yes. Owner: owner.
-- Drop "where supported" from S-12's Trusted Types? Proposed: yes, and require
-  that no policy can create HTML. Owner: owner.
-- Hashed file names reveal the client version, while S-17 hides the server's.
-  Accept? Proposed: yes, any public client can be recognised. Owner: owner.
+None. Decided by the owner on 2026-12-22:
+
+- Preact 11.
+- Trusted Types without "where supported", and no policy that can create HTML; S-12 is
+  edited to match.
+- Hashed file names may reveal the client version (ADR 0007 edits S-17).
 
 ## References
 

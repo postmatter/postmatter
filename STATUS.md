@@ -49,7 +49,6 @@ only provisionally (not on the reference machine).
 | Web client: shared Rust library as WebAssembly vs TypeScript sync layer (Q16) | Open — spike done; both fit the budgets; needs the owner's call on allowing `'wasm-unsafe-eval'` in S-12 ([spike](docs/spikes/wasm-core.md)) |
 | TLS: reverse proxy in front vs in-process C/assembly crypto provider (Q17) | Deferred — decide before first deployment |
 | Forge (Q18) | `origin` is GitHub; CI runs the docs lint only; workflows kept portable to Forgejo Actions |
-| Web client framework (ADR 8) | Open — leaning Preact 11 + signals ([spike](docs/spikes/web-framework.md)); proposed in [ADR 0008](docs/adr/0008-web-framework.md), needs the owner's call |
 | Client UI technology on mobile (Q14) | Open — must feel native and performant; candidates include native, Slint and Rune; spike before M6 |
 | Supply-chain gate: cargo-deny only, or cargo-vet with trusted publishers | Open — numbers in the [dependency audit spike](docs/spikes/dependency-audit.md) |
 | LLM review tooling for the merge gate | Researched, deferred; leaning claude-code-action with repo review rules ([options](docs/llm-review-options.md)) |
@@ -97,6 +96,7 @@ only provisionally (not on the reference machine).
 
 ## Decided so far
 
+- Web client framework: Preact 11 with signals ([ADR 0008](docs/adr/0008-web-framework.md))
 - MVP: server + web client, public channels, text messages only
 - Auth: passkeys only; email is an enrol-only backup
 - Security is the first-ranked goal; post-quantum preferred; storage
