@@ -103,8 +103,8 @@ human to acknowledge that specifically.
 - [ ] Threat model reviewed: new input, endpoint, stored data or dependency is
       listed there with its mitigation; unauthenticated surface unchanged or
       changed by ADR (S-17)
-- [ ] No `unsafe`; dependency-tree unsafe/non-Rust count not increased, or
-      increased by ADR (S-16)
+- [ ] No `unsafe`; no new native component or crate with `unsafe` or assembly
+      without an ADR; changed counts reviewed (S-16)
 - [ ] Perf budget measured; no regression beyond threshold
 - [ ] Schema change has a migration and a migration test
 - [ ] No new dependency without a licence/audit pass and a one-line justification
@@ -148,7 +148,7 @@ Layers, cheapest first. Layers 1–4 run on every PR and must fit in the
 
 | # | Layer | What | Tools |
 |---|---|---|---|
-| 1 | Static | Format, lints, `forbid(unsafe_code)` presence, dependency licence/advisory/source audit, unsafe and non-Rust footprint of the dependency tree, spec breaking-change diff, list of unauthenticated routes diffed against an allow-list | rustfmt, clippy, cargo-deny, cargo-geiger (or successor), oasdiff |
+| 1 | Static | Format, lints, `forbid(unsafe_code)` presence, dependency licence/advisory/source audit, unsafe and non-Rust footprint of the dependency tree, spec breaking-change diff, list of unauthenticated routes diffed against an allow-list | rustfmt, clippy, cargo-deny, `just footprint` (ADR 0004), oasdiff |
 | 2 | Unit & property | Pure logic: ordering, pagination cursors, Markdown subset, permission rules. Property tests for sync invariants (see below). | cargo-nextest, proptest, insta snapshots |
 | 3 | Integration | Server in-process against a real temporary SQLite file per test; every endpoint incl. authorisation; migrations from every tagged schema version | nextest |
 | 4 | Conformance & E2E | Black-box suite against the real binary over HTTP + WebSocket; web E2E in real browsers against the same binary | `conformance` crate, Playwright, Schemathesis (spec-driven fuzz of the HTTP API) |
@@ -217,7 +217,7 @@ one tool's blind spot is covered by another:
 | **Authorisation matrix** | Every endpoint and event × every role and membership state; generated, so a new endpoint without a rule fails | Every PR |
 | **Dynamic scanning of the running server** (web-app scanner baseline; TLS configuration scan incl. post-quantum key exchange; header/cookie/CSP assertions) | The wire-level environment | On merge; nightly |
 | **Static analysis** | clippy with a strict deny list (incl. panicking operations in request paths), `forbid(unsafe_code)`, code-scanning (CodeQL or equivalent) for Rust and the web client | Every PR |
-| **Dependency and supply chain** | Advisories, licences, sources (cargo-deny); audited-dependency records (cargo-vet); unsafe/non-Rust footprint; SBOM and build provenance for releases; Actions pinned by commit SHA with least-privilege tokens; secret scanning | Every PR / release |
+| **Dependency and supply chain** | Advisories, licences, sources (cargo-deny); 14-day wait for new crate versions (ADR 0004); unsafe/non-Rust footprint; SBOM and build provenance for releases; Actions pinned by commit SHA with least-privilege tokens; secret scanning | Every PR / release |
 | **Resource-exhaustion tests** | Slow clients, oversized and deeply nested inputs, connection floods, decompression/zip-style bombs, email-sending abuse | On merge |
 | **Crash and fault injection** | kill -9, disk full, corrupted/truncated files, wrong or missing storage key | On merge |
 | **Mutation testing** on security-critical modules (auth, sessions, authorisation) | Checks the tests would actually catch a broken check | Weekly |

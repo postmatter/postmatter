@@ -456,8 +456,9 @@ members, stolen devices, stolen backups/disks, and network observers
 
 - **S-16** MUST: **`unsafe` Rust is banned** in all first-party code:
   `#![forbid(unsafe_code)]` in every crate, enforced in CI. Dependencies are
-  kept few, each justified; the amount of `unsafe` and of non-Rust (C/asm)
-  code in the dependency tree is measured in CI and may only grow by ADR.
+  kept few, each justified; `unsafe` and non-Rust (C/asm) code in the
+  dependency tree is measured in CI. A new native component, or a new crate
+  with `unsafe` or assembly, needs an ADR; changed counts need review.
   Any unavoidable non-Rust component (e.g. the storage engine or the TLS
   crypto provider) is an explicit, recorded exception. Generated
   foreign-function bindings for the client library (WebAssembly, Swift,

@@ -120,8 +120,10 @@ One recipe, `just footprint`, runs on every pull request, for each release targe
 
 ## Open questions
 
-- Accept option B's reading of S-16: new names need an ADR, changed counts need only review? Proposed: yes. Accepting this ADR then requires matching edits to S-16 and to PROCESS §3 and §5. (owner)
-- cargo-deny plus a 14-day wait, without cargo-vet? Proposed: yes, and remove cargo-vet from PROCESS §5.2. (owner)
+None. Decided by the owner on 2026-12-22:
+
+- New names need an ADR; changed counts need review. S-16 and PROCESS are edited to match.
+- cargo-deny plus the 14-day wait, without cargo-vet.
 
 ## References
 
