@@ -72,8 +72,8 @@ May `script-src` become `'self' 'wasm-unsafe-eval'`?
   cached rows are shown.
 - Sign-out, a "signed out" reply or socket close, and a different user signing
   in delete all three. Unsent messages are never sent as another user. If the
-  session merely expired, unsent messages stay until the next sign-in, and are
-  deleted if that is someone else.
+  session merely expired (a separate code, ADR 0005), unsent messages stay until
+  the next sign-in, and are deleted if that is someone else.
 
 ### Loading and failure
 
