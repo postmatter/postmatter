@@ -20,4 +20,4 @@ Start from [`0000-template.md`](0000-template.md).
 
 | ADR | Title | Status |
 |---|---|---|
-| — | none yet | — |
+| [0010](0010-push-notifications.md) | Push notification architecture | Proposed |
