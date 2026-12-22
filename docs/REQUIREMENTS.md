@@ -110,7 +110,8 @@ channels), **Member**. No finer-grained permission system in v1.
 - **F-AUTH-8** MUST: **Email is the backup path**: a single-use, short-lived,
   rate-limited emailed link/code lets a user enrol a new passkey when they have
   lost theirs or are adding a device with no synced passkey. It is **enrol-only**: it
-  never grants a session by itself.
+  never grants a session by itself. The new passkey works only after 24 hours;
+  the user and all owners are told at once and can reject it.
   Requires outbound SMTP to be configured; without it, recovery is via an
   admin-issued one-time link from the server CLI.
 - **F-AUTH-3** MUST: Individually revocable device sessions; users can list and

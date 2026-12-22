@@ -31,7 +31,8 @@ only provisionally (not on the reference machine).
    3. Thread and read-state model (designed now, shipped in M3)
    4. Storage engine, durability mode and encryption at rest
    5. `unsafe` / non-Rust exception policy
-   6. Session, cookie and passkey design
+   6. Session, cookie and passkey design — proposed, awaiting approval
+      ([ADR 0005](docs/adr/0005-auth-sessions-passkeys.md))
 3. **Write `docs/THREAT-MODEL.md`** (REQUIREMENTS §7).
 4. **Build the walking skeleton**: Cargo workspace (`protocol`, `server`,
    `client-core`, `loadgen`, `conformance`), a `justfile`, and one end-to-end

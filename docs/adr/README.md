@@ -20,4 +20,4 @@ Start from [`0000-template.md`](0000-template.md).
 
 | ADR | Title | Status |
 |---|---|---|
-| — | none yet | — |
+| [0005](0005-auth-sessions-passkeys.md) | Passkey sign-in, recovery and sessions | Proposed |
