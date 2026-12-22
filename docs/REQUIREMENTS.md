@@ -214,15 +214,15 @@ decision informed by the prior-art report (`reports/Rust team chat prior art.md`
 
 - **F-NOTIF-1** MUST: Push notifications on iOS and Android for DMs, mentions and
   followed-thread replies.
-- **F-NOTIF-2** MUST: Browser notifications on web while a tab is open;
-  SHOULD: Web Push when closed.
+- **F-NOTIF-2** MUST: Browser notifications on web while a tab is open.
+  No Web Push: it needs an exception to S-17.
 - **F-NOTIF-3** MUST: Per-user defaults and per-conversation overrides
   (all / mentions / nothing).
 - **F-NOTIF-4** MUST: Reading on one device clears notifications and badges on
-  the others.
-- **F-NOTIF-5** MUST: Push delivery works for a self-hosted server without the
-  server operator needing their own Apple/Google developer account, and without
-  message content being readable by any relay. Mechanism decided by ADR.
+  the others. On iOS this is best effort, because Apple limits silent pushes.
+- **F-NOTIF-5** MUST: The server sends pushes directly to Apple and Google with
+  the app publisher's keys, and neither can read message content. Other
+  operators need their own app builds and developer accounts (ADR 0010).
 - **F-NOTIF-6** SHOULD: Do-not-disturb schedule.
 
 ### 3.9 Administration
