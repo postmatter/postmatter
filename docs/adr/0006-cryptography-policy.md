@@ -13,7 +13,7 @@
   - S-13 allows 256-bit keys only. Go's TLS 1.3 suites cannot be configured and AES-128-GCM comes first, so Caddy cannot comply.
   - S-13 lists AES-256-GCM and ChaCha20-Poly1305. SQLite3 Multiple Ciphers offers neither exactly: its AES scheme is AES-256-GCM-SIV or XAES-256-GCM, its ChaCha20 scheme is a composition of its own, and AEGIS-256 is not on the list.
   - S-14 wants audited code. Several libraries we need have no audit that we could find (listed below).
-  - S-13 wants hybrid signatures and 256-bit keys, but Web Push fixes P-256 and AES-128, and push services and app stores sign classically.
+  - S-13 wants hybrid signatures and 256-bit keys, but push services and app stores accept only classical signatures.
   - S-1 forbids a plaintext listener. O-9 requires working behind a proxy, which normally forwards plaintext.
 
 ## Options considered
@@ -46,7 +46,7 @@
 | Passkey verification | ES256, ES384, RS256 (what ADR 0005 offers); EdDSA permitted; ML-DSA when the library and authenticators have it |
 | Release signing | Ed25519 **and** ML-DSA-65 |
 
-Anything else needs a new ADR, except what outside protocols fix: SHA-1 in the WebSocket handshake (not a security use), push sender tokens, app-store signing, Web Push encryption. None of these may be the only protection of message content or a secret.
+Anything else needs a new ADR, except what outside protocols fix: SHA-1 in the WebSocket handshake (not a security use), push sender tokens (ES256 for Apple, RS256 for Google), app-store signing. None of these may be the only protection of message content or a secret.
 
 ### Code and agility
 
@@ -81,9 +81,9 @@ Anything else needs a new ADR, except what outside protocols fix: SHA-1 in the W
 - `postmatter check-tls` (local CLI) connects to the configured public URL. It fails unless a hybrid-only client connects, a client as in the previous point ends up hybrid, an AES-128-only client is refused, a TLS 1.2-only client is refused, early data is refused, and the HSTS header arrives. TLS 1.2 matters most: nginx allows it by default. Run it at installation and after every proxy change.
 - The server sends HSTS in both cases, `max-age` one year (proposed). No TLS-terminating CDN: it would read all traffic.
 
-### Outbound TLS (SMTP and later clients)
+### Outbound TLS (SMTP, push services and later clients)
 
-- TLS 1.3 only, same suites and groups, hybrid offered first. The classical fallback is allowed because we do not control the peer; it is logged. Probed on 2026-12-22: Amazon SES, Gmail and Mailgun (port 587 only) negotiate this; **Postmark refuses TLS 1.3**, so it cannot be used.
+- TLS 1.3 only, same suites and groups, hybrid offered first. The classical fallback is allowed because we do not control the peer; it is logged. Probed on 2026-12-22: Amazon SES, Gmail, Mailgun (port 587 only), and Apple's and Google's push services negotiate this; **Postmark refuses TLS 1.3**, so it cannot be used.
 - Implicit TLS or mandatory STARTTLS, never opportunistic. Certificate and host name are always checked; no setting turns this off. Roots are compiled in (`webpki-roots`, O-1). A private authority can be added in the configuration.
 
 ### Release signing
@@ -116,13 +116,14 @@ Anything else needs a new ADR, except what outside protocols fix: SHA-1 in the W
 
 ## Open questions
 
-- Exempt a proxy's TLS session keys from "256-bit only" (S-13), which would allow Caddy? Proposed: no; use nginx or in-process TLS. (owner, with Q17)
-- Accept the S-14 reading and the gaps above? Proposed: yes. (owner)
-- Accept the ChaCha20 scheme of SQLite3 Multiple Ciphers as meeting S-13, although it is a composition of its own? Proposed: yes, confirmed in the storage ADR. (owner)
-- Add the outside-protocol exceptions to S-13, and the proxy hop above to S-1? Proposed: yes. (owner)
-- Is offline signing by the owner for every release acceptable? Proposed: yes. (owner)
-- Require TLS 1.3 for email too, which S-1 does not say and which rules out relays such as Postmark? Proposed: yes; without email, recovery uses the CLI link (F-AUTH-8). (owner)
+None. Decided by the owner on 2026-12-22:
+
+- No exemption for proxies from 256-bit keys, so Caddy is ruled out. Where TLS ends (Q17) stays open.
+- The S-14 gaps above, and the ChaCha20 scheme of SQLite3 Multiple Ciphers as meeting S-13. The storage ADR must still confirm that library.
+- The outside-protocol exception (S-13) and the proxy hop (S-1); both are edited to match.
+- The owner signs every release offline.
+- TLS 1.3 for outgoing email.
 
 ## References
 
-- [Encrypted SQLite spike](../spikes/encrypted-sqlite.md), [RFC 10032 (AEGIS)](https://www.rfc-editor.org/rfc/rfc10032.html), [RFC 8291 (Web Push)](https://www.rfc-editor.org/rfc/rfc8291.html), [Multiple Ciphers AES-256-GCM](https://utelle.github.io/SQLite3MultipleCiphers/docs/ciphers/cipher_aes256gcm/), [Go crypto/tls](https://pkg.go.dev/crypto/tls#Config), [Caddy tls](https://caddyserver.com/docs/caddyfile/directives/tls), [nginx ssl](https://nginx.org/en/docs/http/ngx_http_ssl_module.html), [graviola](https://github.com/ctz/graviola), [AWS-LC FIPS](https://github.com/aws/aws-lc/blob/main/crypto/fipsmodule/FIPS.md), [NCC review of RustCrypto AEADs](https://www.nccgroup.com/research/public-report-rustcrypto-aesgcm-and-chacha20pluspoly1305-implementation-review/), [openssl-pkeyutl](https://docs.openssl.org/3.5/man1/openssl-pkeyutl/), [OpenSSH releases](https://www.openssh.com/releasenotes.html), [cosign ML-DSA issue](https://github.com/sigstore/cosign/issues/5269)
+- [Encrypted SQLite spike](../spikes/encrypted-sqlite.md), [RFC 10032 (AEGIS)](https://www.rfc-editor.org/rfc/rfc10032.html), [Multiple Ciphers AES-256-GCM](https://utelle.github.io/SQLite3MultipleCiphers/docs/ciphers/cipher_aes256gcm/), [Go crypto/tls](https://pkg.go.dev/crypto/tls#Config), [Caddy tls](https://caddyserver.com/docs/caddyfile/directives/tls), [nginx ssl](https://nginx.org/en/docs/http/ngx_http_ssl_module.html), [graviola](https://github.com/ctz/graviola), [AWS-LC FIPS](https://github.com/aws/aws-lc/blob/main/crypto/fipsmodule/FIPS.md), [NCC review of RustCrypto AEADs](https://www.nccgroup.com/research/public-report-rustcrypto-aesgcm-and-chacha20pluspoly1305-implementation-review/), [openssl-pkeyutl](https://docs.openssl.org/3.5/man1/openssl-pkeyutl/), [OpenSSH releases](https://www.openssh.com/releasenotes.html), [cosign ML-DSA issue](https://github.com/sigstore/cosign/issues/5269)
