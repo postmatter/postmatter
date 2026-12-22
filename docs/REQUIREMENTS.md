@@ -143,8 +143,9 @@ All conversation types share one underlying model and one API surface.
   italic, strikethrough, inline code, code blocks, links, quotes, lists).
 - **F-MSG-2** MUST: Sending is idempotent — a client-generated ID guarantees a
   retried send never duplicates.
-- **F-MSG-3** MUST: Edit and delete own messages; admins can delete any message.
-  Edits are marked as edited.
+- **F-MSG-3** MUST: Edit and delete own messages; admins can delete
+  any message in conversations they are a member of, and any other through the
+  server CLI. Edits are marked as edited.
 - **F-MSG-4** MUST: Messages have a total, stable order within a conversation
   that all clients agree on.
 - **F-MSG-5** MUST: Paginate history backwards and forwards from any point, and
@@ -228,7 +229,8 @@ decision informed by the prior-art report (`reports/Rust team chat prior art.md`
 ### 3.9 Administration
 
 - **F-ADM-1** MUST: Manage users (invite, deactivate, change role), channels
-  (archive, delete) and custom emoji.
+  (archive, delete) and custom emoji. Private channels an admin is not a member
+  of can only be managed through the server CLI (S-8, F-CONV-2).
 - **F-ADM-2** MUST: Server settings in one config file and/or environment
   variables, with sane defaults; the server starts with zero configuration for
   local evaluation.
@@ -367,8 +369,9 @@ dataset: 200 users, 500 channels, 5 M messages, 400 connections.
 - **O-10** MUST: Graceful shutdown and crash safety — a kill -9 or power loss at
   any moment never corrupts data or loses acknowledged messages.
 - **O-11** SHOULD: Optional S3-compatible storage for attachments, off by default.
-- **O-12** MUST: Old clients keep working against a newer server for a defined
-  compatibility window (mobile apps update slowly); the API is versioned and
+- **O-12** MUST: Old clients keep working against a newer server for at least
+  365 days after a breaking API version ships, and a new client works against a
+  server up to 365 days older (mobile apps update slowly); the API is versioned and
   breaking changes are detected automatically.
 
 ---
