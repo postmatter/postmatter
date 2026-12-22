@@ -21,3 +21,4 @@ Start from [`0000-template.md`](0000-template.md).
 | ADR | Title | Status |
 |---|---|---|
 | [0001](0001-message-identity.md) | Message identity, ordering and sync cursor | Proposed |
+| [0002](0002-sync-protocol.md) | Sync protocol and resume | Proposed |

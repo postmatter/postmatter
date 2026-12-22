@@ -28,7 +28,8 @@ only provisionally (not on the reference machine).
    them (PROCESS §8). Most expensive to reverse first:
    1. Message identity, ordering and sync cursor — proposed, awaiting
       approval ([ADR 0001](docs/adr/0001-message-identity.md))
-   2. Sync protocol and resume mechanism
+   2. Sync protocol and resume mechanism — proposed, awaiting approval
+      ([ADR 0002](docs/adr/0002-sync-protocol.md))
    3. Thread and read-state model (designed now, shipped in M3)
    4. Storage engine, durability mode and encryption at rest
    5. `unsafe` / non-Rust exception policy
@@ -55,6 +56,7 @@ only provisionally (not on the reference machine).
 | Supply-chain gate: cargo-deny only, or cargo-vet with trusted publishers | Open — numbers in the [dependency audit spike](docs/spikes/dependency-audit.md) |
 | LLM review tooling for the merge gate | Researched, deferred; leaning claude-code-action with repo review rules ([options](docs/llm-review-options.md)) |
 | Mattermost API compatibility | Not evaluated; presumed rejected |
+| Does P-NET-3 (resume ≤ 1 KB) include connection setup? | Open — it cannot with post-quantum TLS; needs the owner's call ([ADR 0002](docs/adr/0002-sync-protocol.md)) |
 | Remaining open questions | `docs/REQUIREMENTS.md` §9 |
 
 ## Done
