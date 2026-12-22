@@ -3,9 +3,10 @@
 - **Status:** Proposed
 - **Date:** 2026-12-22
 - **Requirements:** S-3, S-6, S-12, S-17, P-WEB-1 … 3, P-ALL-1 … 3, P-SRV-10,
-  UI-1 … UI-4, C-1, C-6, C-8, C-9, F-MSG-1, O-1
+  UI-1 … UI-4, C-1, C-6, C-8, C-9, F-MSG-1, F-NOTIF-2, O-1
 - **PROCESS §8 item:** 8, framework half (the local cache gets its own ADR)
-- **Supersedes / related:** none; `script-src` depends on ADR 0009
+- **Supersedes / related:** ADR 0010 (service worker); `script-src` depends on
+  ADR 0009
 
 ## Context
 
@@ -14,24 +15,28 @@
   Svelte need a Trusted Types policy that turns any string into HTML.
 - Preact 11 is stable since 2026-09-30 (11.3.0 on 2026-12-05), so it is young.
 - Not shown: real Safari or mid-range devices, a full client, maintainability.
-- Tension: `trusted-types 'none'` also blocks service workers. Opening the
-  client offline (C-6) and Web Push (F-NOTIF-2) need one, after the MVP.
+- Tension: `trusted-types 'none'` also blocks service workers. v1 needs one, to
+  open the client offline (C-6), for notifications in Chrome on Android even
+  with a tab open (F-NOTIF-2) and for Web Push (ADR 0010). The MVP does not.
 
 ## Options considered
 
 | Option (JavaScript, brotli, measured) | For | Against |
 |---|---|---|
-| A. Preact 11 + signals (10.6 KB) | Runs under `trusted-types 'none'` | Slowest updates (≤ 2.6 ms p95); new major version |
+| A. Preact 11 + signals (10.6 KB) | Runs under `trusted-types 'none'`; never needs an HTML policy | Slowest updates (≤ 2.6 ms p95); new major version |
 | B. Svelte 5, prior-art default (18.3 KB) | Fast updates; low churn | Needs an HTML policy |
 | C. Solid 2 (16.5 KB) | Fast updates | Needs an HTML policy; deferred signal reads caused a spike bug |
 | D. No framework (3.4 KB) | Strict policy; no dependency | Every screen of v1 hand-written |
 
 ## Decision
 
-Option A: no client code can then turn a string into HTML. Sync and cache code
+Option A: for all of v1, no Trusted Types policy exists that can turn a string
+into HTML. Sync and cache code
 must not import Preact, so the UI stays replaceable.
 
 ### Browser policy
+
+For the MVP:
 
 ```text
 default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self';
@@ -40,14 +45,16 @@ frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'
 ```
 
 - **If ADR 0009 picks TypeScript:** exactly this. **If WebAssembly:**
-  `script-src 'self' 'wasm-unsafe-eval'` and no other change; the module runs
-  on the main thread, because a web worker is blocked too.
+  `script-src 'self' 'wasm-unsafe-eval'` and no other change, with the module on
+  the main thread. If the owner allows it only in a worker, the page also needs
+  the worker policy below from the start.
 - `blob:` is for image previews before upload. No CSP report endpoint (S-17).
 - Also: `nosniff`, `Referrer-Policy: no-referrer`, COOP and CORP `same-origin`,
   COEP `require-corp`, Permissions-Policy denying all but ADR 0005's needs.
-- A service worker needs its own ADR. Expected change: `worker-src 'self'` and
-  `trusted-types sw-url`, a policy that returns one constant script URL and
-  has no `createHTML`, so HTML strings stay blocked.
+- **From the milestone that adds the service worker:** `worker-src 'self'` and
+  `trusted-types sw-url` replace `trusted-types 'none'`. That policy returns one
+  constant script URL and has no `createHTML`, so HTML strings stay blocked.
+  What the service worker caches and does is left to the local cache ADR.
 
 ### Build, packages, embedding and styling
 
@@ -58,10 +65,12 @@ frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'
   `min-release-age=7` (days; a PR may exempt a security fix). The lockfile is
   committed; CI pins Node and checks advisories, signatures and licences (S-6).
 - The server's `build.rs` turns the built files into `include_bytes!` entries,
-  each plain and as brotli. No new crate, no file read at run time; a release
+  each plain and as brotli. The
+  web build writes the brotli files with Node's own zlib. No new crate, no file read at run time; a release
   build without the client fails. Proposed cap: 2 MB of P-SRV-10.
 - Hashed files are `immutable`, `index.html` is `no-cache`. A tab missing a file
-  after an upgrade reloads and keeps drafts and unsent messages.
+  after an upgrade reloads once, keeping drafts and unsent messages; if the
+  file is still missing it shows an error.
 - Client routes live in the URL fragment, so the server has one shell route.
 - Styling: plain CSS and CSS Modules (part of Vite), system fonts. `tokens.css`
   holds type scale, spacing (`rem`) and colours as custom properties; CI rejects
@@ -73,8 +82,10 @@ frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'
   `switch` maps node types to fixed elements. Tag names, attribute names and
   props objects never come from message data. Raw HTML shows as text.
 - Links: `https:`, `http:`, `mailto:` only, with `rel="noopener noreferrer"`.
-  Proposed bounds: depth 8, 2,000 nodes; beyond them, plain text.
-- API data is type-checked before rendering: an object in place of a string
+  Proposed bounds: depth 8, 2,000 nodes; beyond them, plain text. Bounds and
+  schemes live in the core, so every client shows the same (C-2), and parsing
+  time is linear in the message length (S-3).
+- API data is validated at run time before rendering: an object in place of a string
   once became an element in Preact ([CVE-2026-22028](https://github.com/advisories/GHSA-36hm-qxxp-pg3m), fixed).
 
 ### Message list
@@ -83,13 +94,14 @@ frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'
   `content-visibility` ([scroll spike](../spikes/safari-scroll.md)).
 - `overflow-anchor` stays on; Safari has it, contrary to the prior-art report.
   No engine anchors at the very top, so after each update the list corrects
-  `scrollTop` by however far the first visible row still moved.
+  `scrollTop` by however far the first visible row still moved, except when the
+  list is following the newest message.
 
 ## Consequences
 
 - **Performance:** P-WEB-1 is gated on the real build; P-ALL-3 is unmeasured.
-- **Dependencies:** 3 runtime and 18 build packages on macOS (counted), some
-  native. None reach the server. Menus and pickers are our own components.
+- **Dependencies:** 3 runtime and 23 development packages on macOS (counted),
+  some native. Playwright also downloads browsers outside the lockfile. None reach the server. Menus and pickers are our own components.
 - **Reversibility:** medium; only the UI is rewritten. Revisit if Preact 11
   stalls or real devices miss P-ALL-2. Fallback: Svelte 5 with its policy.
 
@@ -113,7 +125,10 @@ frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'
 ## Open questions
 
 - Accept Preact 11 this soon after release? Proposed: yes. Owner: owner.
-- Drop "where supported" from S-12's Trusted Types? Proposed: yes. Owner: owner.
+- Drop "where supported" from S-12's Trusted Types? Proposed: yes, and require
+  that no policy can create HTML. Owner: owner.
+- Hashed file names reveal the client version, while S-17 hides the server's.
+  Accept? Proposed: yes, any public client can be recognised. Owner: owner.
 
 ## References
 
