@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 Keep this file short and current: one line per item, trim finished work, and
 put the detail in `docs/` (see `AGENTS.md`).
@@ -26,7 +26,8 @@ only provisionally (not on the reference machine).
 2. **Write the first decision records** in `docs/adr/` from the
    [template](docs/adr/0000-template.md), before the code that depends on
    them (PROCESS §8). Most expensive to reverse first:
-   1. Message identity, ordering and sync cursor
+   1. Message identity, ordering and sync cursor — proposed, awaiting
+      approval ([ADR 0001](docs/adr/0001-message-identity.md))
    2. Sync protocol and resume mechanism
    3. Thread and read-state model (designed now, shipped in M3)
    4. Storage engine, durability mode and encryption at rest

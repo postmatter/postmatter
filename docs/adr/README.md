@@ -20,4 +20,4 @@ Start from [`0000-template.md`](0000-template.md).
 
 | ADR | Title | Status |
 |---|---|---|
-| — | none yet | — |
+| [0001](0001-message-identity.md) | Message identity, ordering and sync cursor | Proposed |
