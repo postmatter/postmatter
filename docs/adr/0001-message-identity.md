@@ -40,7 +40,14 @@ Option D: it keeps the report's single integer without the leak.
   - `last_id` is a stored high-water mark, updated in the same transaction.
     It covers every ID issued and never decreases, even when rows are
     deleted.
-  - A clock before 2026 counts as 0.
+  - **Clock guard.** At startup the server refuses to run if the wall clock is
+    earlier than the binary's source date, more than 10 minutes behind the time
+    in `last_id`, or more than 30 days ahead of it (without a `last_id`, 5 years
+    past the source date). An operator who has checked the clock can override
+    this once with a command-line flag. While running, ID time follows the
+    monotonic clock from startup, so a wall-clock jump cannot reach the IDs; a
+    difference over 10 s is logged. All limits are proposed.
+  - An overridden clock before 2026 counts as 0.
   - IDs stay below 2^63 (139 years); allocation fails rather than wraps.
 - **Order** within a conversation is ascending `message_id`, which never
   changes. Displayed time is a separate `created_at`.
@@ -78,7 +85,8 @@ Option D: it keeps the report's single integer without the leak.
 - **Storage ADR:** a new epoch makes clients converge after lost commits but
   does not bring the messages back. `synchronous=NORMAL` can lose
   acknowledged messages on power loss, which O-10 forbids.
-- **Operations:** moving a cleanly stopped data directory keeps the epoch
+- **Operations:** a server with a wrong clock does not start until it is fixed,
+  and one that was off for over 30 days needs the override flag. Moving a cleanly stopped data directory keeps the epoch
   (O-4). After a crash or restore every client resnapshots once.
 - **Performance:** not measured yet. A history page is one index range scan;
   the `client_id` index adds a random insert per send and grows with history;
@@ -103,9 +111,9 @@ Option D: it keeps the report's single integer without the leak.
 - **Residual risks (acceptance proposed):**
   - While the clock is behind `last_id`, a member can estimate the number of
     hidden changes between two visible IDs closely (calculated standard
-    error about 2 % at 1,000 changes). A wrong forward clock jump causes this
-    until real time catches up, possibly for years. The server logs a warning
-    and sets a metric when `last_id` is over 10 s ahead of the clock.
+    error about 2 % at 1,000 changes). The clock guard limits this to about 30
+    days after a wrong clock at startup, unless the operator overrides it. The
+    server logs a warning and sets a metric when `last_id` is over 10 s ahead.
   - An ID can reveal that another change happened in the same millisecond. A
     member who posts very often can use this to estimate the server-wide rate
     of hidden changes, but not which conversation they are in.
@@ -120,6 +128,8 @@ Option D: it keeps the report's single integer without the leak.
   restarts and deletion of the newest row, and allocation fails at the limit
   (F-MSG-4). When the clock is ahead of `last_id`, an ID depends only on the
   time and the random value, never on earlier hidden changes (F-CONV-2).
+- Clock guard: each limit refuses startup, the override works once, and a
+  wall-clock jump while running does not change the IDs.
 - Crash test: power loss that drops every unsynced write after a clean start
   still produces a new epoch (C-5, O-10).
 - Model-based sync test with edits, deletes, disconnects, crashes and
