@@ -2,7 +2,7 @@
 
 - **Status:** Proposed
 - **Date:** 2026-12-22
-- **Requirements:** C-3 … C-6, C-10, C-11, S-3, S-12, S-16, P-WEB-1 … P-WEB-3,
+- **Requirements:** C-3 … C-6, C-10, C-11, O-12, S-2, S-3, S-12, S-16, P-WEB-1 … P-WEB-3,
   P-ALL-2, P-ALL-4
 - **PROCESS §8 item:** 12 (answers Q16)
 - **Supersedes / related:** ADR 0002, 0003, 0004, 0008
@@ -53,14 +53,27 @@ May `script-src` become `'self' 'wasm-unsafe-eval'`?
 ### Boundary
 
 - `client-core` has no I/O, clock, randomness or async runtime.
-- **In:** socket frames, HTTP results, cache rows, user commands, timer events,
-  the time, random values. **Out:** effects (send, request, write cache, set
-  timer) and the IDs of changed views, which the UI then requests.
+- **In:** the signed-in user's ID, socket frames, HTTP results, cache rows,
+  cache write failures, user commands, timer events, the time, random values.
+  **Out:** effects (send, request, read a cache range, write cache, clear cache,
+  set timer) and the IDs of changed views, which the UI then requests. The core
+  holds bounded windows, never the whole cache.
 - Everything crosses as JSON strings. Only one TypeScript module calls the core.
 - **Stays in TypeScript:** UI, socket, `fetch`, IndexedDB, passkeys, files.
 - **Storage:** the core decides what to cache. It emits rows, deletions and
   cursor as one effect, which TypeScript applies in one IndexedDB transaction.
   Schema and sharing between tabs belong to the local cache ADR.
+
+### Whose cache it is
+
+- Cached rows, cursor and unsent messages are stored with the user's ID.
+- Before producing any view, the core compares it with the ID of the last
+  signed-in user, which TypeScript keeps in IndexedDB. No ID or another ID: no
+  cached rows are shown.
+- Sign-out, a "signed out" reply or socket close, and a different user signing
+  in delete all three. Unsent messages are never sent as another user. If the
+  session merely expired, unsent messages stay until the next sign-in, and are
+  deleted if that is someone else.
 
 ### Loading and failure
 
@@ -68,8 +81,17 @@ May `script-src` become `'self' 'wasm-unsafe-eval'`?
   cache and opens the socket in parallel. Socket frames wait for cached rows.
 - The first message list is the core's view of cached rows.
 - If the module cannot start, the page shows an error. There is no fallback.
-- After a panic, a new instance starts from the cache. A second within 60 s
-  clears cached rows but keeps unsent messages; a third shows the error.
+- **After a panic** the page reloads, because the generated glue cannot start a
+  second instance. TypeScript first records which input it was handling, as a
+  hash or a `client_id`, never the content.
+  - The restarted page skips that input. An unsent message becomes "failed"; a
+    server event or history page is replaced by "could not be shown".
+  - If the input was cached rows, the cache is cleared instead.
+  - A third panic within 60 s shows the error.
+- **Unknown input is not malformed:** unknown event types and fields are ignored
+  one by one, never by dropping a frame (ADR 0002). A known type that fails
+  validation does not move the cursor: the client reconnects once from the last
+  confirmed cursor, then skips the event as above.
 
 ### Binding crate and size gate
 
@@ -77,7 +99,8 @@ May `script-src` become `'self' 'wasm-unsafe-eval'`?
   arguments and call `client-core`, which must not depend on wasm-bindgen.
 - It keeps `#![forbid(unsafe_code)]`, but the lint does not see macro output:
   53 `unsafe` keywords in the spike. S-16 permits this; ADR 0004 counts it.
-- Module plus glue: at most **80 KB** brotli for all of v1 (proposed). It
+- Module plus glue: at most **80 KB** brotli (proposed from
+  the spike; checked again when threads and search are added). It
   counts towards P-WEB-1, although that names only JS and CSS. CI fails on
   growth unless the PR updates the stored size.
 
@@ -92,10 +115,13 @@ May `script-src` become `'self' 'wasm-unsafe-eval'`?
 
 ## Security considerations
 
-- **Untrusted input (S-3):** the core rejects malformed frames. A message that
-  makes it panic could disable every reader's client, hence the restart rule.
+- **Untrusted input (S-3):** a message that makes the core panic could disable
+  every reader's client, hence the skip rule. `client-core` also denies `unwrap`,
+  `expect`, `panic`, indexing and unchecked arithmetic through Clippy.
+- **Shared browser (S-2):** the rules under "Whose cache it is".
 - **Session (S-10):** the core never sees the token. Sign-out reloads the page.
-- **Residual risk (acceptance proposed):** the CSP relaxation above.
+- **Residual risks (acceptance proposed):** the CSP relaxation above; a skipped
+  message stays unreadable until a fixed client is released.
 
 ## Verification
 
@@ -104,14 +130,20 @@ May `script-src` become `'self' 'wasm-unsafe-eval'`?
   output. Expected results for C-3 … C-6 are written by hand.
 - **CSP test (S-12):** the built client runs under production headers in all
   three engines without violations; `eval` and `Function` stay blocked.
+- **Two users, one browser (S-2):** after sign-out, expiry or a switch, the
+  second user never sees the first one's rows and never sends their messages.
+- **Old client (O-12):** the script includes unknown event types and fields.
 - **Fuzzing (T-10):** no frame, HTTP result or cache row causes a panic.
-  Failure tests cover a blocked module and one, two and three panics.
+  Failure tests cover a blocked module, a poison message from the server, a
+  poison unsent message and a corrupt cache.
 - **Budgets:** P-WEB-1 … P-WEB-3 and P-ALL-2 in the walking skeleton with
   IndexedDB, then on a mid-range laptop, a phone and stable Safari.
 
 ## Open questions
 
 - **Owner:** the CSP question above. Proposed answer: yes.
+- **Local cache ADR:** several tabs sharing one cache, including clearing it,
+  and old and new versions reading each other's rows.
 
 ## References
 
