@@ -39,19 +39,27 @@ Option B.
 - Order: rate limit, session, access rule, then body parsing.
 - Without a session, any non-public `/v1/` path returns the same 401, existing
   or not. Other unknown paths return a fixed 404.
-- With a session, "missing" and "not visible to you" are the same 404; 403 means
-  only a missing role. Errors never reveal causes or the server version.
+- With a session, "missing" and "not visible to you" are the same 404; 403 is
+  only for things the user can see but may not do (ADR 0003). Errors never reveal causes or the server version.
 
 ### Listener and client address
 
-- One TCP listener, default `127.0.0.1:8080`. Redirects are left to the proxy.
+- One TCP listener, default `127.0.0.1:8080`, with public origin
+  `http://localhost:8080` for local evaluation. Redirects are left to the proxy.
 - A plaintext listener closes connections from peers that are neither loopback
-  nor in `trusted_proxies` (address ranges, default empty). The image listens on
-  `0.0.0.0`; the shipped compose file publishes only the proxy's port.
+  nor in `trusted_proxies` (address ranges, no default). **With an `https` public
+  origin and a plaintext listener the server refuses to start until it is set.**
+  Otherwise all users would share the proxy's address, and one outsider could
+  use up the sign-in limits for everyone.
+- The image listens on `0.0.0.0`. The shipped compose file publishes only the
+  proxy's port, gives the proxy a fixed address, trusts only that address, and
+  puts nothing else on that network.
 - `X-Forwarded-For` is read only from trusted peers, right to left, up to the
   first untrusted address: the client. Other forwarding headers are ignored.
 - The public origin is configured. Any other `Host` gets 421, except `/health`.
-- Address limits group IPv6 by /64, in a table of at most 10,000 (proposed).
+- Address limits group IPv6 by /64, with ten times the limit per /48, in a table
+  of at most 10,000 that drops the least recently used entry (proposed). IPv4
+  addresses written as IPv6 are converted first.
 
 ### Local administration
 
@@ -60,9 +68,12 @@ Option B.
   available only there. Debug endpoints are compiled out of releases. Users,
   channels and emoji (F-ADM-1) are managed there and in the web UI.
 - The server accepts only peers with its own user ID or 0, and logs each
-  command. No command reads messages (S-8) or creates a session.
+  command. No command shows message content or creates a session; export and
+  backup give only encrypted output (S-7, S-8).
 - The CLI is the same binary (`docker exec postmatter /postmatter <command>`)
-  and writes backup files itself, from an encrypted stream.
+  and writes backups to a file or standard output, from an encrypted stream.
+  `postmatter metrics` prints the Prometheus text format for a collector (O-8);
+  `postmatter health` serves as the container's health check.
 
 ### Outbound connections
 
@@ -82,16 +93,25 @@ Option B.
   capabilities, no new privileges, and keeps the runtime's syscall filter.
 - **Landlock:** applied after binding the port and before any thread starts,
   because older kernels restrict only the calling thread. Allows only the data
-  directory, reading `/etc` and configured files, and TCP to configured ports;
-  no exec. Without kernel support the server starts and logs the gap.
+  directory, reading configured files and the resolver files, and TCP to
+  configured ports; no exec.
+- **Resolver files:** `/etc/resolv.conf` and `/etc/hosts` are followed to their
+  real location at start, because Landlock checks that and systemd-resolved
+  links into `/run`. A linked file allows its real directory, a plain one only
+  itself, so changing it needs a restart. A configured resolver address
+  replaces them. The rest of `/etc` stays unreadable.
+- Without kernel support for Landlock the server starts and logs the gap.
 
 ## Consequences
 
 - **Evidence:** a static probe (tokio, SQLite, `landlock` 0.4.8; arm64, Linux
   7.2) ran database, backup and DNS work under both syscall lists, the unit's as
-  a Docker profile. The unit itself and x86-64 are untested.
-- **Storage ADR:** SQLite temporary files stay in memory; there is no `/tmp`.
-- Without `trusted_proxies`, users behind a proxy share one address limit (logged).
+  a Docker profile. It is not in the repository. The unit itself, x86-64 and
+  systemd-resolved hosts are untested; S-18 tests must pass there first.
+- **Storage ADR:** SQLite temporary files stay in memory; there is no `/tmp`. Large
+  index builds in a migration must then fit in 1 GB of RAM (O-5).
+- **Q17:** in-process TLS would need the right to bind port 443, a certificate
+  challenge that works on one port, and an exception for a redirect listener.
 - **Dependencies:** `landlock` (contains `unsafe`) also adds `enumflags2`.
 
 ## Security considerations
@@ -99,12 +119,16 @@ Option B.
 - **Compromised server process:** can read all data and send it to allowed ports.
 - **Residual risks (acceptance proposed):** asset names identify the release; a
   proxy that forwards `X-Forwarded-For` unchanged lets clients fake addresses;
-  Landlock leaves UDP open; root and the server's user have full control.
+  UDP is restricted only where both kernel and crate support it; root and the server's user have full control.
 
 ## Verification
 
 - S-2, S-4, S-17, S-19: every route without a session and with each role; one
   listening port; no outbound packet by default; forged `X-Forwarded-For`, `Host`.
+- The server refuses to start without `trusted_proxies` as above; through each
+  shipped proxy setup, one client's exhausted limit does not affect another.
+- The admin socket refuses other users; the server starts without Landlock.
+- DNS works in the shipped unit on a systemd-resolved host.
 - S-18: conformance, backup and upgrade suites run in the shipped unit and
   container on both architectures; writes elsewhere, exec and other ports fail.
 
