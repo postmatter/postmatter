@@ -68,7 +68,8 @@ Option A, behind one internal module: review and real-world use matter more here
 - Changing passkeys, email or roles, approving a recovery, inviting, deactivating and ending another user's sessions need a **step-up**:
   an assertion in the last 5 minutes by a passkey of the session's own user. Only owners can make or remove owners and admins.
 - Revoking, signing out and deactivating apply from the next request and, like expiry, close the session's sockets within 1 s with a
-  "signed out" code. Deactivating also voids the user's links.
+  "signed out" code, or an "expired" code after expiry; HTTP replies make the same difference. On "signed out" the client deletes its
+  local data; after expiry it keeps unsent messages for the same user (ADR 0009). Deactivating also voids the user's links.
 - Cookie: `__Host-session`, `Secure; HttpOnly; SameSite=Strict; Path=/`, `Max-Age` up to absolute expiry.
 - **CSRF:** every request except GET and HEAD, sign-in included, and every WebSocket upgrade needs an `Origin` equal to the public URL; `SameSite`
   alone lets sibling subdomains through. GET and HEAD never change state.
