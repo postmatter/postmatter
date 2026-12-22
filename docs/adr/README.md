@@ -20,4 +20,4 @@ Start from [`0000-template.md`](0000-template.md).
 
 | ADR | Title | Status |
 |---|---|---|
-| — | none yet | — |
+| [0003](0003-api-and-http-framework.md) | API style, spec generation and HTTP framework | Proposed |
