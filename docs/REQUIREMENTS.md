@@ -232,8 +232,10 @@ decision informed by the prior-art report (`reports/Rust team chat prior art.md`
 - **F-ADM-2** MUST: Server settings in one config file and/or environment
   variables, with sane defaults; the server starts with zero configuration for
   local evaluation.
-- **F-ADM-3** MUST: All admin operations are available from a CLI on the server
-  as well as the web UI.
+- **F-ADM-3** MUST: All admin operations are available from a CLI on the server.
+  Managing users, channels and emoji is also in the web UI. Backup, export, key
+  rotation, metrics and recovery links are CLI only (S-17), and only users
+  change their own email address (S-8).
 
 ---
 
@@ -476,7 +478,8 @@ members, stolen devices, stolen backups/disks, and network observers
     F-MSG-10, move to LATER — they are an SSRF surface).
   - Every optional feature is off by default and compiled out where practical.
   - Error responses reveal nothing about internals; server version is not
-    advertised to unauthenticated clients.
+    advertised to unauthenticated clients. That the public web client files can
+    be recognised is accepted.
 - **S-18** MUST: The server process is sandboxed by default in the shipped
   unit/container (non-root, read-only root filesystem, write access only to
   the data directory, no new privileges, restricted syscalls).

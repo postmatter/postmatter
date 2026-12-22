@@ -2,7 +2,7 @@
 
 - **Status:** Proposed
 - **Date:** 2026-12-22
-- **Requirements:** S-1, S-2, S-4, S-8, S-16 … S-19, O-8, O-9, F-ADM-3, F-NOTIF-2
+- **Requirements:** S-1, S-2, S-4, S-8, S-16 … S-19, O-8, O-9, F-ADM-3
 - **PROCESS §8 item:** 17
 - **Supersedes / related:** ADRs 0003 (API), 0004 (`unsafe`), 0005 (auth), 0010 (push)
 
@@ -11,7 +11,6 @@
 - TLS termination (Q17) is open, so this must hold with and without a proxy.
 - Conflict: F-ADM-3 wants all administration in the CLI and web UI; S-17 limits
   server-level administration to a local socket.
-- Conflict: Web Push (F-NOTIF-2) sends to a URL the browser supplies; S-17 bans it.
 - Conflict: S-1 wants TLS for all traffic; a proxy (O-9) may forward plaintext.
 
 ## Options considered
@@ -77,10 +76,10 @@ Option B.
 
 ### Outbound connections
 
-- None by default. When configured, only DNS, the SMTP relay, push services (ADR
-  0010), S3, and the certificate authority if TLS is in-process.
-- One module opens them all (lint) and follows no redirects. Web Push goes only
-  to a compiled-in list of push hosts, never to a private address.
+- None by default. When configured, only DNS, the SMTP relay, Apple's and
+  Google's push services (ADR 0010), S3, and the certificate authority if TLS is in-process.
+- One module opens them all (lint) and follows no redirects. No address ever
+  comes from a user.
 
 ### Sandbox
 
@@ -134,10 +133,13 @@ Option B.
 
 ## Open questions
 
-- Owner: may Web Push use the fixed host list despite S-17? Proposed: yes.
-- Owner: is the F-ADM-3 split above right? Proposed: yes.
-- Owner, with Q17: may a trusted proxy forward plaintext (S-1)? Proposed: only on
-  the same host or a private container network.
+None. Decided by the owner on 2026-12-22:
+
+- No Web Push, so S-17's ban on user-supplied URLs has no exception.
+- The administration split above; F-ADM-3 is edited to match.
+- Plaintext from a proxy only on the same host or a private container network;
+  ADR 0006 edits S-1. Confirmed again with Q17.
+- Asset names may reveal the release; S-17 is edited to match.
 
 ## References
 
