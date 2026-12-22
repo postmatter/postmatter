@@ -363,7 +363,6 @@ brackets; none is final until its ADR is accepted.
 - SQLite FTS5 latency and index size at 1–10 M messages — no public figure
   found; measure before M4.
 - Gungraun vs iai-callgrind: which crate is receiving fixes; macOS support.
-- OpenAPI generation crate (utoipa vs aide) — short comparison spike.
 - Whether WebSocket compression is available and worth its memory cost —
   not available: tungstenite has none ([`spikes/ws-memory.md`](spikes/ws-memory.md)).
 - Cost of at-rest encryption on the write and search paths, and how it

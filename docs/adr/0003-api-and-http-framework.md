@@ -124,11 +124,10 @@ Options A and F: one endpoint definition gives both the S-2 guarantee and the sp
 
 ## Open questions
 
-- Is 365 days of `/v1` after `/v2` right, and must a new app also work on a server up to 365 days
-  older, which O-12 leaves out? Proposed: yes to both. Owner: owner.
-- F-MSG-3 lets admins delete any message, and F-ADM-1 archive or delete channels; S-8 and F-CONV-2
-  hide private ones they are not in. Proposed: only as members; the server CLI covers the rest.
-  Owner: owner.
+None. Decided by the owner on 2026-12-22:
+
+- `/v1` is served for 365 days after `/v2`, and a new app works on servers up to 365 days older.
+- Admins act only on conversations they are members of; the server CLI covers the rest.
 
 ## References
 
