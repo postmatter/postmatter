@@ -40,6 +40,7 @@ Option D: it keeps the report's single integer without the leak.
   - `last_id` is a stored high-water mark, updated in the same transaction.
     It covers every ID issued and never decreases, even when rows are
     deleted.
+  - A clock before 2026 counts as 0.
   - IDs stay below 2^63 (139 years); allocation fails rather than wraps.
 - **Order** within a conversation is ascending `message_id`, which never
   changes. Displayed time is a separate `created_at`.
@@ -49,8 +50,11 @@ Option D: it keeps the report's single integer without the leak.
   up to which a client has applied everything visible to it.
 - **Epoch.** A random 128-bit value in the database, sent with each cursor.
   A stored clean-shutdown flag is cleared at startup, before any backup or
-  migration, and set as the last write of a graceful shutdown. Starting with
-  it unset replaces the epoch. This covers crashes, disk snapshots of a
+  migration, and set as the last write of a graceful shutdown. The clear, and
+  any new epoch, are forced to stable storage whatever the `synchronous` mode
+  before the server listens or issues an ID; otherwise a power loss could undo
+  the clear together with the commits it guards. Starting with it unset
+  replaces the epoch. This covers crashes, disk snapshots of a
   running server, and backups, which must always carry the flag unset.
 - **Resnapshot** is forced by a wrong epoch, or by a cursor above the highest
   `change_id` *visible to that user*, never the server-wide maximum. Clients
@@ -102,7 +106,9 @@ Option D: it keeps the report's single integer without the leak.
     error about 2 % at 1,000 changes). A wrong forward clock jump causes this
     until real time catches up, possibly for years. The server logs a warning
     and sets a metric when `last_id` is over 10 s ahead of the clock.
-  - An ID can reveal that another change happened in the same millisecond.
+  - An ID can reveal that another change happened in the same millisecond. A
+    member who posts very often can use this to estimate the server-wide rate
+    of hidden changes, but not which conversation they are in.
   - Copying a cleanly stopped directory, running the original further, then
     restoring the copy keeps the old epoch, so clients may keep messages the
     server no longer has.
@@ -110,8 +116,12 @@ Option D: it keeps the report's single integer without the leak.
 
 ## Verification
 
-- Property tests: IDs increase across clock jumps, restarts and deletion of
-  the newest row, and allocation fails at the limit (F-MSG-4).
+- Property tests: IDs increase across clock jumps (also to before 2026),
+  restarts and deletion of the newest row, and allocation fails at the limit
+  (F-MSG-4). When the clock is ahead of `last_id`, an ID depends only on the
+  time and the random value, never on earlier hidden changes (F-CONV-2).
+- Crash test: power loss that drops every unsynced write after a clean start
+  still produces a new epoch (C-5, O-10).
 - Model-based sync test with edits, deletes, disconnects, crashes and
   restores: every client converges and no unsent message is lost
   (C-5, C-6, O-10).
