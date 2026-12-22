@@ -127,6 +127,9 @@ of a server-wide index: its cost and cut-off would depend on hidden activity.
   resume costs one index probe per conversation, at most 500 on the reference
   dataset. The walking skeleton measures the P-… budgets above; the 1,000
   row, 256 event and 1 MiB limits are proposals to tune there.
+- **P-NET-3** now counts from after the WebSocket upgrade (REQUIREMENTS §5,
+  edited with this ADR): the hybrid key shares S-13 prefers take about 2.3 KB
+  alone, so the budget could not include connection setup.
 - **Operations:** a clean restart causes resumes, not snapshots; the random
   delay spreads them out.
 - **Protocol (O-12):** changes within `/v1` only add. An unsupported
@@ -175,10 +178,7 @@ of a server-wide index: its cost and cut-off would depend on hidden activity.
 
 ## Open questions
 
-- **P-NET-3 (owner):** does "resume ≤ 1 KB" include connection setup? It
-  cannot: the hybrid post-quantum key shares that S-13 prefers take about
-  2.3 KB alone. Proposed: count from after the WebSocket upgrade, by an edit
-  to REQUIREMENTS §5.
+None.
 
 ## References
 

@@ -305,7 +305,7 @@ dataset: 200 users, 500 channels, 5 M messages, 400 connections.
 |---|---|---|
 | P-NET-1 | Overhead per delivered text message beyond its text | ≤ 200 bytes |
 | P-NET-2 | Idle connection traffic (heartbeats), both directions | ≤ 2 KB / minute |
-| P-NET-3 | Resume after a short disconnect with nothing missed | ≤ 1 KB |
+| P-NET-3 | Resume after a short disconnect with nothing missed, counted from after the WebSocket upgrade (connection setup excluded: the post-quantum key shares of S-13 alone take about 2.3 KB) | ≤ 1 KB |
 | P-NET-4 | Initial sync after login, reference dataset | ≤ 50 KB compressed |
 
 ### 5.2 Clients *(all proposed)*
