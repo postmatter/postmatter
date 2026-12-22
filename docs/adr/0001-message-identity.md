@@ -2,8 +2,8 @@
 
 - **Status:** Proposed
 - **Date:** 2026-12-22
-- **Requirements:** F-MSG-2 … F-MSG-5, F-CONV-2, C-3 … C-6, O-4, O-10,
-  P-SRV-1, P-SRV-2, P-NET-3
+- **Requirements:** F-MSG-2 … F-MSG-5, F-MSG-7, F-CONV-2, C-3 … C-6, S-2,
+  S-4, O-3, O-4, O-5, O-10, O-12, P-SRV-1, P-SRV-2, P-SRV-4, P-NET-1, P-NET-3
 - **PROCESS §8 item:** 3, and the cursor part of 4
 - **Supersedes / related:** none
 
@@ -35,9 +35,12 @@ Option D: it keeps the report's single integer without the leak.
 
 - **Allocation**, only by the writer, inside the write transaction:
   `id = max(ms_since_2026-01-01_UTC << 21, last_id) + random(1..=2^20)`.
-  `last_id` is the highest ID in the database. IDs always increase, even if
-  the clock goes back. They stay below 2^63 (139 years); allocation fails
-  rather than wraps.
+  - `random` is a cryptographically secure generator seeded by the operating
+    system; only tests may replace it.
+  - `last_id` is a stored high-water mark, updated in the same transaction.
+    It covers every ID issued and never decreases, even when rows are
+    deleted.
+  - IDs stay below 2^63 (139 years); allocation fails rather than wraps.
 - **Order** within a conversation is ascending `message_id`, which never
   changes. Displayed time is a separate `created_at`.
 - **Cursor.** Every synced change takes a `change_id` from the same
@@ -45,13 +48,17 @@ Option D: it keeps the report's single integer without the leak.
   after commit, in `change_id` order. The cursor is the highest `change_id`
   up to which a client has applied everything visible to it.
 - **Epoch.** A random 128-bit value in the database, sent with each cursor.
-  Backups are marked, and a server first started from one replaces the
-  epoch. A wrong epoch, or a cursor ahead of the server, forces a full
-  resnapshot.
+  A stored clean-shutdown flag is cleared at startup, before any backup or
+  migration, and set as the last write of a graceful shutdown. Starting with
+  it unset replaces the epoch. This covers crashes, disk snapshots of a
+  running server, and backups, which must always carry the flag unset.
+- **Resnapshot** is forced by a wrong epoch, or by a cursor above the highest
+  `change_id` *visible to that user*, never the server-wide maximum. Clients
+  keep unsent messages and their `client_id`s, and retry them.
 - **Idempotent send.** Each send carries a UUIDv4 `client_id`, unique per
   sender and kept as long as the message row. After authorisation, a repeat
-  returns the stored message; a repeat naming another conversation is an
-  error.
+  returns the stored message even if its content differs (first write wins);
+  a repeat naming another conversation is an error.
 - **Delete** clears the content and keeps the row as a tombstone.
 - **Wire format:** 19-digit, zero-padded decimal strings, so they are exact
   in JavaScript and string order equals numeric order (also as IndexedDB
@@ -62,40 +69,57 @@ Option D: it keeps the report's single integer without the leak.
 ## Consequences
 
 - **Sync protocol ADR** must detect missed events without ID gaps (such as a
-  per-connection counter), and decide replay storage and join/leave.
-- **Storage ADR:** `synchronous=NORMAL` can lose commits that clients have
-  already seen. If chosen, the epoch must also change after every unclean
-  shutdown.
-- **Performance:** a history page is one index range scan. The `client_id`
-  index adds a write per send and grows with history. Neither is measured
-  yet; the walking skeleton gates P-SRV-1, P-SRV-2 and P-NET-3.
+  per-connection counter), and decide replay storage, and what a cursor means
+  when a user joins or leaves a conversation.
+- **Storage ADR:** a new epoch makes clients converge after lost commits but
+  does not bring the messages back. `synchronous=NORMAL` can lose
+  acknowledged messages on power loss, which O-10 forbids.
+- **Operations:** moving a cleanly stopped data directory keeps the epoch
+  (O-4). After a crash or restore every client resnapshots once.
+- **Performance:** not measured yet. A history page is one index range scan;
+  the `client_id` index adds a random insert per send and grows with history;
+  resume filters by visibility. IDs take a large share of P-NET-1. The
+  walking skeleton measures the P-… budgets listed above.
+- **Protocol (O-12):** the format is fixed from the first release.
+- **Dependencies:** a secure random source and UUIDs; crates are justified in
+  the PR that adds them.
 - **Reversibility:** very low once clients cache IDs. Revisit only if the
   server needs more than one writer.
 
 ## Security considerations
 
 - **Malicious member:** never send a client an ID or cursor taken from a
-  change it may not see, heartbeats included.
+  change it may not see, heartbeats included, and never let a response depend
+  on one. Resume attempts are rate-limited (S-4).
 - **Authorisation (S-2):** IDs are not secrets. Every lookup checks
   membership, and hidden and missing messages give the same response.
   `client_id` is echoed only to the sender's own sessions.
-- **Untrusted input (S-3, S-4):** IDs, epoch and page limit are parsed
-  strictly.
-- **Residual risk (acceptance proposed):** while the clock is behind
-  `last_id`, gap sizes allow a rough estimate of hidden activity. A raw disk
-  snapshot restored without the backup command keeps its old epoch, so
-  clients may keep messages the server no longer has.
+- **Untrusted input (S-3, S-4):** IDs, `client_id`, epoch and page limit are
+  parsed strictly.
+- **Residual risks (acceptance proposed):**
+  - While the clock is behind `last_id`, a member can estimate the number of
+    hidden changes between two visible IDs closely (calculated standard
+    error about 2 % at 1,000 changes). A wrong forward clock jump causes this
+    until real time catches up, possibly for years. The server logs a warning
+    and sets a metric when `last_id` is over 10 s ahead of the clock.
+  - An ID can reveal that another change happened in the same millisecond.
+  - Copying a cleanly stopped directory, running the original further, then
+    restoring the copy keeps the old epoch, so clients may keep messages the
+    server no longer has.
 - `docs/THREAT-MODEL.md` does not exist yet; these points go in when it does.
 
 ## Verification
 
-- Property tests: IDs increase across clock jumps and restarts, and
-  allocation fails at the limit (F-MSG-4).
-- Model-based sync test with edits, deletes, disconnects, restarts and
-  restores: every client converges (C-5, O-10).
+- Property tests: IDs increase across clock jumps, restarts and deletion of
+  the newest row, and allocation fails at the limit (F-MSG-4).
+- Model-based sync test with edits, deletes, disconnects, crashes and
+  restores: every client converges and no unsent message is lost
+  (C-5, C-6, O-10).
 - Conformance: concurrent repeated sends create one message (F-MSG-2);
   paging has no gaps or duplicates (F-MSG-5).
-- Security: private-channel activity sends nothing to non-members (S-19).
+- Security: with a fixed clock and generator, everything a non-member can
+  observe, resume responses for chosen cursors included, is the same with and
+  without private-channel activity, apart from ID values (S-2, S-19).
 
 ## Open questions
 
