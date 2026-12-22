@@ -33,12 +33,17 @@ Options A and F: one endpoint definition gives both the S-2 guarantee and the sp
 ### Endpoints and authorisation
 
 - Each endpoint is a type in `crates/protocol` implementing `Endpoint`: method, path, `Access`,
-  `Request`, `Response`. `Access` has no default, so leaving it out does not compile (prototyped).
+  `Rate`, `Request`, `Response`. `Access` and `Rate` have no default, so leaving one out does not
+  compile (prototyped for `Access`). Bodies may be JSON, a raw stream, a file, static content or a
+  WebSocket upgrade, so every route is an `Endpoint`.
 - One server module turns an `Endpoint` and a handler into a route. It checks the rule before
   reading the body, then passes the handler a proof value only it can create. Writes check again
   inside their transaction.
-- Rules: `Public`, `Session`, `Visible` (filtered results), `Member`, `Author`, `Admin`, `Owner`.
-- Clippy `disallowed-types` bans `axum::Router` outside that module. Each server event maps to its
+- Rules: `Public`, `Session`, `Own` (the user's own sessions, passkeys, settings), `Visible`
+  (filtered results), `Member`, `Author`, `Creator`, `Admin`, `Owner`; "any of" and "all of"
+  combine them, and a flag asks for the recent passkey check of ADR 0005.
+- Clippy `disallowed-types` bans `axum::Router`, `MethodRouter` and hyper's server types, and
+  `disallowed-methods` bans `axum::serve`, outside that module. Each server event maps to its
   audience in a `match` without a wildcard, so a new event without an audience does not compile.
 
 ### API style and limits
@@ -55,6 +60,10 @@ Options A and F: one endpoint definition gives both the S-2 guarantee and the sp
 - Proposed limits: headers 16 KiB within 10 s (through hyper-util, as `axum::serve` 0.8 cannot set
   this); JSON bodies 64 KiB within 10 s, `application/json` only; handlers 30 s; responses closed
   after 60 s without progress. ADR 0002 sets the WebSocket limits.
+- **Rate limits (S-4), proposed:** per user, 120 writes a minute with bursts of 30, 20 uploads and
+  600 reads a minute. `Public` endpoints are limited per address with the values of ADR 0005. Over
+  the limit: 429, `Retry-After`, code `rate_limited`. Clients wait, then retry a send with the same
+  `client_id`.
 - Uploads stream a raw body up to the F-FILE-6 limit: 30 s without data, 15 min per 25 MB at most.
 
 ### Spec and generated types
@@ -68,15 +77,19 @@ Options A and F: one endpoint definition gives both the S-2 guarantee and the sp
 
 ### Compatibility (O-12)
 
-- A client works with every server released up to **365 days** after it. `/v1` only grows; a removal
-  needs `deprecated` and an `x-sunset` date at least 365 days ahead, and client releases stop using
-  the part once it is deprecated. Any other break needs `/v2`.
+- **Nothing is removed or narrowed within `/v1`.** Parts can be marked `x-deprecated`; they keep
+  working, and new client releases stop using them. A break needs `/v2`, and `/v1` is then served
+  for at least **365 days** after the first release with `/v2`.
 - Clients send an integer level in `Postmatter-Level`, raised by each spec change, and use a feature
-  only if the server's level has it. Below the minimum they get `client_too_old`. Only signed-in
-  clients see the server's level range, which settles the conflict above.
-- CI runs oasdiff 1.46 against `main` with the 365-day rule, and with
-  `response-optional-property-removed` raised to an error. oasdiff misses a variant removed from a
-  `oneOf`, so the generator rejects `oneOf`. Response enums are open (`anyOf` with `string`).
+  only if the server's level has it. Below the minimum they get `client_too_old`. The level is
+  checked only after the session, and only signed-in clients see the server's range, which settles
+  the conflict above. The `protocol` value in ADR 0002's `resume` is the same number, because
+  browsers cannot set headers on a WebSocket.
+- CI runs oasdiff 1.46 against `main` and fails on warnings too, because it only warns when a request
+  field is removed; `response-optional-property-removed` is raised to an error. The generator never
+  writes the standard `deprecated` flag, which would let oasdiff accept a removal. oasdiff misses a
+  variant removed from a `oneOf`, so the generator rejects `oneOf`. Response enums are open
+  (`anyOf` with `string`).
 
 ## Consequences
 
@@ -93,26 +106,29 @@ Options A and F: one endpoint definition gives both the S-2 guarantee and the sp
 - **Exposed surface (S-17):** no new routes; the spec is not served. CI checks `Public` endpoints
   against the allow-list of ADR 0007 and lists changed rules in the PR; oasdiff ignores `x-access`.
 - **Leaks:** errors hold no internal text; details are logged under `request_id`. `has_before` and
-  `has_after` count visible rows only. The owner may cut the 365 days short for a security fix.
+  `has_after` count visible rows only. The owner may break these rules for a security fix.
 - **Residual risk (acceptance proposed):** the build proves that a rule ran, not that it is the
   right one or that the handler filters correctly. Only tests and review catch that.
 
 ## Verification
 
-- Compile-fail tests for S-2; limit tests with slow senders and stalled readers (S-3, S-4).
+- Compile-fail tests for S-2; limit tests with slow senders and stalled readers (S-3, S-4); a
+  rate-limit test for every `Rate` class (S-19).
 - The authorisation matrix fails for any endpoint or event without a case, and registered routes
   must equal the endpoint list (S-2, S-19).
-- A fixed set of breaking and additive spec edits tests the oasdiff settings; 16 edits gave the
-  expected result in a prototype (O-12).
+- A fixed set of breaking and additive spec edits tests the oasdiff settings (O-12), including
+  removal of request fields, parameters and optional response fields. 16 edits gave the expected
+  result in a prototype, before warnings were made to fail.
 - The oldest supported release's conformance suite runs against the new server (O-12, T-3).
   Schemathesis runs against `openapi.json` (T-2).
 
 ## Open questions
 
-- Is 365 days right, and does it also cover a new app on an older server, which O-12 leaves out?
-  Proposed: yes to both. Owner: owner.
-- F-MSG-3 lets admins delete any message; S-8 bars them from private ones they are not in. Proposed:
-  only as members. Owner: owner.
+- Is 365 days of `/v1` after `/v2` right, and must a new app also work on a server up to 365 days
+  older, which O-12 leaves out? Proposed: yes to both. Owner: owner.
+- F-MSG-3 lets admins delete any message, and F-ADM-1 archive or delete channels; S-8 and F-CONV-2
+  hide private ones they are not in. Proposed: only as members; the server CLI covers the rest.
+  Owner: owner.
 
 ## References
 
