@@ -417,7 +417,8 @@ members, stolen devices, stolen backups/disks, and network observers
   (F-AUTH-8) are single-use, short-lived, hashed at rest and rate-limited; all
   auth responses are uniform so accounts cannot be enumerated.
 - **S-12** MUST: Web hardening: strict Content-Security-Policy with no inline
-  script and no third-party origins, `frame-ancestors 'none'`, Trusted Types
+  script and no third-party origins (`'wasm-unsafe-eval'` is allowed for the
+  client core, ADR 0009; `'unsafe-eval'` is not), `frame-ancestors 'none'`, Trusted Types
   where supported, `nosniff`, restrictive Referrer/Permissions policies,
   COOP/CORP. The web client loads nothing from any host other than the server.
   User content is served so that it can never execute in the app's origin.
@@ -529,6 +530,6 @@ members, stolen devices, stolen backups/disks, and network observers
 | Q8 | Languages: is non-English (e.g. Swedish, CJK) search quality important? | Swedish/Western European must work well; CJK is SHOULD. |
 | Q9 | Reference hardware: is 1 vCPU / 1 GB the right floor? | Yes. |
 | Q10 | Any compliance needs (retention, audit log, legal export)? | None. |
-| Q16 | Should the web client use the shared Rust library (as WebAssembly) or a TypeScript sync layer? **Open 2026-12-18** — downsides of each to be established first. Known so far for Rust-in-browser: extra bytes off the first-render path, a Content-Security-Policy relaxation (`wasm-unsafe-eval`), binding code that may need `unsafe`, async/threading and storage not porting directly. For TypeScript: sync logic exists twice and can drift. **Measured 2026-12-19** ([spike](spikes/wasm-core.md)): WebAssembly adds about 60 KB brotli and 10 ms to a first view, meets every budget, and needs `'wasm-unsafe-eval'` in all three engines; the TypeScript port drifted from Rust on its first conformance run. | Owner: may S-12 allow `'wasm-unsafe-eval'`? Then ADR. |
+| Q16 | ~~WebAssembly or TypeScript for the web client's core?~~ **Answered 2026-12-22:** the shared Rust library as WebAssembly; S-12 allows `'wasm-unsafe-eval'` (ADR 0009, [spike](spikes/wasm-core.md)). | — |
 | Q17 | TLS: reverse proxy in front vs in-process with a C/assembly crypto provider. **Deferred 2026-12-18.** | Develop behind a local proxy; decide before first deployment. |
 | Q18 | Forge: GitHub or Forgejo. **Either, 2026-12-18.** | CI kept portable across GitHub Actions and Forgejo Actions. |

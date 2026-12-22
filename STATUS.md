@@ -46,7 +46,6 @@ only provisionally (not on the reference machine).
 
 | Decision | State |
 |---|---|
-| Web client: shared Rust library as WebAssembly vs TypeScript sync layer (Q16) | Open — spike done; both fit the budgets; needs the owner's call on allowing `'wasm-unsafe-eval'` in S-12 ([spike](docs/spikes/wasm-core.md)) |
 | TLS: reverse proxy in front vs in-process C/assembly crypto provider (Q17) | Deferred — decide before first deployment |
 | Forge (Q18) | `origin` is GitHub; CI runs the docs lint only; workflows kept portable to Forgejo Actions |
 | Web client framework (ADR 8) | Open — leaning Preact 11 + signals ([spike](docs/spikes/web-framework.md)); needs the owner's call |
@@ -101,7 +100,7 @@ only provisionally (not on the reference machine).
 - Auth: passkeys only; email is an enrol-only backup
 - Security is the first-ranked goal; post-quantum preferred; storage
   encrypted at rest; `unsafe` banned in first-party code; minimal exposed surface
-- Clients share a Rust client library
+- Clients share a Rust client library; the web client runs it as WebAssembly ([ADR 0009](docs/adr/0009-web-client-core.md))
 - Server binary is fully static and needs only the Linux kernel (O-1)
 - Self-hostable, but the only planned installation is the owner's friend group
 - Every change goes through a PR: automated tests, LLM review, human acknowledgement
