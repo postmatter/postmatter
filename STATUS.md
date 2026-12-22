@@ -30,7 +30,8 @@ only provisionally (not on the reference machine).
    2. Sync protocol and resume mechanism
    3. Thread and read-state model (designed now, shipped in M3)
    4. Storage engine, durability mode and encryption at rest
-   5. `unsafe` / non-Rust exception policy
+   5. `unsafe` / non-Rust exception policy — proposed, awaiting approval
+      ([ADR 0004](docs/adr/0004-unsafe-and-non-rust.md))
    6. Session, cookie and passkey design
 3. **Write `docs/THREAT-MODEL.md`** (REQUIREMENTS §7).
 4. **Build the walking skeleton**: Cargo workspace (`protocol`, `server`,

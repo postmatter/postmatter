@@ -20,4 +20,4 @@ Start from [`0000-template.md`](0000-template.md).
 
 | ADR | Title | Status |
 |---|---|---|
-| — | none yet | — |
+| [0004](0004-unsafe-and-non-rust.md) | `unsafe` and non-Rust exception policy | Proposed |
