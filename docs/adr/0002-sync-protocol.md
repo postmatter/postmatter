@@ -146,7 +146,8 @@ activity.
 - **Operations:** a clean restart causes resumes, not snapshots; the random
   delay spreads them out.
 - **Protocol (O-12):** changes within `/v1` only add. An unsupported
-  `protocol` closes the socket with a code that means "update the client".
+  `protocol` closes the socket with a code that means "update the client". It is
+  the same number as the client level of ADR 0003.
 - **Dependencies:** none beyond the HTTP/WebSocket framework (own ADR).
 - **Reversibility:** limits are easy to change; full-state events and the
   tombstone rule are not, once clients ship.
@@ -154,7 +155,8 @@ activity.
 ## Security considerations
 
 - **Exposed surface (S-17):** two new routes, both needing a session. The
-  socket also checks `Origin` before the upgrade (S-10).
+  socket also checks `Origin` before the upgrade (S-10); only native clients
+  that send a bearer token may omit it (ADR 0005).
 - **Authorisation (S-2):** membership is checked per event at delivery, not
   only at connect. A session that is revoked or
   expires, or a deactivated user, has its sockets closed at once. Typing
