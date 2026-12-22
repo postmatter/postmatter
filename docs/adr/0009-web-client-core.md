@@ -29,13 +29,13 @@
 
 ## Decision
 
-Option A, **if the owner accepts the CSP change**. It gives little to an
+Option A. The owner accepted the CSP change on 2026-12-22. It gives little to an
 attacker who cannot already run script. A second sync implementation is a
 lasting source of bugs, including security bugs in cache deletion.
 
-### CSP question for the owner
+### The CSP change
 
-May `script-src` become `'self' 'wasm-unsafe-eval'`?
+`script-src` becomes `'self' 'wasm-unsafe-eval'`; S-12 is edited to match.
 
 - **It permits** script already running in the page to compile WebAssembly
   from any bytes. Neither CSP nor Trusted Types can limit it to our module.
@@ -43,12 +43,6 @@ May `script-src` become `'self' 'wasm-unsafe-eval'`?
   module can call only the functions that script passes to it.
 - **An attacker** must run script first, and can then already act as the user.
   They also gain the WebAssembly compiler as a target for a sandbox escape.
-- **Yes** (proposed): S-12 is amended to allow exactly this expression.
-- **Only in a worker:** option C, once its delay is measured.
-- **No:** option B; S-12 is unchanged and C-11 allows it. The TypeScript core
-  keeps the boundary below, validates input with generated code, and must pass
-  the conformance script to merge.
-- Until the answer, no web core code is written; UI work can start.
 
 ### Boundary
 
@@ -120,7 +114,7 @@ May `script-src` become `'self' 'wasm-unsafe-eval'`?
   `expect`, `panic`, indexing and unchecked arithmetic through Clippy.
 - **Shared browser (S-2):** the rules under "Whose cache it is".
 - **Session (S-10):** the core never sees the token. Sign-out reloads the page.
-- **Residual risks (acceptance proposed):** the CSP relaxation above; a skipped
+- **Residual risks (acceptance proposed):** the CSP relaxation (accepted); a skipped
   message stays unreadable until a fixed client is released.
 
 ## Verification
@@ -141,7 +135,6 @@ May `script-src` become `'self' 'wasm-unsafe-eval'`?
 
 ## Open questions
 
-- **Owner:** the CSP question above. Proposed answer: yes.
 - **Local cache ADR:** several tabs sharing one cache, including clearing it,
   and old and new versions reading each other's rows.
 
