@@ -20,4 +20,4 @@ Start from [`0000-template.md`](0000-template.md).
 
 | ADR | Title | Status |
 |---|---|---|
-| — | none yet | — |
+| [0008](0008-web-framework.md) | Web client framework | Proposed |

@@ -418,7 +418,7 @@ members, stolen devices, stolen backups/disks, and network observers
   auth responses are uniform so accounts cannot be enumerated.
 - **S-12** MUST: Web hardening: strict Content-Security-Policy with no inline
   script and no third-party origins, `frame-ancestors 'none'`, Trusted Types
-  where supported, `nosniff`, restrictive Referrer/Permissions policies,
+  enforced with no policy that can create HTML, `nosniff`, restrictive Referrer/Permissions policies,
   COOP/CORP. The web client loads nothing from any host other than the server.
   User content is served so that it can never execute in the app's origin.
 
