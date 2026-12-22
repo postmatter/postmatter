@@ -2,7 +2,8 @@
 
 - **Status:** Proposed
 - **Date:** 2026-12-22
-- **Requirements:** F-NOTIF-1 … F-NOTIF-6, F-AUTH-3, F-AUTH-5, S-2, S-4, S-5, S-13, S-17
+- **Requirements:** F-NOTIF-1 … F-NOTIF-6, F-AUTH-3, F-AUTH-5, O-4, S-2, S-4,
+  S-5, S-9, S-13, S-17
 - **PROCESS §8 item:** 11 (shape in M0, built in M6)
 - **Supersedes / related:** ADR 0005 (sessions), 0006 (algorithms), 0007 (surface)
 
@@ -20,8 +21,8 @@
 
 | Option | For | Against |
 |---|---|---|
-| A. Server sends directly to APNs/FCM | No relay | Fails F-NOTIF-5: needs the publisher's keys |
-| B. Relay, encrypted payload | Works if the phone cannot reach the server; extension needs no session | A key per device; relay sees metadata |
+| A. Server sends directly to APNs/FCM | No relay | Fails F-NOTIF-5 for other operators: needs the publisher's keys |
+| B. Relay, encrypted payload | Works if the phone cannot reach the server; extension needs no session | A second internet-facing service to run; a key per device; relay sees metadata |
 | C. Content-free wake-up, app fetches | No payload cryptography | Extension needs a session and network; generic text if the fetch fails |
 | D. Web Push or UnifiedPush only | No developer account | iOS: Home Screen web apps only, no UnifiedPush; endpoints on any host |
 
@@ -58,16 +59,23 @@ B for the mobile apps; C, without a relay, for closed browsers. No UnifiedPush.
 
 ### Lifecycle, clearing and failure
 
-- A registration belongs to one device session. Sign-out, revocation and
-  deactivation delete it and its key in the same transaction; so does `gone`.
-- At launch the app sends a changed token, and a new key after 30 days. The old
-  key is kept 7 days; pushes expire after 3.
-- **Clearing (F-NOTIF-4):** Android gets an encrypted clear message. iOS gets a
+- A registration belongs to one device session. Sign-out, revocation, expiry
+  and deactivation delete it, its key and its queued pushes; so does `gone`.
+  On expiry one last push, without content, asks the user to sign in again.
+- Fetching a notification does not count as session use (S-9), so an unopened
+  app or closed browser still expires. That also bounds the age of a key.
+- At every launch, and when the epoch changes (ADR 0001), the app sends its key
+  ID and token hash. If the server does not know them, for example after a
+  restore or a false `gone`, the app registers again with a new key.
+- The app also makes a new key after 30 days, or after a failed decryption. The
+  old key is kept 7 days; pushes expire after 3 (all proposed).
+- **Clearing (F-NOTIF-4):** Android gets an encrypted clear message
+  at normal priority, as FCM demotes apps that misuse high priority. iOS gets a
   badge-only push and at most two silent clears an hour, and later alerts list
   what to clear. Browsers clear at the next push or when opened, because
   Safari revokes subscriptions that receive silent pushes.
-- Pushes queue in memory after commit: at most 10,000, retried for 10 minutes,
-  then dropped. An outage or restart loses alerts, never messages.
+- Pushes queue in memory after commit: at most 10,000, retried for 10 minutes
+  (proposed), then dropped. The registration is checked again before each send. An outage or restart loses alerts, never messages.
 
 ### Reserved in M0
 
@@ -93,16 +101,21 @@ B for the mobile apps; C, without a relay, for closed browsers. No UnifiedPush.
 - **Stolen gateway:** can send "New message" to tokens it sees; replace its keys.
   A stolen server exposes push keys, but also the messages themselves.
 - **Exposed surface (S-17):** the gateway is a new service, one authenticated route.
-- **Authorisation (S-2):** membership is checked when the payload is built.
+- **Authorisation (S-2):** membership and session are checked when the payload
+  is built, and again before each send.
 - **Cryptography (S-13):** the gateway link is TLS 1.3 with hybrid key exchange.
   APNs, FCM and Web Push sender tokens can only use classical signatures.
 - **Residual risk (acceptance proposed):** the metadata above, including timing
-  that hints at who talks to whom; late clearing; no forward secrecy per key.
+  that hints at who talks to whom; late clearing; no forward secrecy per key;
+  a push already handed to Apple or Google cannot be recalled for up to 3 days.
 
 ## Verification
 
 - A fake gateway sees no text, names or IDs, and one payload size (F-NOTIF-5, S-5).
-- No push is built after sign-out, revocation, mute or removal (F-AUTH-3, S-2).
+- No push with content is sent after sign-out, revocation, expiry, mute or
+  removal, also from a queue filled while the gateway was down (F-AUTH-3, S-2).
+- After a restore from an old backup, or a gateway that answers `gone` to
+  everything, each device gets readable pushes again at next launch (O-4).
 - Private addresses, other hosts, redirects and DNS changes are refused (S-19).
 - P-SRV-1 holds with the gateway down. An M6 spike tests iOS on real devices.
 
