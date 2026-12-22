@@ -30,7 +30,8 @@ only provisionally (not on the reference machine).
    2. Sync protocol and resume mechanism
    3. Thread and read-state model (designed now, shipped in M3)
    4. Storage engine, durability mode and encryption at rest
-   5. `unsafe` / non-Rust exception policy
+   5. `unsafe` / non-Rust exception policy — proposed, awaiting approval
+      ([ADR 0004](docs/adr/0004-unsafe-and-non-rust.md))
    6. Session, cookie and passkey design
 3. **Write `docs/THREAT-MODEL.md`** (REQUIREMENTS §7).
 4. **Build the walking skeleton**: Cargo workspace (`protocol`, `server`,
@@ -51,7 +52,6 @@ only provisionally (not on the reference machine).
 | Forge (Q18) | `origin` is GitHub; CI runs the docs lint only; workflows kept portable to Forgejo Actions |
 | Web client framework (ADR 8) | Open — leaning Preact 11 + signals ([spike](docs/spikes/web-framework.md)); needs the owner's call |
 | Client UI technology on mobile (Q14) | Open — must feel native and performant; candidates include native, Slint and Rune; spike before M6 |
-| Supply-chain gate: cargo-deny only, or cargo-vet with trusted publishers | Open — numbers in the [dependency audit spike](docs/spikes/dependency-audit.md) |
 | LLM review tooling for the merge gate | Researched, deferred; leaning claude-code-action with repo review rules ([options](docs/llm-review-options.md)) |
 | Mattermost API compatibility | Not evaluated; presumed rejected |
 | Remaining open questions | `docs/REQUIREMENTS.md` §9 |
@@ -97,6 +97,7 @@ only provisionally (not on the reference machine).
 
 ## Decided so far
 
+- Supply-chain gate: cargo-deny plus a 14-day wait, no cargo-vet ([ADR 0004](docs/adr/0004-unsafe-and-non-rust.md))
 - MVP: server + web client, public channels, text messages only
 - Auth: passkeys only; email is an enrol-only backup
 - Security is the first-ranked goal; post-quantum preferred; storage
