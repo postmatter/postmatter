@@ -28,7 +28,8 @@ only provisionally (not on the reference machine).
    them (PROCESS §8). Most expensive to reverse first:
    1. Message identity, ordering and sync cursor — proposed, awaiting
       approval ([ADR 0001](docs/adr/0001-message-identity.md))
-   2. Sync protocol and resume mechanism
+   2. Sync protocol and resume mechanism — proposed, awaiting approval
+      ([ADR 0002](docs/adr/0002-sync-protocol.md))
    3. Thread and read-state model (designed now, shipped in M3)
    4. Storage engine, durability mode and encryption at rest
    5. `unsafe` / non-Rust exception policy
