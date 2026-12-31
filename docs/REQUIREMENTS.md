@@ -362,8 +362,7 @@ dataset: 200 users, 500 channels, 5 M messages, 400 connections.
   development. Shipped as a binary and a container image that holds only
   that binary (O-1).
 - **O-8** MUST: Health endpoint, structured logs, and a metrics endpoint.
-- **O-9** MUST: Works behind a reverse proxy; SHOULD optionally terminate TLS
-  itself with automatic certificates.
+- **O-9** MUST: Runs behind a reverse proxy, which terminates TLS (S-1).
 - **O-10** MUST: Graceful shutdown and crash safety — a kill -9 or power loss at
   any moment never corrupts data or loses acknowledged messages.
 - **O-11** SHOULD: Optional S3-compatible storage for attachments, off by default.
@@ -383,8 +382,10 @@ members, stolen devices, stolen backups/disks, and network observers
 
 ### 7.1 Baseline
 
-- **S-1** MUST: All client traffic over TLS 1.3 only. HSTS. No plaintext
-  listener except an optional redirect.
+- **S-1** MUST: All client traffic over TLS 1.3 only, terminated by a reverse
+  proxy (ADR 0006). The server's plaintext listener accepts only the hop from
+  that proxy, on the same host or on a private container network with nothing
+  else on it.
 - **S-2** MUST: Every API endpoint and realtime event enforces conversation
   membership; authorisation is covered by tests for each endpoint. Deny by
   default: a new endpoint with no authorisation rule fails to compile or fails CI.
@@ -396,9 +397,10 @@ members, stolen devices, stolen backups/disks, and network observers
 - **S-5** MUST: No telemetry leaves the server. Push relays (if any) see no
   message content.
 - **S-6** MUST: Dependency advisory, licence and source checks in CI; lockfile
-  committed; reproducible release builds; signed release artifacts.
+  committed; reproducible release builds. Signed release artifacts are
+  deferred to their own ADR (ADR 0006).
 - **S-8** MUST: Admins cannot read private conversations they are not in through
-  the product UI/API (operators with disk access and the storage key can;
+  the product UI/API (operators with disk access can;
   documented).
 
 ### 7.2 Authentication, sessions and cookies
@@ -427,30 +429,30 @@ members, stolen devices, stolen backups/disks, and network observers
 - **S-13** MUST: **Post-quantum algorithms are preferred wherever a mature,
   standardised option exists**, used in hybrid with a classical algorithm:
   - TLS key exchange: hybrid X25519 + ML-KEM-768 preferred, classical fallback
-    only for clients that lack it.
+    only for peers that lack it. Towards clients this is up to the proxy.
   - Symmetric: 256-bit keys only (AES-256-GCM / ChaCha20-Poly1305); hashes
-    SHA-256 or stronger / BLAKE3.
-  - Anything we sign ourselves (release artifacts, any future tokens or update
-    manifests): hybrid classical + ML-DSA where tooling allows.
+    SHA-256 or stronger / BLAKE3. Exception: cipher suites negotiated by the
+    reverse proxy.
+  - Release signing: deferred to its own ADR.
   - Known limit, documented rather than hidden: passkey signatures are
     whatever authenticators support (today ES256/EdDSA — not post-quantum).
     The design must allow PQ credential algorithms to be enabled when
     authenticators ship them.
+  - Exception: algorithms fixed by an outside protocol (push services, app
+    stores). They are never the only protection of message content or secrets.
   - Algorithm choices live in one place, are recorded in an ADR, and are
     agile: changing one must not need a data migration by hand.
-- **S-14** MUST: No home-made cryptography; only audited, widely used
-  implementations.
+- **S-14** MUST: No home-made cryptography; only widely deployed libraries, never
+  a new one with few users (ADR 0006).
 
 ### 7.4 Storage
 
-- **S-15** MUST: **Data at rest is not readable without a key**: the database,
-  attachments and backups are encrypted, so a stolen disk, snapshot or backup
-  file discloses nothing. Nothing is stored in plain text. Key handling (operator-supplied key/keyfile, never stored beside
-  the data; rotation) is decided by ADR. The data directory and all files in
-  it are created owner-only (0700/0600); the server refuses to start if
-  permissions are wider or if it is running as root.
-- **S-7** MUST: Backups (O-3) and exports (O-6) are encrypted by the same
-  rules; restore tests cover the encrypted path.
+- **S-15** MUST: The data directory and all files in it are created owner-only
+  (0700/0600); the server refuses to start if permissions are wider or if it is
+  running as root. Encryption at rest is **not required for now**; the threat
+  model decides whether it returns (ADR 0006).
+- **S-7** MUST: Backups (O-3) and exports (O-6) are created owner-only.
+  Whether they are encrypted is decided together with S-15.
 
 ### 7.5 Code and attack surface
 
@@ -517,9 +519,9 @@ members, stolen devices, stolen backups/disks, and network observers
 | Q1 | ~~Who is it for?~~ **Answered 2026-12-18:** self-hostable by design, but the only planned installation is the owner's friend group. Consequences: mobile apps may be built for that one server domain (which permits native passkeys on iOS and direct push from the server using the owner's developer accounts, no relay); the protocol still carries a server identity so a generic multi-server client stays possible later. | — |
 | Q2 | Open source? Licence? | Undecided; affects push-relay and app-store distribution design. |
 | Q3 | ~~SSO or password?~~ **Answered 2026-12-18:** passkeys only, email as backup. | — |
-| Q11 | Is Secure ranked above Fast when they conflict (e.g. at-rest encryption costs some latency)? | Yes; the cost is measured and budgets adjusted by ADR. |
+| Q11 | Is Secure ranked above Fast when they conflict? | Yes; the cost is measured and budgets adjusted by ADR. |
 | Q12 | ~~Email backup scope~~ **Answered 2026-12-18:** enrol-only. | — |
-| Q13 | ~~Storage~~ **Answered 2026-12-18:** no plain-text storage; encrypted at rest. | — |
+| Q13 | ~~Storage~~ **Answered 2026-12-18:** encrypted at rest. **Reopened 2026-12-31:** not required for now (ADR 0006). | Decide from the threat model, before the first real deployment. |
 | Q14 | Client UI technology (native, Slint, Rune, other)? **Kept open 2026-12-18**; must feel very native and performant (C-11). Rune (`github.com/anomalyco/rune`) added as a candidate 2026-12-19. | Decide by spike. |
 | Q15 | End-to-end encryption (Q7) would be the strongest answer to storage and operator trust, but conflicts with server-side search and simple multi-device sync. Still a non-goal? | Still a non-goal for v1; revisit after MVP. |
 | Q4 | Must clients be distributed through the public App Store / Play Store? | Yes (TestFlight / internal testing during development). |
@@ -530,5 +532,5 @@ members, stolen devices, stolen backups/disks, and network observers
 | Q9 | Reference hardware: is 1 vCPU / 1 GB the right floor? | Yes. |
 | Q10 | Any compliance needs (retention, audit log, legal export)? | None. |
 | Q16 | Should the web client use the shared Rust library (as WebAssembly) or a TypeScript sync layer? **Open 2026-12-18** — downsides of each to be established first. Known so far for Rust-in-browser: extra bytes off the first-render path, a Content-Security-Policy relaxation (`wasm-unsafe-eval`), binding code that may need `unsafe`, async/threading and storage not porting directly. For TypeScript: sync logic exists twice and can drift. **Measured 2026-12-19** ([spike](spikes/wasm-core.md)): WebAssembly adds about 60 KB brotli and 10 ms to a first view, meets every budget, and needs `'wasm-unsafe-eval'` in all three engines; the TypeScript port drifted from Rust on its first conformance run. | Owner: may S-12 allow `'wasm-unsafe-eval'`? Then ADR. |
-| Q17 | TLS: reverse proxy in front vs in-process with a C/assembly crypto provider. **Deferred 2026-12-18.** | Develop behind a local proxy; decide before first deployment. |
+| Q17 | ~~TLS: reverse proxy or in-process?~~ **Answered 2026-12-31:** reverse proxy (ADR 0006). | — |
 | Q18 | Forge: GitHub or Forgejo. **Either, 2026-12-18.** | CI kept portable across GitHub Actions and Forgejo Actions. |
