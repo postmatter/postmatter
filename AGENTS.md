@@ -67,8 +67,8 @@ These are requirements, not preferences. Do not work around them.
   origin in the web client (S-17, S-12).
 - **No new dependency without justification.** State why, and what it adds to
   the unsafe / non-Rust footprint. Prefer few, audited, pure-Rust crates.
-- **Protect secrets.** Files are owner-only (S-15; encryption at rest is
-  deferred, ADR 0006); web sessions live only in the `HttpOnly` cookie
+- **Protect secrets.** Files are owner-only (S-15); backups that leave the
+  server are encrypted (S-7); web sessions live only in the `HttpOnly` cookie
   (S-10); no passwords exist anywhere (F-AUTH-2); no home-made cryptography
   (S-14).
 - **Never loosen a budget, delete or weaken a test, or skip a check to get

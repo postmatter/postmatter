@@ -6,7 +6,25 @@
   and pull requests are checked against it (PROCESS §3).
 - Likelihood and impact are judgements, not measurements.
 
-## 1. What we are protecting
+## 1. What we safeguard against
+
+Two promises. Breaking either one is a security bug.
+
+1. **Someone who is not signed in cannot get data out of the server over the
+   network.**
+2. **A signed-in user cannot read direct messages between other users.** This
+   promise does not cover admins or whoever runs the server.
+
+Everything else in this file is best effort: we build the defences listed, but
+do not promise the result.
+
+- Group messages and private channels use the same access checks as direct
+  messages (S-2).
+- S-8 still applies: the product gives admins no way to read conversations they
+  are not in. It is a product rule, not a promise that a determined admin
+  cannot.
+
+## 2. What we are protecting
 
 The planned installation is one server for a group of friends, up to 200 users,
 probably on a rented VPS, run by one person in their spare time. It is a small
@@ -22,7 +40,7 @@ likely than a skilled attacker who wants this server in particular.
 | Who talks to whom, and when | Sensitive even without content | Database, logs, push services, network |
 | Message history and availability | Loss hurts more than an outage | Database, backups |
 
-## 2. Trust boundaries
+## 3. Trust boundaries
 
 ```text
 browser / app ──TLS──► reverse proxy ──plain HTTP──► server ──► data directory ──► backups
@@ -42,7 +60,7 @@ browser / app ──TLS──► reverse proxy ──plain HTTP──► server 
 **Not trusted:** anything sent by a client, members included; the email and push
 services, beyond delivering; any other network peer.
 
-## 3. Attackers
+## 4. Attackers
 
 | Attacker | Can | Likelihood |
 |---|---|---|
@@ -54,12 +72,14 @@ services, beyond delivering; any other network peer.
 | A6. Network observer | Record or change traffic | Possible on shared Wi-Fi |
 | A7. Admin who oversteps | Use admin rights to read private conversations | Unlikely |
 
-## 4. Threats and defences
+## 5. Threats and defences
+
+A1 is promise 1 and TM-12 is promise 2; the rest is best effort.
 
 Impact: **high** = private content of many users, or control of the server;
 **medium** = one user or an outage; **low** = metadata or annoyance.
 
-### A1. Outsider
+### A1. Outsider (promise 1)
 
 | ID | Threat | Impact | Defence | What remains |
 |---|---|---|---|---|
@@ -84,10 +104,10 @@ Impact: **high** = private content of many users, or control of the server;
 
 | ID | Threat | Impact | Defence | What remains |
 |---|---|---|---|---|
-| TM-12 | Reads a conversation they are not in, by API, search, events, files or push | High | Membership checked on every request and event; tested for every role (S-2, F-FILE-5, F-SRCH-1) | As TM-1 |
+| TM-12 | **Promise 2:** reads a conversation they are not in, by API, search, events, files or push | High | Membership checked on every request and event; tested for every role (S-2, F-FILE-5, F-SRCH-1) | As TM-1 |
 | TM-13 | Script in a message, name or file runs for others | High | Fixed markup tree, strict browser policy, files never run as pages (S-3, S-12) | Browser bugs |
 | TM-14 | Message or image that crashes the server or every reader's client | Medium | Size, depth and time limits; client skips bad input (S-3, ADR 0009) | A skipped message is unreadable until a fix |
-| TM-15 | Fills the disk or floods channels | Medium | Rate limits, file size limit (S-4, F-FILE-6) | **Gap:** no storage quota is required yet |
+| TM-15 | Fills the disk or floods channels | Medium | Rate limits, file size limit (S-4, F-FILE-6) | No storage quota until the attachments ADR adds one per user |
 | TM-16 | Infers hidden activity from IDs, counts or timing | Low | Counts and cursors use visible rows only (ADR 0001, 0002) | Rough estimates of total activity |
 | TM-17 | Keeps or shares what they could read | Medium | None possible | Accepted |
 
@@ -95,10 +115,10 @@ Impact: **high** = private content of many users, or control of the server;
 
 | ID | Threat | Impact | Defence | What remains |
 |---|---|---|---|---|
-| TM-18 | Backup copied from where it is stored | High | Owner-only files on the server (S-7) | **All messages are readable.** See section 5 |
-| TM-19 | Disk or provider snapshot read offline | High | Owner-only files (S-15) do not help here | As TM-18, plus operator credentials on the disk |
+| TM-18 | Backup copied from where it is stored | High | Encrypted before it leaves the server, to a key kept elsewhere (S-7) | Copies made without the documented method |
+| TM-19 | Disk or provider snapshot read offline | High | Owner-only files (S-15) do not help here | **All messages are readable**, plus operator credentials on the disk. The guide recommends an encrypted disk |
 | TM-20 | Stolen copy used to sign in | High | Tokens and links stored only as hashes; passkeys stored as public keys (S-9, S-11) | None known |
-| TM-21 | Backups deleted or encrypted by an attacker | High | None required yet | **Gap:** the guide should ask for one copy the server cannot delete |
+| TM-21 | Backups deleted or encrypted by an attacker | High | The install guide asks for one copy the server cannot delete (S-7) | Operators who skip it |
 
 ### A5. Supply chain
 
@@ -121,7 +141,7 @@ Impact: **high** = private content of many users, or control of the server;
 |---|---|---|---|---|
 | TM-27 | Reads private conversations through the product | High | No such function; admins cannot take over accounts by recovery link or email change (S-8, ADR 0005) | An operator with disk access can read everything |
 
-## 5. Is encryption at rest needed?
+## 6. Encryption at rest
 
 ADR 0006 left this to the threat model. What encryption would and would not do:
 
@@ -137,23 +157,15 @@ most of the benefit for the database. It also costs more C code and longer
 checkpoint stalls ([spike](spikes/encrypted-sqlite.md)). Backups are different:
 they leave the server, are often forgotten, and only a restore needs the key.
 
-**Recommendation (owner to decide):**
+**Decided by the owner on 2026-12-31:**
 
-1. **Database: no encryption by the server.** The install guide recommends an
+1. **Database: not encrypted by the server.** The install guide recommends an
    encrypted disk.
 2. **Backups and exports that leave the server: encrypted**, to a key that is
-   not kept on the server, with an existing widely deployed tool.
-3. If accepted, S-7 changes again and the storage and backup ADRs follow it.
+   not kept on the server, with an existing widely deployed tool. The backup ADR
+   chooses the tool.
 
 The cost: an operator who loses the backup key loses the backups.
-
-## 6. Not defended against
-
-- A malicious operator or hosting provider, or an attacker with root on the server.
-- Malware on a user's device.
-- Members sharing what they can read.
-- Large network floods.
-- A state-level attacker aiming at this server.
 
 ## 7. What matters most for the MVP
 
@@ -166,16 +178,7 @@ arrive, but the checks are built from the start.
 4. Plain HTTP port not exposed (TM-3)
 5. Backups before daily use, stored somewhere else (TM-18, TM-21)
 
-## 8. Open questions for the owner
-
-| # | Question | Proposed |
-|---|---|---|
-| 1 | Encrypt backups that leave the server, but not the database? | Yes (section 5) |
-| 2 | Add a storage quota per user (TM-15)? | Yes, with the attachments ADR |
-| 3 | Ask operators for a backup copy the server cannot delete (TM-21)? | Yes, in the install guide |
-| 4 | Is anything in section 6 something you do want to defend against? | No |
-
-## 9. Keeping it current
+## 8. Keeping it current
 
 - A pull request that adds a route, input, stored data, dependency or outside
   service updates this file, or says why it need not (PROCESS §3).

@@ -449,10 +449,12 @@ members, stolen devices, stolen backups/disks, and network observers
 
 - **S-15** MUST: The data directory and all files in it are created owner-only
   (0700/0600); the server refuses to start if permissions are wider or if it is
-  running as root. Encryption at rest is **not required for now**; the threat
-  model decides whether it returns (ADR 0006).
-- **S-7** MUST: Backups (O-3) and exports (O-6) are created owner-only.
-  Whether they are encrypted is decided together with S-15.
+  running as root. The server does not encrypt the database or attachments;
+  the install guide recommends an encrypted disk (`THREAT-MODEL.md` §6).
+- **S-7** MUST: Backups (O-3) and exports (O-6) are created owner-only. Those that
+  leave the server are encrypted to a key that is not kept on the server; restore
+  tests cover the encrypted path. The install guide asks for one backup copy the
+  server cannot delete.
 
 ### 7.5 Code and attack surface
 
@@ -521,7 +523,7 @@ members, stolen devices, stolen backups/disks, and network observers
 | Q3 | ~~SSO or password?~~ **Answered 2026-12-18:** passkeys only, email as backup. | — |
 | Q11 | Is Secure ranked above Fast when they conflict? | Yes; the cost is measured and budgets adjusted by ADR. |
 | Q12 | ~~Email backup scope~~ **Answered 2026-12-18:** enrol-only. | — |
-| Q13 | ~~Storage~~ **Answered 2026-12-18:** encrypted at rest. **Reopened 2026-12-31:** not required for now (ADR 0006). | Decide from the threat model, before the first real deployment. |
+| Q13 | ~~Storage~~ **Answered 2026-12-31**, replacing the answer of 2026-12-18: backups that leave the server are encrypted, the database is not (`THREAT-MODEL.md` §6). | — |
 | Q14 | Client UI technology (native, Slint, Rune, other)? **Kept open 2026-12-18**; must feel very native and performant (C-11). Rune (`github.com/anomalyco/rune`) added as a candidate 2026-12-19. | Decide by spike. |
 | Q15 | End-to-end encryption (Q7) would be the strongest answer to storage and operator trust, but conflicts with server-side search and simple multi-device sync. Still a non-goal? | Still a non-goal for v1; revisit after MVP. |
 | Q4 | Must clients be distributed through the public App Store / Play Store? | Yes (TestFlight / internal testing during development). |

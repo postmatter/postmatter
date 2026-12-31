@@ -33,23 +33,21 @@ only provisionally (not on the reference machine).
    4. Storage engine and durability mode
    5. `unsafe` / non-Rust exception policy
    6. Session, cookie and passkey design
-3. **Approve the [threat model](docs/THREAT-MODEL.md)** and answer its open
-   questions (§8), before the storage ADR.
-4. **Build the walking skeleton**: Cargo workspace (`protocol`, `server`,
+3. **Build the walking skeleton**: Cargo workspace (`protocol`, `server`,
    `client-core`, `loadgen`, `conformance`), a `justfile`, and one end-to-end
    path — passkey sign-in, open socket, post a text message, a second client
    receives it — with CI, the load generator, performance gates and a backup
    drill wired in before any feature breadth.
-5. **Confirm the budgets on the reference machine**: the M0 spikes are done
+4. **Confirm the budgets on the reference machine**: the M0 spikes are done
    but provisional; replace the proposed budgets with measured ones.
-6. **Then M1 (MVP)**: server + web client, public channels, text messages.
+5. **Then M1 (MVP)**: server + web client, public channels, text messages.
 
 ## Open decisions
 
 | Decision | State |
 |---|---|
 | Web client: shared Rust library as WebAssembly vs TypeScript sync layer (Q16) | Open — spike done; both fit the budgets; needs the owner's call on allowing `'wasm-unsafe-eval'` in S-12 ([spike](docs/spikes/wasm-core.md)) |
-| Encryption at rest (S-15, S-7, Q13) | Not required for now; the [threat model](docs/THREAT-MODEL.md) §5 proposes encrypting off-server backups but not the database; needs the owner's call |
+| Storage quota per user | Agreed; add with the attachments ADR |
 | Release signing | Deferred to its own ADR |
 | Forge (Q18) | `origin` is GitHub; CI runs the docs lint only; workflows kept portable to Forgejo Actions |
 | Web client framework (ADR 8) | Open — leaning Preact 11 + signals ([spike](docs/spikes/web-framework.md)); needs the owner's call |
@@ -106,6 +104,8 @@ only provisionally (not on the reference machine).
   `unsafe` banned in first-party code; minimal exposed surface
 - Cryptography: TLS ends in a reverse proxy, only widely deployed libraries
   (Q17, [ADR 0006](docs/adr/0006-cryptography-policy.md), proposed)
+- [Threat model](docs/THREAT-MODEL.md): two promises (§1); off-server backups
+  encrypted, the database not (§6)
 - Clients share a Rust client library
 - Server binary is fully static and needs only the Linux kernel (O-1)
 - Self-hostable, but the only planned installation is the owner's friend group
