@@ -67,7 +67,7 @@
 
 ## Security considerations
 
-- **Stolen disk, snapshot or backup:** discloses all messages and stored credentials, such as the email password. Session tokens are stored only as hashes (S-9). File permissions (S-15) protect only against other users on the same host.
+- **Stolen disk, snapshot or backup:** discloses all messages. The server's disk also holds credentials such as the email password; whether backups include them is not decided. Session tokens are stored only as hashes (S-9). File permissions (S-15) protect only against other users on the same host.
 - **Network observer:** protection of recorded traffic against future quantum computers depends on the proxy and the browser.
 - **No HSTS from the server:** a user who types the address without `https` can be intercepted on the first request, unless the proxy sends HSTS. Session cookies are `Secure` (S-10), so they are not sent in plain text.
 - **Exposed surface (S-17):** no new route or port. The plain HTTP listener must not be reachable from other hosts (ADR 0007).
