@@ -35,7 +35,7 @@ STATUS.md  AGENTS.md
 justfile         all tasks; CI calls the same recipes (`just check`)
 .github/workflows/  thin CI workflows that call ci/ and just
 ci/              CI helper scripts (pinned, hash-checked tool install)
-docs/            REQUIREMENTS.md, PROCESS.md
+docs/            REQUIREMENTS.md, PROCESS.md, THREAT-MODEL.md
 docs/adr/        decision records; start from 0000-template.md
 docs/spikes/     spike and measurement results
 spikes/          throwaway spike code, one standalone project per spike
@@ -67,8 +67,8 @@ These are requirements, not preferences. Do not work around them.
   origin in the web client (S-17, S-12).
 - **No new dependency without justification.** State why, and what it adds to
   the unsafe / non-Rust footprint. Prefer few, audited, pure-Rust crates.
-- **Protect secrets.** Files are owner-only (S-15; encryption at rest is
-  deferred, ADR 0006); web sessions live only in the `HttpOnly` cookie
+- **Protect secrets.** Files are owner-only (S-15); backups that leave the
+  server are encrypted (S-7); web sessions live only in the `HttpOnly` cookie
   (S-10); no passwords exist anywhere (F-AUTH-2); no home-made cryptography
   (S-14).
 - **Never loosen a budget, delete or weaken a test, or skip a check to get

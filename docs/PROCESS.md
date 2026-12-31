@@ -339,9 +339,8 @@ brackets; none is final until its ADR is accepted.
     other); spike judged on native feel and performance (C-11)
 14. Cryptography policy: library choice, algorithms, outbound TLS and crypto
     provider (ADR 0006); artifact signing is deferred to its own ADR
-15. Encryption at rest: deferred until the threat model says whether it is
-    needed (ADR 0006) — database part measured provisionally in
-    [`spikes/encrypted-sqlite.md`](spikes/encrypted-sqlite.md)
+15. Encryption at rest: backups that leave the server only, decided in
+    [`THREAT-MODEL.md`](THREAT-MODEL.md) §6; the backup ADR chooses the tool
 16. Non-Rust and `unsafe` exceptions: which C/asm components are accepted
     (storage engine, TLS crypto provider) and why no pure-Rust option suffices
     — baseline measured provisionally in

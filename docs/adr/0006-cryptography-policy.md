@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-22, narrowed 2026-12-31
 - **Requirements:** S-1, S-6, S-7, S-13, S-14, S-15, O-9
-- **PROCESS §8 item:** 14 and 18; defers 15
+- **PROCESS §8 item:** 14 and 18 (15 is settled in the threat model)
 - **Supersedes / related:** ADR 0004 (non-Rust register), 0005 (auth), 0007 (surface), 0010 (push)
 
 ## Context
@@ -54,7 +54,7 @@
 
 | Topic | Until |
 |---|---|
-| Encryption at rest: database, attachments, backups, exports | `docs/THREAT-MODEL.md` says whether it is needed and against whom |
+| Encryption at rest: database, attachments, backups, exports | Settled in [`THREAT-MODEL.md`](../THREAT-MODEL.md) §6: only backups and exports that leave the server |
 | Release signing | Its own ADR, before anyone outside the project installs a release |
 | Tests for the rules above | The code they apply to is written |
 
@@ -63,11 +63,11 @@
 - **Operations:** a proxy is required, also for a single-host installation. An operator can misconfigure it and the server will not notice.
 - **Dependencies:** `aws-lc-rs` (C and assembly, registered in ADR 0004) and a compiled-in root certificate set. Compiled-in roots age, so an old binary may stop sending email.
 - **Storage:** the storage ADR may use plain SQLite, so SQLite3 Multiple Ciphers is not needed for now.
-- **Reversibility:** TLS in the server can be added later. Adding encryption at rest later means migrating every existing database and backup, so the threat model should come before the first real deployment.
+- **Reversibility:** TLS in the server can be added later. Adding encryption at rest later means migrating every existing database and backup, which the threat model accepts for the database.
 
 ## Security considerations
 
-- **Stolen disk, snapshot or backup:** discloses all messages. The server's disk also holds credentials such as the email password; whether backups include them is not decided. Session tokens are stored only as hashes (S-9). File permissions (S-15) protect only against other users on the same host.
+- **Stolen disk or snapshot:** discloses all messages. Backups that leave the server are encrypted (S-7). The server's disk also holds credentials such as the email password; whether backups include them is not decided. Session tokens are stored only as hashes (S-9). File permissions (S-15) protect only against other users on the same host.
 - **Network observer:** protection of recorded traffic against future quantum computers depends on the proxy and the browser.
 - **No HSTS from the server:** a user who types the address without `https` can be intercepted on the first request, unless the proxy sends HSTS. Session cookies are `Secure` (S-10), so they are not sent in plain text.
 - **Exposed surface (S-17):** no new route or port. The plain HTTP listener must not be reachable from other hosts (ADR 0007).
@@ -80,7 +80,6 @@ Deferred with the code. S-19 and T-1 still apply when it is written.
 
 ## Open questions
 
-- Is encryption at rest needed? Owner: decided from the threat model.
 - How are releases signed? Owner: separate ADR.
 
 ## References
