@@ -33,8 +33,8 @@ only provisionally (not on the reference machine).
    4. Storage engine and durability mode
    5. `unsafe` / non-Rust exception policy
    6. Session, cookie and passkey design
-3. **Write `docs/THREAT-MODEL.md`** (REQUIREMENTS §7), before the storage ADR:
-   it decides whether encryption at rest is needed.
+3. **Approve the [threat model](docs/THREAT-MODEL.md)** and answer its open
+   questions (§8), before the storage ADR.
 4. **Build the walking skeleton**: Cargo workspace (`protocol`, `server`,
    `client-core`, `loadgen`, `conformance`), a `justfile`, and one end-to-end
    path — passkey sign-in, open socket, post a text message, a second client
@@ -49,7 +49,7 @@ only provisionally (not on the reference machine).
 | Decision | State |
 |---|---|
 | Web client: shared Rust library as WebAssembly vs TypeScript sync layer (Q16) | Open — spike done; both fit the budgets; needs the owner's call on allowing `'wasm-unsafe-eval'` in S-12 ([spike](docs/spikes/wasm-core.md)) |
-| Encryption at rest (S-15, Q13) | Not required for now; decide from the threat model, before the first real deployment |
+| Encryption at rest (S-15, S-7, Q13) | Not required for now; the [threat model](docs/THREAT-MODEL.md) §5 proposes encrypting off-server backups but not the database; needs the owner's call |
 | Release signing | Deferred to its own ADR |
 | Forge (Q18) | `origin` is GitHub; CI runs the docs lint only; workflows kept portable to Forgejo Actions |
 | Web client framework (ADR 8) | Open — leaning Preact 11 + signals ([spike](docs/spikes/web-framework.md)); needs the owner's call |

@@ -35,7 +35,7 @@ STATUS.md  AGENTS.md
 justfile         all tasks; CI calls the same recipes (`just check`)
 .github/workflows/  thin CI workflows that call ci/ and just
 ci/              CI helper scripts (pinned, hash-checked tool install)
-docs/            REQUIREMENTS.md, PROCESS.md
+docs/            REQUIREMENTS.md, PROCESS.md, THREAT-MODEL.md
 docs/adr/        decision records; start from 0000-template.md
 docs/spikes/     spike and measurement results
 spikes/          throwaway spike code, one standalone project per spike
