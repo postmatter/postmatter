@@ -152,7 +152,7 @@ Layers, cheapest first. Layers 1–4 run on every PR and must fit in the
 | 2 | Unit & property | Pure logic: ordering, pagination cursors, Markdown subset, permission rules. Property tests for sync invariants (see below). | cargo-nextest, proptest, insta snapshots |
 | 3 | Integration | Server in-process against a real temporary SQLite file per test; every endpoint incl. authorisation; migrations from every tagged schema version | nextest |
 | 4 | Conformance & E2E | Black-box suite against the real binary over HTTP + WebSocket; web E2E in real browsers against the same binary | `conformance` crate, Playwright, Schemathesis (spec-driven fuzz of the HTTP API) |
-| 4b | Security | Authorisation matrix (every endpoint × every role/membership); cookie attributes and security headers; CSRF and WebSocket `Origin` rejection; rate limits; account-enumeration uniformity; passkey ceremony misuse (replayed/expired challenge, wrong origin); recovery-link single use; data-directory permissions; at-rest files contain no plaintext | `conformance` crate, Playwright (virtual authenticator) |
+| 4b | Security | Authorisation matrix (every endpoint × every role/membership); cookie attributes and security headers; CSRF and WebSocket `Origin` rejection; rate limits; account-enumeration uniformity; passkey ceremony misuse (replayed/expired challenge, wrong origin); recovery-link single use; data-directory permissions | `conformance` crate, Playwright (virtual authenticator) |
 | 5 | Operational | kill -9 during writes then verify no acknowledged message lost; backup → restore round trip; upgrade from each release | scripted in `conformance`, run on merge |
 | 6 | Scheduled | Fuzzing of every parser reachable before authentication, then of Markdown and (later) image decoding; multi-hour soak with memory-growth check; mutation testing sample | cargo-fuzz, loadgen, cargo-mutants — nightly/weekly |
 
@@ -162,7 +162,7 @@ A disposable test environment, started by one command (`just e2e`) locally
 and in Actions, in which **real clients chat with each other over the wire**
 through a real server binary:
 
-- **What runs:** the release server binary with a fresh encrypted data
+- **What runs:** the release server binary with a fresh data
   directory behind real TLS; two or more real clients — the web client in
   real browsers (Playwright; passkeys via a virtual authenticator), the
   `client-core` library as a headless client, and from M6 the iOS and Android
@@ -215,11 +215,11 @@ one tool's blind spot is covered by another:
 | **Property-based and model-based tests** | Authorisation rules, sync invariants, pagination, ordering | Every PR |
 | **Spec-driven API fuzzing** (Schemathesis) | Every documented HTTP endpoint | Every PR |
 | **Authorisation matrix** | Every endpoint and event × every role and membership state; generated, so a new endpoint without a rule fails | Every PR |
-| **Dynamic scanning of the running server** (web-app scanner baseline; TLS configuration scan incl. post-quantum key exchange; header/cookie/CSP assertions) | The wire-level environment | On merge; nightly |
+| **Dynamic scanning of the running server** (web-app scanner baseline; header/cookie/CSP assertions) | The wire-level environment | On merge; nightly |
 | **Static analysis** | clippy with a strict deny list (incl. panicking operations in request paths), `forbid(unsafe_code)`, code-scanning (CodeQL or equivalent) for Rust and the web client | Every PR |
 | **Dependency and supply chain** | Advisories, licences, sources (cargo-deny); audited-dependency records (cargo-vet); unsafe/non-Rust footprint; SBOM and build provenance for releases; Actions pinned by commit SHA with least-privilege tokens; secret scanning | Every PR / release |
 | **Resource-exhaustion tests** | Slow clients, oversized and deeply nested inputs, connection floods, decompression/zip-style bombs, email-sending abuse | On merge |
-| **Crash and fault injection** | kill -9, disk full, corrupted/truncated files, wrong or missing storage key | On merge |
+| **Crash and fault injection** | kill -9, disk full, corrupted/truncated files | On merge |
 | **Mutation testing** on security-critical modules (auth, sessions, authorisation) | Checks the tests would actually catch a broken check | Weekly |
 | **LLM security review** | Each PR diff, against the threat model (part of the merge gate) | Every PR |
 | **Independent review** | External penetration test / audit of auth, crypto usage and the protocol | Before v1 |
@@ -337,10 +337,10 @@ brackets; none is final until its ADR is accepted.
     in [`spikes/wasm-core.md`](spikes/wasm-core.md)
 13. Client UI technology over `client-core` — open (platform-native, Slint,
     other); spike judged on native feel and performance (C-11)
-14. Cryptography policy: TLS configuration with hybrid post-quantum key
-    exchange, crypto provider, algorithm agility, artifact signing
-15. Encryption at rest: mechanism for database, attachments and backups; key
-    management; measured latency cost — database part measured provisionally in
+14. Cryptography policy: library choice, algorithms, outbound TLS and crypto
+    provider (ADR 0006); artifact signing is deferred to its own ADR
+15. Encryption at rest: deferred until the threat model says whether it is
+    needed (ADR 0006) — database part measured provisionally in
     [`spikes/encrypted-sqlite.md`](spikes/encrypted-sqlite.md)
 16. Non-Rust and `unsafe` exceptions: which C/asm components are accepted
     (storage engine, TLS crypto provider) and why no pure-Rust option suffices
@@ -348,8 +348,7 @@ brackets; none is final until its ADR is accepted.
     [`spikes/dependency-audit.md`](spikes/dependency-audit.md)
 17. Exposed surface: the allow-list of unauthenticated routes, local-only
     admin/metrics socket, process sandboxing
-18. TLS termination: in-process vs a reverse proxy in front (affects the
-    non-Rust exception list and the post-quantum provider choice)
+18. TLS termination: in a reverse proxy (decided with item 14 in ADR 0006)
 19. Native-client sign-in when the server domain is user-chosen (system
     browser hand-off; needed before M6, shape noted in M0)
 

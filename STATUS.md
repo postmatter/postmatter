@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-21
+Last updated: 2026-12-31
 
 Keep this file short and current: one line per item, trim finished work, and
 put the detail in `docs/` (see `AGENTS.md`).
@@ -26,13 +26,15 @@ only provisionally (not on the reference machine).
 2. **Write the first decision records** in `docs/adr/` from the
    [template](docs/adr/0000-template.md), before the code that depends on
    them (PROCESS §8). Most expensive to reverse first:
-   1. Message identity, ordering and sync cursor
+   1. Message identity, ordering and sync cursor — proposed, awaiting
+      approval ([ADR 0001](docs/adr/0001-message-identity.md))
    2. Sync protocol and resume mechanism
    3. Thread and read-state model (designed now, shipped in M3)
-   4. Storage engine, durability mode and encryption at rest
+   4. Storage engine and durability mode
    5. `unsafe` / non-Rust exception policy
    6. Session, cookie and passkey design
-3. **Write `docs/THREAT-MODEL.md`** (REQUIREMENTS §7).
+3. **Write `docs/THREAT-MODEL.md`** (REQUIREMENTS §7), before the storage ADR:
+   it decides whether encryption at rest is needed.
 4. **Build the walking skeleton**: Cargo workspace (`protocol`, `server`,
    `client-core`, `loadgen`, `conformance`), a `justfile`, and one end-to-end
    path — passkey sign-in, open socket, post a text message, a second client
@@ -47,7 +49,8 @@ only provisionally (not on the reference machine).
 | Decision | State |
 |---|---|
 | Web client: shared Rust library as WebAssembly vs TypeScript sync layer (Q16) | Open — spike done; both fit the budgets; needs the owner's call on allowing `'wasm-unsafe-eval'` in S-12 ([spike](docs/spikes/wasm-core.md)) |
-| TLS: reverse proxy in front vs in-process C/assembly crypto provider (Q17) | Deferred — decide before first deployment |
+| Encryption at rest (S-15, Q13) | Not required for now; decide from the threat model, before the first real deployment |
+| Release signing | Deferred to its own ADR |
 | Forge (Q18) | `origin` is GitHub; CI runs the docs lint only; workflows kept portable to Forgejo Actions |
 | Web client framework (ADR 8) | Open — leaning Preact 11 + signals ([spike](docs/spikes/web-framework.md)); needs the owner's call |
 | Client UI technology on mobile (Q14) | Open — must feel native and performant; candidates include native, Slint and Rune; spike before M6 |
@@ -99,8 +102,10 @@ only provisionally (not on the reference machine).
 
 - MVP: server + web client, public channels, text messages only
 - Auth: passkeys only; email is an enrol-only backup
-- Security is the first-ranked goal; post-quantum preferred; storage
-  encrypted at rest; `unsafe` banned in first-party code; minimal exposed surface
+- Security is the first-ranked goal; post-quantum preferred;
+  `unsafe` banned in first-party code; minimal exposed surface
+- Cryptography: TLS ends in a reverse proxy, only widely deployed libraries
+  (Q17, [ADR 0006](docs/adr/0006-cryptography-policy.md), proposed)
 - Clients share a Rust client library
 - Server binary is fully static and needs only the Linux kernel (O-1)
 - Self-hostable, but the only planned installation is the owner's friend group
